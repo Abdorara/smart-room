@@ -1700,7 +1700,7 @@ function deriveGE(){
   });
 }
 function genDefaults(){
-  return {v:2,catalog:seedCatalog(),roster:{},
+  return {v:2,seeded:1,catalog:seedCatalog(),roster:{},
     // من صورة جدول القاعات (A1 وA2 وG2 وH4 وH7 قراءتها غير مؤكدة)
     rooms:{amphi:[170,170,120,120,100],info:'C',unsure:['A1','A2','G2','H4','H7'],
       blocks:{A:[60,45,45,75,45,45,45],B:[48,42,42,48,48,48,48,48],C:[30,30,30,30,30,30,12,12,24],D:[60,54,48,54,50,50],E:[46,46,46,46],F:[45,45,45,45],G:[28,28,24,26,50,50,54],H:[26,24,30,50,28,30,28]},
@@ -1742,7 +1742,12 @@ function gen(){if(!GEN)GEN=genDefaults();if(!Array.isArray(GEN.cons))GEN.cons=[]
 let GEN_T=null;
 function saveGen(){GENV++;clearTimeout(GEN_T);GEN_T=setTimeout(async()=>{const {error}=await SB.from('kv').upsert({key:'gen',data:GEN,updated_at:new Date().toISOString()});if(error)toast(t('syncErr'))},800)}
 async function loadGen(){const {data}=await SB.from('kv').select('data').eq('key','gen').maybeSingle();GEN=data?.data||null;
-  if(GEN&&GEN.v===1)Object.assign(GEN,{v:2,catalog:seedCatalog(),roster:{}});if(GEN&&GEN.v!==2)GEN=null}
+  if(GEN&&GEN.v===1)Object.assign(GEN,{v:2,catalog:seedCatalog(),roster:{}});if(GEN&&GEN.v!==2)GEN=null;
+  // إعدادات حُفظت قبل إضافة أعداد الأقسام وبرامجها: تُضاف الناقصة مرة واحدة دون المساس بما عُدّل
+  if(GEN&&!GEN.seeded){const hp=new Set(GEN.proms.map(p=>pkey(p.dept,p.level,p.spec))),hc=new Set(GEN.catalog.map(c=>c.key));
+    seedCatalog().forEach(c=>{if(!hc.has(c.key))GEN.catalog.push(c)});
+    seedCounts().forEach(p=>{if(!hp.has(pkey(p.dept,p.level,p.spec)))GEN.proms.push({...p,id:'s'+Date.now().toString(36)+p.id})});
+    GEN.seeded=1;saveGen()}}
 const splitN=(n,k)=>Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0));
 const pickT=(s,i)=>{const a=String(s||'').split(',').map(x=>x.trim()).filter(Boolean);return a.length?a[i%a.length].split('+').map(x=>x.trim()).filter(Boolean):[]};
 
