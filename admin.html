@@ -1668,7 +1668,36 @@ function genDefaults(){
       labs:{EM:{n:11,cap:40},PC:{n:11,cap:40}}},
     depts:[{id:'ST',pool:'ALL'},{id:'GE',pool:'EM'},{id:'GM',pool:'EM'},{id:'GP',pool:'PC'},{id:'GC',pool:'PC'}],
     rules:{tdMax:40,maxDay:5,avoidLast:true,coreAm:true},
-    proms:deriveGE().map(p=>({...p,src:'edt'}))};
+    proms:deriveGE().map(p=>({...p,src:'edt'})).concat(seedCounts())};
+}
+// أعداد الطلبة لكل فوج كما عُدّت من قوائم الأقسام المنشورة (ديسمبر 2026) — أعداد فقط، بلا أسماء
+// القسم|المستوى|التخصص|أحجام الأفواج (أو العدد الكلي إن لم تُنشر القوائم)|المصدر
+const SEED_N=`GC|L2|GCTP|23,23,22,24|lists
+GC|L3|GC|21,21,21,22|lists
+GC|2A|ING GC|22,21|lists
+GC|M1|STR|21,21|lists
+GP|L2|GP|30,29,28|lists
+GP|L2|IP|22|lists
+GP|L3|GP|24,24,23,23|lists
+GP|L3|IP|=25|pdf
+GP|2A|ING GP|36|lists
+GP|3A|ING GP|25,27|lists
+GP|4A|ING GP|22|lists
+GP|M1|PHARMA|=27|pdf
+GP|M1|GCH|=39|pdf
+GP|M1|GPM|=26|pdf
+GP|M1|GPE|=22|pdf
+GP|M1|IP|=39|pdf
+GP|M2|GPM|19|lists
+GP|M2|GCH|=53|pdf
+GP|M2|IP|23|lists
+GP|M2|GPE|26|lists`;
+function seedCounts(){const cat=seedCatalog();
+  return SEED_N.split('\n').map((l,i)=>{const [dept,level,spec,sz,cnt]=l.split('|'),k=pkey(dept,level,spec),c=cat.find(x=>x.key===k);
+    const p={id:'s'+i,dept,level,spec,title:level+' '+(SPEC_T[spec.replace(/^ING /,'')]||spec),mods:c?JSON.parse(JSON.stringify(c.mods)):[],cnt};
+    if(c)p.src=c.src;
+    if(sz[0]==='=')p.n=+sz.slice(1);else{p.groups=sz.split(',').map(Number);p.gnames=p.groups.map((_,j)=>String(j+1));p.n=p.groups.reduce((a,b)=>a+b,0)}
+    return p});
 }
 function gen(){if(!GEN)GEN=genDefaults();return GEN}
 let GEN_T=null;
