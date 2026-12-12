@@ -158,6 +158,9 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12p
 .th{display:grid;gap:8px;align-content:start;max-height:55vh;overflow:auto;background:var(--card);border-radius:16px;padding:12px}
 .msg{max-width:82%;justify-self:start;background:var(--bg);border-radius:14px;padding:9px 12px;font-size:15px}
 .msg.me{justify-self:end;background:var(--brand);color:#fff}
+.msg.ai{max-width:96%}.msg>span{white-space:pre-wrap}
+.aicard{display:grid;gap:6px;margin-top:8px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.aicard .why{color:var(--bad);font-size:14px}.aicard[data-st=skip]{opacity:.55}.aicard .acts{margin:0}
 .msg .cat{display:block;font-size:13px;font-weight:700;opacity:.85}
 .msg small{display:block;font-size:13px;opacity:.75;margin-top:3px}
 .send{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
@@ -429,6 +432,43 @@ const D={
   beforeHours:['قبل بداية الدوام','Avant le début des cours','Before classes start'],
   weekendTxt:['عطلة نهاية الأسبوع: هذا جدول الأسبوع القادم','Week-end : emploi du temps de la semaine prochaine','Weekend: this is next week’s timetable'],
   n_gen:['التوليد الآلي','Génération','Generator'],
+  n_ai:['المساعد','Assistant','Assistant'],aiTitle:['المساعد','Assistant','Assistant'],
+  aiHelp:['اسأل عن الجدول والقاعات والأساتذة والحسابات والتوليد، أو ناقش طريقة تقسيم الجدول. يقترح المساعد تغييرات، ولا يتغيّر شيء قبل أن تضغط «طبّق».','Posez vos questions sur l’EDT, les salles, les enseignants, les comptes et la génération, ou discutez du découpage. L’assistant propose ; rien ne change avant « Appliquer ».','Ask about the timetable, rooms, teachers, accounts and generation, or discuss how it is divided. The assistant proposes; nothing changes until you press “Apply”.'],
+  aiPrivacy:['لا تُرسل أسماء الطلبة ولا تواريخ ميلادهم ولا أرقام تسجيلهم، بل أعدادهم فقط.','Aucun nom, date de naissance ni matricule d’étudiant n’est envoyé : seulement des effectifs.','No student names, birth dates or registration numbers are sent: only counts.'],
+  aiEmpty:['ابدأ بسؤال، مثلاً: من غائب اليوم؟ أو: لماذا قُسّمت هذه الدفعة إلى أربعة أفواج؟','Commencez par une question, par ex. : qui est absent aujourd’hui ? ou : pourquoi cette promotion a-t-elle quatre groupes ?','Start with a question, e.g. who is absent today? or: why does this cohort have four groups?'],
+  aiPh:['اكتب سؤالك…','Votre question…','Your question…'],aiThinking:['يفكّر…','Réflexion…','Thinking…'],
+  aiApply:['طبّق','Appliquer','Apply'],aiSkip:['تجاهل','Ignorer','Dismiss'],aiDone:['طُبّق','Appliqué','Applied'],aiSkipped:['تُجوهل','Ignoré','Dismissed'],
+  aiClear:['محادثة جديدة','Nouvelle conversation','New conversation'],
+  aiLeft:['الرسائل المتبقية اليوم: {n}','Messages restants aujourd’hui : {n}','Messages left today: {n}'],
+  aiE_nokey:['المساعد غير مفعّل بعد: أضف مفتاح Gemini في Supabase (Edge Functions ← Secrets ← GEMINI_API_KEY).','Assistant pas encore activé : ajoutez la clé Gemini dans Supabase (Edge Functions → Secrets → GEMINI_API_KEY).','Assistant not set up yet: add the Gemini key in Supabase (Edge Functions → Secrets → GEMINI_API_KEY).'],
+  aiE_quota:['انتهى حدّ الرسائل لهذا اليوم. حاول غداً.','Limite de messages atteinte pour aujourd’hui. Réessayez demain.','Today’s message limit is reached. Try again tomorrow.'],
+  aiE_auth:['انتهت الجلسة أو هذا الحساب ليس حساب إدارة. أعد الدخول.','Session expirée ou compte non administrateur. Reconnectez-vous.','Session expired or not an admin account. Sign in again.'],
+  aiE_model:['لم يردّ المساعد. حاول بعد قليل.','L’assistant n’a pas répondu. Réessayez dans un instant.','The assistant did not answer. Try again shortly.'],
+  aiE_net:['تعذّر الاتصال. تحقق من الإنترنت.','Connexion impossible. Vérifiez Internet.','Could not connect. Check the internet.'],
+  aiE_bad:['الرسالة طويلة جداً.','Message trop long.','Message too long.'],
+  aMove:['نقل {c} ({k}، {g}) من {f} إلى {to}','Déplacer {c} ({k}, {g}) de {f} à {to}','Move {c} ({k}, {g}) from {f} to {to}'],
+  aRoomT:['تغيير قاعة {c} ({g}، {w}) إلى {r}','Changer la salle de {c} ({g}, {w}) : {r}','Change the room of {c} ({g}, {w}) to {r}'],
+  aDel:['حذف حصة {c} ({k}، {g}) {w}','Supprimer {c} ({k}, {g}) {w}','Delete {c} ({k}, {g}) {w}'],
+  aGroups:['أفواج {p}: من {o} إلى {s}','Groupes de {p} : {o} → {s}','Groups of {p}: {o} → {s}'],
+  aRule:['قاعدة «{r}»: {v}','Règle « {r} » : {v}','Rule “{r}”: {v}'],aYes:['نعم','oui','yes'],aNo:['لا','non','no'],
+  aCap:['سعة {r} في المولّد: {n}','Capacité de {r} (générateur) : {n}','Capacity of {r} (generator): {n}'],
+  aConsOn:['إضافة: {x}','Ajouter : {x}','Add: {x}'],aConsOff:['إزالة: {x}','Retirer : {x}','Remove: {x}'],
+  aGen:['إعادة توليد الجدول بالإعدادات الحالية','Relancer la génération avec les réglages actuels','Run the generator again with the current settings'],
+  aStaff:['فتح نموذج حساب الأستاذ {n} (اسم المستخدم {u})','Ouvrir le formulaire du compte de {n} (identifiant {u})','Open the account form for {n} (username {u})'],
+  aw_unknown:['اقتراح غير مفهوم.','Proposition non reconnue.','Unrecognised proposal.'],
+  aw_ses:['الحصة رقم {id} غير موجودة.','La séance n° {id} n’existe pas.','Session #{id} does not exist.'],
+  aw_room:['القاعة «{r}» غير موجودة.','La salle « {r} » n’existe pas.','Room “{r}” does not exist.'],
+  aw_prom:['الدفعة «{p}» غير موجودة.','Promotion « {p} » introuvable.','Cohort “{p}” not found.'],
+  aw_teacher:['الأستاذ «{t}» غير موجود في المواد.','Enseignant « {t} » absent des modules.','Teacher “{t}” is not in the modules.'],
+  aw_val:['قيمة غير صالحة.','Valeur invalide.','Invalid value.'],
+  gCons:['أوقات غير متاحة','Indisponibilités','Unavailable times'],
+  gConsHelp:['لا يضع المولّد أي حصة لهذا الأستاذ أو لهذه الدفعة في هذه الأوقات.','Le générateur ne place aucune séance pour cet enseignant ou cette promotion à ces créneaux.','The generator places no session for this teacher or cohort at these times.'],
+  consT:['{w} غير متاح','{w} indisponible','{w} unavailable'],
+  consP:['{w} بلا دروس','{w} sans cours','{w}: no classes'],
+  consKind:['النوع','Type','Type'],consKT:['أستاذ','Enseignant','Teacher'],consKP:['دفعة','Promotion','Cohort'],
+  consWho:['من','Qui','Who'],consSlots:['الحصص','créneaux','slots'],consAdd:['أضف','Ajouter','Add'],
+  consNone:['لا توجد أوقات غير متاحة.','Aucune indisponibilité.','No unavailable times.'],
+  consNeed:['اختر الأستاذ أو الدفعة، واليوم، والحصص.','Choisissez qui, le jour et les créneaux.','Pick who, the day and the slots.'],
   genTitle:['توليد الاستعمال الزمني','Générer les emplois du temps','Generate timetables'],
   genHelp:['أدخل الدفعات وموادها والقاعات، وتضع المنصة الحصص دون تعارض: المدرجات للمحاضرات فقط، والجناح {b} للأعمال التطبيقية في الإعلام الآلي، ولكل قسم مخابره.','Saisis les promotions, leurs modules et les salles ; la plateforme place les séances sans conflit : amphis réservés aux cours, bloc {b} aux TP informatique, et chaque département dans ses labos.','Enter the cohorts, their modules and the rooms; the platform places every session without clashes: lecture halls for lectures only, block {b} for computer labs, and each department in its own labs.'],
   gProms:['الدفعات','Promotions','Cohorts'], gRooms:['القاعات','Salles','Rooms'], gRules:['القواعد','Règles','Rules'], gRun:['التوليد','Générer','Generate'],
@@ -951,7 +991,7 @@ function seed(){
     rf:{d:TD,s:Math.min(Math.max(1,slotNow()),6),type:'',q:'',free:true},
     mk:{cls:[],code:'',kind:'td',view:'all',cell:null,room:null,note:'',done:null},
     edView:'cls',edSel:{cls:'c0',prof:PM.t15?'t15':'t0',room:'r0'},ed:null,accView:'stu',accCls:'c0',
-    genSeg:'import',genDept:'GE',gp:null,genRes:null,genSel:0,imp:{lists:[],errs:[],busy:false,prog:''},
+    genSeg:'import',genDept:'GE',gp:null,genRes:null,genSel:0,imp:{lists:[],errs:[],busy:false,prog:''},ai:{msgs:[],busy:false,draft:'',left:null},
     status:{},why:{},sessions,seq:100000,notifs:[],threads:{},profRead:{},sent:{}};
 }
 let db=seed();
@@ -1666,7 +1706,7 @@ function genDefaults(){
       blocks:{A:[60,45,45,75,45,45,45],B:[48,42,42,48,48,48,48,48],C:[30,30,30,30,30,30,12,12,24],D:[60,54,48,54,50,50],E:[46,46,46,46],F:[45,45,45,45],G:[28,28,24,26,50,50,54],H:[26,24,30,50,28,30,28]},
       labs:{EM:{n:11,cap:40},PC:{n:11,cap:40}}},
     depts:[{id:'ST',pool:'ALL'},{id:'GE',pool:'EM'},{id:'GM',pool:'EM'},{id:'GP',pool:'PC'},{id:'GC',pool:'PC'}],
-    rules:{tdMax:40,maxDay:5,avoidLast:true,coreAm:true},
+    rules:{tdMax:40,maxDay:5,avoidLast:true,coreAm:true},cons:[],
     proms:deriveGE().map(p=>({...p,src:'edt'})).concat(seedCounts())};
 }
 // أعداد الطلبة لكل فوج كما عُدّت من قوائم الأقسام المنشورة (ديسمبر 2026) — أعداد فقط، بلا أسماء
@@ -1698,7 +1738,7 @@ function seedCounts(){const cat=seedCatalog();
     if(sz[0]==='=')p.n=+sz.slice(1);else{p.groups=sz.split(',').map(Number);p.gnames=p.groups.map((_,j)=>String(j+1));p.n=p.groups.reduce((a,b)=>a+b,0)}
     return p});
 }
-function gen(){if(!GEN)GEN=genDefaults();return GEN}
+function gen(){if(!GEN)GEN=genDefaults();if(!Array.isArray(GEN.cons))GEN.cons=[];return GEN}
 let GEN_T=null;
 function saveGen(){GENV++;clearTimeout(GEN_T);GEN_T=setTimeout(async()=>{const {error}=await SB.from('kv').upsert({key:'gen',data:GEN,updated_at:new Date().toISOString()});if(error)toast(t('syncErr'))},800)}
 async function loadGen(){const {data}=await SB.from('kv').select('data').eq('key','gen').maybeSingle();GEN=data?.data||null;
@@ -1735,7 +1775,7 @@ function genPlan(G){
       });
     });
   });
-  return {rooms,classes,events,amphiMax,rules:{...R,tdMax}};
+  return {rooms,classes,events,amphiMax,rules:{...R,tdMax},cons:(G.cons||[]).map(c=>({...c,s:[...(c.s||[])]}))};
 }
 
 /* المحلّل: يضع الحصص الأصعب أولاً (المحاضرات الكبيرة ثم التطبيقية ثم الموجهة، والمواد الأساسية قبل غيرها)
@@ -1745,6 +1785,9 @@ function solveOnce(P,seed){
   const R=P.rules,rnd=rng(seed),K=(d,s,x)=>(d*10+s)+'|'+x;
   const bR=new Set(),bT=new Set(),bC=new Set(),load={},md=new Set(),lec={},eadN={},out=[],un=[];let pen=0;
   const by={};P.rooms.forEach(r=>(by[r.type]=by[r.type]||[]).push(r));
+  // أوقات غير متاحة: أستاذ (بالاسم كما في المواد) أو دفعة كاملة
+  for(const c of P.cons||[])for(const s of c.s||[]){if(!(s>=1&&s<=6)||!(c.d>=0&&c.d<=4))continue;
+    if(c.k==='t')bT.add(K(c.d,s,c.who));else if(c.k==='p')P.classes.forEach((cl,i)=>{if(cl.prom===c.who)bC.add(K(c.d,s,i))})}
   const lecRooms=[...(by.amphi||[]),...(by.room||[])].sort((a,b)=>a.cap-b.cap);   // المدرجات للمحاضرات فقط
   const tdRooms=(by.room||[]).slice().sort((a,b)=>a.cap-b.cap);
   const pool=e=>e.kind==='lec'?lecRooms:e.kind==='td'?tdRooms:e.info?(by.info||[]):(by.lab||[]).filter(r=>e.pool==='ALL'||r.pool===e.pool);
@@ -1835,7 +1878,7 @@ function genApply(r){
       else{ACC.students.push({mat:s.mat,last:s.last,first:s.first,dob:s.dob||'',sex:s.sex||'M',cls:'c'+o.i,rank:'',pw:null});st.a++}});
   }
   saveAcc();persist();
-  const keep={now:db.now};db=seed();Object.assign(db,keep);reapply();rebuild();db.tab='edt';
+  const keep={now:db.now,ai:db.ai};db=seed();Object.assign(db,keep);reapply();rebuild();db.tab='edt';
   return st;
 }
 
@@ -2487,7 +2530,28 @@ function genRules(G){
     <label class="fld">${t('gMaxDay')}<input type="number" min="1" max="6" inputmode="numeric" class="gru" data-f="maxDay" value="${R.maxDay}"></label></div>
     <label class="chk"><input type="checkbox" class="gru" data-f="avoidLast"${R.avoidLast?' checked':''}> ${t('gAvoidLast')}</label>
     <label class="chk"><input type="checkbox" class="gru" data-f="coreAm"${R.coreAm?' checked':''}> ${t('gCoreAm')}</label>
-    <p class="note">${esc(t('gRulesNote',{a:Math.max(0,...G.rooms.amphi.map(Number))}))}</p></section>`;
+    <p class="note">${esc(t('gRulesNote',{a:Math.max(0,...G.rooms.amphi.map(Number))}))}</p></section>${consPanel(G)}`;
+}
+const genTeachers=G=>[...new Set(G.proms.flatMap(p=>p.mods.flatMap(m=>[m.tL,m.tD,m.tP].flatMap(x=>String(x||'').split(/[,+]/).map(y=>y.trim())))).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+const consWho=(c,G)=>c.k==='p'?(()=>{const p=G.proms.find(x=>x.id===c.who);return p?pShort(p):c.who})():c.who;
+const consTxt=(c,G)=>t(c.k==='p'?'consP':'consT',{w:consWho(c,G)})+' · '+cap(dayName(c.d))+' · '+t('consSlots')+' '+c.s.join(sepL());
+function consPanel(G){
+  const k=db.csK||'t',who=k==='t'?genTeachers(G).map(n=>[n,n]):G.proms.filter(p=>+p.n>0).map(p=>[p.id,t('dept_'+p.dept)+' · '+pShort(p)]);
+  return `<section class="panel"><h2>${t('gCons')}</h2><p class="mut">${t('gConsHelp')}</p>
+    <div class="cons-list">${G.cons.map((c,i)=>`<div class="arow"><span>${esc(consTxt(c,G))}</span><button class="lnk" data-act="consDel" data-i="${i}">${t('accDel')}</button></div>`).join('')||`<p class="mut">${t('consNone')}</p>`}</div>
+    <div class="filters">
+      <label class="fld">${t('consKind')}<select id="cs-k"><option value="t"${k==='t'?' selected':''}>${t('consKT')}</option><option value="p"${k==='p'?' selected':''}>${t('consKP')}</option></select></label>
+      <label class="fld">${t('consWho')}<select id="cs-who"><option value="">—</option>${who.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</select></label>
+      <label class="fld">${t('fDay')}<select id="cs-d">${DAYS_IDX.map(i=>`<option value="${i}">${esc(cap(dayName(i)))}</option>`).join('')}</select></label></div>
+    <div class="chips">${[1,2,3,4,5,6].map(s=>`<label class="chk"><input type="checkbox" class="cs-s" value="${s}"> ${esc(slotS(s))} · ${SLOTS[s-1][0]}</label>`).join('')}</div>
+    <div class="acts"><button class="btn s sm" id="cs-add" data-act="consAdd">${ico('plus')} ${t('consAdd')}</button></div></section>`;
+}
+function consAdd(c){   // يُستعمل من لوحة القواعد ومن المساعد
+  const G=gen(),s=[...new Set((c.s||[]).map(Number).filter(x=>x>=1&&x<=6))].sort((a,b)=>a-b),d=+c.d;
+  if(!c.who||!s.length||!(d>=0&&d<=4)||!['t','p'].includes(c.k))return false;
+  const old=G.cons.find(x=>x.k===c.k&&x.who===c.who&&x.d===d);
+  if(old)old.s=[...new Set([...old.s,...s])].sort((a,b)=>a-b);else G.cons.push({k:c.k,who:c.who,d,s});
+  saveGen();return true;
 }
 function genRunV(G){
   const P=genPlan(G),r=db.genRes;
@@ -2598,6 +2662,128 @@ function genField(el){   // تحديث مباشر لمعطيات التوليد 
   else if(el.classList.contains('gru'))G.rules[f]=val;
   else return false;
   saveGen();return true;
+}
+
+/* ========== المساعد (الإدارة فقط): نقاش حر مع المنصة، واقتراحات لا تُطبَّق إلا بضغطة ========== */
+const AI_ERR=['nokey','quota','auth','model','bad'],AI_TYPES=['move','room','del','groups','rule','cap','cons','gen','staff'];
+const findRoomN=n=>ROOMS.find(r=>r.name.toUpperCase()===String(n||'').trim().toUpperCase());
+// صورة مختصرة عن المنصة تُرسل مع كل رسالة: بلا أسماء طلبة ولا تواريخ ميلاد ولا أرقام تسجيل
+function aiCtx(){
+  const G=gen(),pn=id=>PM[id]?.name||'?',out=[];
+  out.push(`TODAY: day=${TD} (${dayName(TD)}${WEEKEND?', weekend: showing next week':''}), current slot=${db.now}, week of ${WK}`);
+  out.push('SLOTS: '+SLOTS.map((x,i)=>`${i+1}=${x[0]}-${x[1]}`).join(', ')+', EAD=online');
+  out.push('ROOMS (name|type|capacity): '+ROOMS.map(r=>`${r.name}|${r.type}|${r.cap||'?'}`).join('; '));
+  out.push('TEACHERS (name|status this week): '+PROFS.map(p=>`${p.name}|${st(p.id)}`).join('; '));
+  out.push('CLASSES (name|students|title): '+CLASSES.map(c=>`${c.name}|${c.size}|${c.title}`).join('; '));
+  out.push('BASE TIMETABLE (#id day slot kind course | teachers | rooms | classes):');
+  BASE.forEach(b=>out.push(`#${b.id} ${b.d} ${b.s===EAD?'EAD':b.s} ${b.kind} ${b.code} | ${b.profs.filter(Boolean).map(pn).join('+')||'-'} | ${b.rooms.map(rname).join('+')||'-'} | ${b.cls.map(cname).join('+')}${b.note?' | starts '+b.note:''}`));
+  const ch=db.sessions.filter(x=>x.makeup||!live(x)||x.from||x.origRooms);
+  out.push('THIS WEEK CHANGES: '+(ch.map(x=>`#${x.id} ${x.code} ${x.kind} ${names(x.cls)}: ${x.makeup?'makeup':!live(x)?'cancelled':'moved'} now ${x.d} ${x.s} ${roomsTxt(x)}${x.from?` (was ${x.from.d} ${x.from.s})`:''}`).join('; ')||'none'));
+  const cf=findConflicts();out.push(`CONFLICTS THIS WEEK: ${cf.length}`+(cf.length?' — '+cf.slice(0,20).map(c=>`${c.type} ${c.label} at ${c.d} ${c.s}: ${c.items.map(x=>x.code).join(', ')}`).join('; '):''));
+  const byCls={};ACC.students.forEach(s=>{const k=CM[s.cls]?.name||s.clsName||'?';(byCls[k]=byCls[k]||[0,0])[0]++;if(s.pw)byCls[k][1]++});
+  out.push(`ACCOUNTS: teachers ${ACC.staff.filter(s=>s.role==='prof').length} (${ACC.staff.filter(s=>s.role==='prof'&&s.temp).length} with temporary password), admins ${ACC.staff.filter(s=>s.role==='admin').length}; students ${ACC.students.length}, activated ${ACC.students.filter(s=>s.pw).length}; per class (listed|activated): `+(Object.entries(byCls).map(([k,v])=>`${k} ${v[0]}|${v[1]}`).join('; ')||'none'));
+  out.push(`GENERATOR RULES: max group size for TD ${G.rules.tdMax}, max sessions per day ${G.rules.maxDay}, avoid last slot ${G.rules.avoidLast}, core modules in the morning ${G.rules.coreAm}`);
+  out.push('GENERATOR UNAVAILABLE TIMES: '+(G.cons.map(c=>`${c.k==='t'?'teacher':'cohort'} ${c.who} day ${c.d} slots ${c.s.join(',')}`).join('; ')||'none'));
+  out.push(`GENERATOR ROOMS: amphis ${G.rooms.amphi.map((c,i)=>`AMPHI ${i+1}=${c}`).join(', ')}; computer rooms = block ${G.rooms.info}; blocks `+Object.entries(G.rooms.blocks).map(([b,cs])=>cs.map((c,i)=>`${b}${i+1}=${c}`).join(' ')).join(' | ')+`; labs EM ${G.rooms.labs.EM.n}×${G.rooms.labs.EM.cap}, PC ${G.rooms.labs.PC.n}×${G.rooms.labs.PC.cap}; department lab pools `+G.depts.map(d=>`${d.id}:${d.pool}`).join(', '));
+  out.push('GENERATOR COHORTS (id|dept|cohort|students|groups|modules code:title lec/td/tp/online [lecture teacher; TD teachers; TP teachers]):');
+  G.proms.forEach(p=>out.push(`${p.id}|${p.dept}|${pShort(p)}|${+p.n||0}|${p.groups?.length?p.groups.join(','):'auto ('+promInfo(p,G)+')'}|`+(p.mods.length?p.mods.map(m=>`${m.code}:${m.title||''} ${+m.lec||0}/${+m.td||0}/${+m.tp||0}/${+m.ead||0}${m.tpi?' TP-computer':''} [${m.tL||'-'}; ${m.tD||'-'}; ${m.tP||'-'}]`).join(' ; '):'NO PROGRAMME: not generated')));
+  const r=db.genRes;
+  if(r){const RP=r.plan;out.push(`LAST GENERATION: placed ${r.out.length}/${RP.events.length}${r.v!==GENV?' (settings changed since, outdated)':''}; groups: `+RP.classes.map(c=>`${c.name}=${c.size}`).join(', '));
+    if(r.un.length)out.push('NOT PLACED: '+r.un.slice(0,40).map(u=>`${u.e.code} ${u.e.kind} ${u.e.cls.map(i=>RP.classes[i].name).join('+')}: ${u.why.k}${u.why.t?' '+u.why.t:''}`).join('; '));}
+  else out.push('LAST GENERATION: not run in this session');
+  return out.join('\n');
+}
+function aiCheck(a){
+  const G=gen(),bad=(why,txt='')=>({ok:false,why,txt});
+  if(!a||typeof a!=='object')return bad(t('aw_unknown'));
+  if(a.type==='move'||a.type==='room'||a.type==='del'){
+    const b=baseById(+a.id);if(!b)return bad(t('aw_ses',{id:a.id}));
+    const g=names(b.cls),k=kind(b.kind);
+    if(a.type==='del')return {ok:true,txt:t('aDel',{c:b.code,k,g,w:ds(b.d,b.s)}),run:()=>{db.ed={id:b.id};edDelete()}};
+    let rooms=[...b.rooms];
+    if(Array.isArray(a.rooms)&&a.rooms.length){const rs=a.rooms.map(findRoomN);const i=rs.findIndex(x=>!x);if(i>=0)return bad(t('aw_room',{r:a.rooms[i]}));rooms=rs.map(x=>x.id)}
+    else if(a.type==='room')return bad(t('aw_val'));
+    const d=a.type==='move'?+a.d:b.d,s=a.type==='move'?(b.kind==='ead'?EAD:+a.s):b.s;
+    if(!(d>=0&&d<=4)||!(s===EAD||(s>=1&&s<=6)))return bad(t('aw_val'));
+    const e={id:b.id,d,s,kind:b.kind,code:b.code,profs:b.profs.filter(Boolean),rooms:b.kind==='ead'?[]:rooms,cls:[...b.cls],note:b.note||'',np:'',nr:'',title:'',del:false};
+    const txt=a.type==='move'?t('aMove',{c:b.code,k,g,f:ds(b.d,b.s),to:ds(d,s)+' · '+rlist(e.rooms)}):t('aRoomT',{c:b.code,g,w:ds(b.d,b.s),r:rlist(e.rooms)});
+    const {block}=edIssues(e);if(block.length)return bad(block[0],txt);
+    return {ok:true,txt,run:()=>{db.ed=e;edSave()}};
+  }
+  if(a.type==='groups'){
+    const p=G.proms.find(x=>x.id===a.prom);if(!p)return bad(t('aw_prom',{p:a.prom}));
+    const gs=Array.isArray(a.groups)?a.groups.map(Number):[];
+    const txt=t('aGroups',{p:pShort(p),o:p.groups?.length?p.groups.join(sepL()):promInfo(p,G),s:gs.join(sepL())});
+    if(!gs.length||gs.length>40||gs.some(x=>!Number.isInteger(x)||x<1||x>400))return bad(t('aw_val'),txt);
+    return {ok:true,txt,run:()=>{p.groups=gs;p.gnames=gs.map((_,i)=>String(i+1));p.n=gs.reduce((x,y)=>x+y,0);saveGen()}};
+  }
+  if(a.type==='rule'){
+    const lab={tdMax:'gTdMax',maxDay:'gMaxDay',avoidLast:'gAvoidLast',coreAm:'gCoreAm'}[a.key];if(!lab)return bad(t('aw_val'));
+    const bool=a.key==='avoidLast'||a.key==='coreAm',v=bool?(a.value===true||a.value==='true'):Number(a.value);
+    const txt=t('aRule',{r:t(lab),v:bool?t(v?'aYes':'aNo'):v});
+    if(!bool&&!(Number.isInteger(v)&&(a.key==='tdMax'?v>=5&&v<=200:v>=1&&v<=6)))return bad(t('aw_val'),txt);
+    return {ok:true,txt,run:()=>{G.rules[a.key]=v;saveGen()}};
+  }
+  if(a.type==='cap'){
+    const n=Number(a.cap),R=G.rooms,nm=String(a.room||'').trim().toUpperCase();let set=null;
+    let m=nm.match(/^AMPHI\s*(\d+)$/);if(m&&R.amphi[+m[1]-1]!=null)set=()=>{R.amphi[+m[1]-1]=n};
+    else if((m=nm.match(/^LABO\s*(EM|PC)$/)))set=()=>{R.labs[m[1]].cap=n};
+    else if((m=nm.match(/^([A-Z])\s*(\d+)$/))&&R.blocks[m[1]]?.[+m[2]-1]!=null)set=()=>{R.blocks[m[1]][+m[2]-1]=n;R.unsure=(R.unsure||[]).filter(x=>x!==m[1]+m[2])};
+    if(!set)return bad(t('aw_room',{r:a.room}));
+    const txt=t('aCap',{r:nm,n});
+    if(!Number.isInteger(n)||n<0||n>500)return bad(t('aw_val'),txt);
+    return {ok:true,txt,run:()=>{set();saveGen()}};
+  }
+  if(a.type==='cons'){
+    const k=a.k==='p'?'p':a.k==='t'?'t':null;if(!k)return bad(t('aw_val'));
+    let who=a.who;
+    if(k==='t'){who=genTeachers(G).find(x=>x.toLowerCase()===String(a.who||'').trim().toLowerCase());if(!who)return bad(t('aw_teacher',{t:a.who}))}
+    else if(!G.proms.some(p=>p.id===a.who))return bad(t('aw_prom',{p:a.who}));
+    const d=+a.d,s=[...new Set((Array.isArray(a.s)?a.s:[a.s]).map(Number))].filter(x=>x>=1&&x<=6).sort((x,y)=>x-y),on=a.on!==false&&a.on!=='false';
+    if(!(d>=0&&d<=4)||!s.length)return bad(t('aw_val'));
+    const c={k,who,d,s},txt=t(on?'aConsOn':'aConsOff',{x:consTxt(c,G)});
+    if(on)return {ok:true,txt,run:()=>consAdd(c)};
+    const old=G.cons.find(x=>x.k===k&&x.who===who&&x.d===d);if(!old)return bad(t('aw_val'),txt);
+    return {ok:true,txt,run:()=>{old.s=old.s.filter(x=>!s.includes(x));if(!old.s.length)G.cons.splice(G.cons.indexOf(old),1);saveGen()}};
+  }
+  if(a.type==='gen')return {ok:true,txt:t('aGen'),run:()=>{db.tab='gen';genGo()}};
+  if(a.type==='staff'){
+    const name=String(a.name||'').trim().replace(/\s+/g,' '),user=String(a.user||'').trim().toLowerCase(),txt=t('aStaff',{n:name,u:user});
+    if(!name||!/^[a-z0-9._-]{3,}$/.test(user))return bad(t('e_userFmt'),txt);
+    if(ACC.staff.some(s=>s.user===user))return bad(t('e_userDup'),txt);
+    return {ok:true,txt,run:()=>{db.tab='acc';db.accView='staff';render();scrollTo(0,0);
+      const p=PROFS.find(x=>x.name.toLowerCase()===name.toLowerCase()),sel=$('#sf-t');
+      if(sel){sel.value=p&&[...sel.options].some(o=>o.value===p.id)?p.id:'new';sel.dispatchEvent(new Event('change',{bubbles:true}))}
+      if($('#sf-name')&&(!p||sel?.value==='new'))$('#sf-name').value=name;if($('#sf-user'))$('#sf-user').value=user;$('#sf-user')?.focus()}};
+  }
+  return bad(t('aw_unknown'));
+}
+function vAi(){
+  const A_=db.ai,msgs=A_.msgs.map((m,i)=>m.r==='e'?`<p class="alert bad">${esc(m.t)}</p>`:m.r==='u'?`<div class="msg me"><span>${esc(m.t)}</span></div>`
+    :`<div class="msg ai"><span>${esc(m.t)}</span>${(m.acts||[]).map((x,j)=>{const c=aiCheck(x.a);
+      return `<div class="aicard" data-st="${x.st}"><b>${esc(c.txt||c.why)}</b>${x.st==='new'&&!c.ok&&c.txt?`<span class="why">${esc(c.why)}</span>`:''}
+        ${x.st==='new'?`<span class="acts"><button class="btn p sm" data-act="aiApply" data-i="${i}" data-j="${j}"${c.ok?'':' disabled'}>${t('aiApply')}</button><button class="btn sm" data-act="aiSkip" data-i="${i}" data-j="${j}">${t('aiSkip')}</button></span>`
+          :`<span class="tag ${x.st==='done'?'ok':''}">${t(x.st==='done'?'aiDone':'aiSkipped')}</span>`}</div>`}).join('')}</div>`).join('');
+  return `<section class="panel"><div class="bar"><h1 class="h1s">${t('aiTitle')}</h1>${A_.msgs.length?`<button class="btn sm" data-act="aiClear">${t('aiClear')}</button>`:''}</div>
+    <p class="mut">${t('aiHelp')}</p><p class="note">${ico('lock')}<span>${t('aiPrivacy')}</span></p>
+    <div class="th" id="th">${msgs||`<p class="mut">${t('aiEmpty')}</p>`}${A_.busy?`<p class="mut" aria-live="polite">${t('aiThinking')}</p>`:''}</div>
+    <form class="send" id="ai-form"><textarea id="ai-txt" rows="2" maxlength="2000" aria-label="${esc(t('aiTitle'))}" placeholder="${esc(t('aiPh'))}"${A_.busy?' disabled':''}>${esc(A_.draft||'')}</textarea><button class="btn p" id="ai-send"${A_.busy?' disabled':''}>${t('send')}</button></form>
+    ${A_.left!=null?`<p class="mut">${esc(t('aiLeft',{n:A_.left}))}</p>`:''}</section>`;
+}
+async function aiSend(){
+  const A_=db.ai,msg=String($('#ai-txt')?.value||A_.draft||'').trim();if(!msg||A_.busy)return;
+  const hist=A_.msgs.filter(m=>m.r!=='e').slice(-12).map(m=>({r:m.r,t:m.r==='a'?JSON.stringify({reply:m.t,actions:(m.acts||[]).map(x=>x.a)}):m.t}));
+  A_.msgs.push({r:'u',t:msg});A_.busy=true;A_.draft='';render();
+  let res=null,err=null;
+  try{const {data,error}=await SB.functions.invoke('assistant',{body:{msg,ctx:aiCtx(),hist,lang:L}});
+    if(error){err='net';const r=error.context;if(r&&typeof r.json==='function'){const j=await r.json().catch(()=>null);err=AI_ERR.includes(j?.error)?j.error:r.status===401||r.status===403?'auth':'model'}}
+    else res=data;
+  }catch(e){err='net'}
+  A_.busy=false;
+  if(!err&&(!res||typeof res.reply!=='string'))err='model';
+  if(err)A_.msgs.push({r:'e',t:t('aiE_'+err)});
+  else{A_.msgs.push({r:'a',t:res.reply,acts:(Array.isArray(res.actions)?res.actions:[]).filter(a=>a&&AI_TYPES.includes(a.type)).slice(0,8).map(a=>({a,st:'new'}))});if(res.left!=null)A_.left=res.left}
+  if(db.tab==='ai'){render();$('#ai-txt')?.focus()}
 }
 
 /* ========== النوافذ والإجراءات ========== */
@@ -2787,6 +2973,13 @@ const A={
   gmAdd:()=>{const p=gen().proms.find(x=>x.id===db.gp);if(!p)return;p.mods.push({code:'',title:'',lec:1,td:1,tp:0,ead:0,tpi:false,core:true,tL:'',tD:'',tP:''});saveGen();gpDraw();
     const ins=document.querySelectorAll('#sh .gmi[data-f=code]');ins[ins.length-1]?.focus()},
   gmDel:o=>{const p=gen().proms.find(x=>x.id===db.gp);if(!p)return;p.mods.splice(+o.i,1);catSync(p);saveGen();gpDraw()},
+  consAdd:()=>{const ok=consAdd({k:$('#cs-k').value,who:$('#cs-who').value,d:+$('#cs-d').value,s:[...document.querySelectorAll('.cs-s:checked')].map(x=>+x.value)});
+    if(!ok)return toast(t('consNeed'));render()},
+  consDel:o=>{gen().cons.splice(+o.i,1);saveGen();render()},
+  aiApply:o=>{const x=db.ai.msgs[+o.i]?.acts?.[+o.j];if(!x||x.st!=='new')return;const c=aiCheck(x.a);if(!c.ok){render();return toast(c.why)}
+    x.st='done';c.run();if(db.tab==='ai')render()},
+  aiSkip:o=>{const x=db.ai.msgs[+o.i]?.acts?.[+o.j];if(x&&x.st==='new'){x.st='skip';render()}},
+  aiClear:()=>{if(db.ai.busy)return;db.ai.msgs=[];render()},
   gpAuto:()=>{const p=gen().proms.find(x=>x.id===db.gp);if(!p)return;delete p.groups;delete p.gnames;saveGen();gpDraw()},
   gmImp:()=>{const p=gen().proms.find(x=>x.id===db.gp);if(!p)return;let n=0;
     $('#gm-imp').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{const f=l.split(/\t|;/).map(x=>x.trim());if(!f[0]||/^code$/i.test(f[0]))return;
@@ -2917,7 +3110,7 @@ function tick(){
 /* ========== الرسم ========== */
 function navItems(){
   if(db.role==='prof')return [['today','clock'],['week','cal'],['makeup','plus'],['inbox','chat',pUnread()],['rooms','door']];
-  if(db.role==='admin')return [['edt','cal'],['gen','spark'],['review','shield'],['acc','idcard'],['rooms','door']];
+  if(db.role==='admin')return [['edt','cal'],['gen','spark'],['ai','chat'],['review','shield'],['acc','idcard'],['rooms','door']];
   const n=[['home','home'],['profs','users'],['rooms','door'],['notifs','bell',unread()]];
   if(db.role==='delegate')n.push(['contact','chat']);
   return n;
@@ -2933,7 +3126,7 @@ function render(){
   if(gate){$('#nav').innerHTML='';$('#who').innerHTML=USER?`${esc(uName())}${out}`:'';$('#view').innerHTML=gate();return}
   const tabs=navItems().map(x=>x[0]);
   if(!tabs.includes(db.tab))db.tab=tabs[0];
-  const V={home:vHome,profs:vProfs,rooms:vRooms,notifs:vNotifs,contact:vContact,today:vToday,week:vWeek,makeup:vMakeup,inbox:vInbox,review:vReview,edt:vEdt,acc:vAcc,gen:vGen}[db.tab];
+  const V={home:vHome,profs:vProfs,rooms:vRooms,notifs:vNotifs,contact:vContact,today:vToday,week:vWeek,makeup:vMakeup,inbox:vInbox,review:vReview,edt:vEdt,acc:vAcc,gen:vGen,ai:vAi}[db.tab];
   $('#view').innerHTML=V();
   $('#nav').innerHTML=navItems().map(([k,ic,b])=>`<button data-act="tab" data-v="${k}" aria-current="${db.tab===k}">${ico(ic)}<span>${t('n_'+k)}</span>${b?`<em>${b}</em>`:''}</button>`).join('');
   const line=USER.k==='s'?t(USER.r.rank==='deputy'?'who_dep':USER.r.rank?'who_rep':'who_student',{c:cname(db.cls)},isF())
@@ -2953,6 +3146,7 @@ document.addEventListener('input',e=>{
   if(id==='q'){db.q=e.target.value;$('#plist').innerHTML=profList()}
   else if(id==='mk-note')db.mk.note=e.target.value;
   else if(id==='rf-q'){db.rf.q=e.target.value;$('#rgrid').innerHTML=roomGrid()}
+  else if(id==='ai-txt')db.ai.draft=e.target.value;
   else if(genField(e.target)){}
   else if(db.ed&&/^ed-(code|title|note|np|nr)$/.test(id)){const k={'ed-code':'code','ed-title':'title','ed-note':'note','ed-np':'np','ed-nr':'nr'}[id];db.ed[k]=e.target.value;if(k==='code')edCheck()}
 });
@@ -2962,6 +3156,7 @@ document.addEventListener('change',e=>{
   if(id==='g-pool'){gen().depts.find(x=>x.id===db.genDept).pool=v;saveGen();return}
   if(id==='g-info'){gen().rooms.info=v;saveGen();render();return}
   if(id==='g-prev'){db.genSel=+v;render();return}
+  if(id==='cs-k'){db.csK=v;render();return}
   if(id==='imp-f'){const fs=[...e.target.files];e.target.value='';if(fs.length)readFiles(fs);return}
   if(e.target.classList.contains('ilf')){const l=db.imp.lists[+e.target.dataset.i],f=e.target.dataset.f;if(!l)return;
     if(f==='n')l.n=Math.max(0,+v||0);else if(f==='group')l.group=v.trim()||null;else l[f]=v.trim()||null;
@@ -2986,10 +3181,11 @@ document.addEventListener('change',e=>{
   if(id==='rf-d')f.d=+v;else if(id==='rf-s')f.s=+v;else if(id==='rf-type')f.type=v;else if(id==='rf-free')f.free=e.target.checked;else return;
   $('#rgrid').innerHTML=roomGrid();
 });
-const FORMS={send:f=>send(f),'f-login':doLogin,'f-act':doActivate,'f-pw':doPwChange,'f-setup':doSetup,'f-stu':addStu,'f-staff':addStaff};
+const FORMS={'ai-form':()=>aiSend(),send:f=>send(f),'f-login':doLogin,'f-act':doActivate,'f-pw':doPwChange,'f-setup':doSetup,'f-stu':addStu,'f-staff':addStaff};
 document.addEventListener('submit',e=>{const f=FORMS[e.target.id];if(f){e.preventDefault();f(e.target)}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')shut();
+  else if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='ai-txt'){e.preventDefault();aiSend()}
   else if(e.key==='Enter'&&(e.target.id==='ed-np'||e.target.id==='ed-nr')){e.preventDefault();A[e.target.id==='ed-np'?'edNewProf':'edNewRoom']()}
 });
 
