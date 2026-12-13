@@ -51,7 +51,13 @@ jobs:
         run: flutter build apk --release
       - name: Kotlin protocol tests
         working-directory: app/android
-        run: ./gradlew :app:testReleaseUnitTest --no-daemon
+        run: |
+          ./gradlew -q :app:tasks --all > tasks.txt || true
+          grep -iE 'unittest' tasks.txt || true
+          T=$(grep -oE '^test(Debug|Release)?UnitTest' tasks.txt | head -1)
+          [ -n "$T" ] || T=testDebugUnitTest
+          echo "running :app:$T"
+          ./gradlew :app:$T --no-daemon
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
