@@ -160,7 +160,9 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12p
 .msg.me{justify-self:end;background:var(--brand);color:#fff}
 .msg.ai{max-width:96%}.msg>span{white-space:pre-wrap}
 .aicard{display:grid;gap:6px;margin-top:8px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
-.aicard .why{color:var(--bad);font-size:14px}.aicard[data-st=skip]{opacity:.55}.aicard .acts{margin:0}
+.aicard .why{color:var(--bad);font-size:14px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}.bigcode{font:700 34px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;margin:14px 0}
+.okline{display:flex;gap:8px;align-items:center;color:var(--ok)}.aicard[data-st=skip]{opacity:.55}.aicard .acts{margin:0}
 .msg .cat{display:block;font-size:13px;font-weight:700;opacity:.85}
 .msg small{display:block;font-size:13px;opacity:.75;margin-top:3px}
 .send{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
@@ -287,7 +289,8 @@ const IC={
   lock:'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
   shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
   idcard:'M3 5h18v14H3zM6.5 15.5c.6-1.4 1.8-2 3-2s2.4.6 3 2M9.5 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4M15 9.5h3.5M15 13h3.5',
-  spark:'M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z'
+  spark:'M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z',
+  nfc:'M7 3h8v18H7zM10 18h2M18 8.5a5 5 0 0 1 0 7M20.5 6a8.5 8.5 0 0 1 0 12'
 };
 const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
 
@@ -432,7 +435,46 @@ const D={
   beforeHours:['قبل بداية الدوام','Avant le début des cours','Before classes start'],
   weekendTxt:['عطلة نهاية الأسبوع: هذا جدول الأسبوع القادم','Week-end : emploi du temps de la semaine prochaine','Weekend: this is next week’s timetable'],
   n_gen:['التوليد الآلي','Génération','Generator'],
-  n_ai:['المساعد','Assistant','Assistant'],aiTitle:['المساعد','Assistant','Assistant'],
+  n_ai:['المساعد','Assistant','Assistant'],
+  nt_arrived:['الأستاذ في القاعة','Enseignant en salle','Teacher in the room'],
+  nb_arrived:['{p} وصل إلى القاعة {r} لحصة {c} ({sl}).','{p} est arrivé en salle {r} pour {c} ({sl}).','{p} has arrived in room {r} for {c} ({sl}).'],
+  nfcT:['الحضور بالهاتف (NFC)','Présence par téléphone (NFC)','Phone check-in (NFC)'],
+  nfcNoApp:['قرّب هاتفك من جهاز باب القاعة فيُسجَّل حضورك ويُعلَم الطلبة. يحتاج ذلك تطبيق SmartRoom على هاتف Android فيه NFC.','Approchez votre téléphone du lecteur à la porte : votre présence est enregistrée et les étudiants prévenus. Il faut l’application SmartRoom sur un téléphone Android avec NFC.','Hold your phone to the reader at the classroom door: you are checked in and students are told. This needs the SmartRoom app on an Android phone with NFC.'],
+  nfcGetApp:['تنزيل تطبيق Android','Télécharger l’application Android','Download the Android app'],
+  nfcNoNfc:['هذا الهاتف لا يدعم NFC بالطريقة المطلوبة، فلا يمكن استعماله للحضور.','Ce téléphone ne prend pas en charge le NFC requis.','This phone does not support the NFC mode needed.'],
+  nfcIntro:['فعّل هذا الهاتف مرة واحدة، ثم قرّبه وشاشته مفتوحة من جهاز باب القاعة عند دخولك.','Activez ce téléphone une fois, puis approchez-le, déverrouillé, du lecteur à la porte en entrant.','Enable this phone once, then hold it, unlocked, to the door reader as you enter.'],
+  nfcEnable:['تفعيل الحضور بهذا الهاتف','Activer sur ce téléphone','Enable on this phone'],
+  nfcOn:['الحضور بهذا الهاتف مفعّل.','Présence par ce téléphone activée.','Check-in with this phone is on.'],
+  nfcHow:['عند دخول القاعة: افتح قفل الهاتف وقرّب ظهره من جهاز الباب حتى يظهر اسمك.','En entrant : déverrouillez et approchez le dos du téléphone du lecteur jusqu’à voir votre nom.','At the door: unlock and hold the back of the phone to the reader until your name appears.'],
+  nfcOther:['هذا الهاتف مفعّل لحساب {n}. التفعيل هنا ينقله إلى حسابك.','Ce téléphone est activé pour {n}. L’activer ici le transfère à votre compte.','This phone is set up for {n}. Enabling here moves it to your account.'],
+  nfcDisabled:['NFC مطفأ في إعدادات الهاتف. شغّله ليعمل الحضور.','Le NFC est désactivé dans les réglages du téléphone.','NFC is off in the phone settings.'],
+  nfcDisable:['إيقاف الحضور بهذا الهاتف','Désactiver sur ce téléphone','Turn off on this phone'],
+  nfcOffQ:['لن يُقبل هذا الهاتف عند الأبواب حتى تفعّله من جديد.','Ce téléphone ne sera plus accepté aux portes jusqu’à réactivation.','This phone will not be accepted at doors until enabled again.'],
+  nfcDone:['تم: قرّب هاتفك من جهاز الباب عند دخول القاعة.','C’est fait : approchez votre téléphone du lecteur en entrant.','Done: hold your phone to the door reader when you enter.'],
+  nfcOffDone:['أُوقف الحضور بهذا الهاتف.','Présence par téléphone désactivée.','Phone check-in turned off.'],
+  nfcNotProf:['هذه الميزة للأساتذة فقط.','Réservé aux enseignants.','Teachers only.'],
+  drT:['أجهزة أبواب القاعات (NFC)','Lecteurs de porte (NFC)','Door readers (NFC)'],
+  drHelp:['أنشئ رمز ربط لقاعة، ثم افتح تطبيق SmartRoom على هاتف الباب واختر «جهاز باب القاعة» وأدخل الرمز. الرمز صالح 48 ساعة ولمرة واحدة. وضع التجربة يقبل أي أستاذ مفعّل في أي وقت دون تغيير الحضور.','Créez un code pour une salle, puis dans l’application SmartRoom du téléphone de porte choisissez « Lecteur de porte » et saisissez le code (48 h, usage unique). Le mode démo accepte tout enseignant activé, à toute heure, sans modifier les présences.','Create a pairing code for a room, then in the SmartRoom app on the door phone choose “Door reader” and enter the code (48 h, single use). Demo mode accepts any enabled teacher at any time without changing attendance.'],
+  drDemo:['وضع تجربة','Mode démo','Demo mode'],drDemoTag:['تجربة','démo','demo'],
+  drNewCode:['رمز ربط جديد','Nouveau code','New pairing code'],
+  drCodeT:['رمز ربط القاعة {r}','Code de la salle {r}','Pairing code for {r}'],
+  drCodeHow:['على هاتف الباب: تطبيق SmartRoom ← القائمة ← «جهاز باب القاعة» ← أدخل الرمز.','Sur le téléphone de porte : SmartRoom → menu → « Lecteur de porte » → saisir le code.','On the door phone: SmartRoom → menu → “Door reader” → enter the code.'],
+  drUntil:['صالح حتى {d}','valable jusqu’au {d}','valid until {d}'],
+  drDoors:['الأجهزة المربوطة','Lecteurs appairés','Paired readers'],drNoDoors:['لا أجهزة بعد.','Aucun lecteur.','No readers yet.'],
+  drSeen:['آخر اتصال: {d}','Dernier contact : {d}','Last seen: {d}'],drNever:['أبداً','jamais','never'],
+  drDemoOn:['تجربة','Démo','Demo'],drDemoOff:['إيقاف التجربة','Fin démo','End demo'],
+  drDisable:['تعطيل','Désactiver','Disable'],drEnable:['تفعيل','Activer','Enable'],drOff:['معطّل','désactivé','disabled'],
+  drDelT:['حذف جهاز الباب','Supprimer le lecteur','Remove reader'],drDelQ:['سيتوقف هذا الهاتف عن العمل كجهاز باب حتى يُربط برمز جديد.','Ce téléphone cessera de fonctionner jusqu’à un nouveau code.','This phone stops working as a reader until paired again.'],
+  drDeleted:['حُذف الجهاز.','Lecteur supprimé.','Reader removed.'],
+  drKeys:['هواتف الأساتذة المفعّلة','Téléphones enseignants activés','Enabled teacher phones'],drNoKeys:['لا هواتف مفعّلة بعد.','Aucun téléphone activé.','No phones enabled yet.'],
+  drRevoke:['إلغاء الهاتف','Révoquer','Revoke'],drRevokeQ:['لن يُقبل هاتف هذا الأستاذ عند الأبواب حتى يفعّله من جديد.','Le téléphone de cet enseignant ne sera plus accepté jusqu’à réactivation.','This teacher’s phone will not be accepted until enabled again.'],
+  drRevoked:['أُلغي الهاتف.','Téléphone révoqué.','Phone revoked.'],
+  drLog:['سجل المسح','Journal des passages','Check-in log'],drNoLog:['لا عمليات مسح بعد.','Aucun passage.','No check-ins yet.'],
+  drRefresh:['تحديث','Actualiser','Refresh'],drOk:['قُبل','accepté','accepted'],drUnknownPhone:['هاتف غير معروف','Téléphone inconnu','Unknown phone'],
+  rs_unknown:['هاتف غير مفعّل','téléphone non activé','phone not enabled'],rs_sig:['توقيع غير صحيح','signature invalide','invalid signature'],
+  rs_inactive:['حساب غير نشط','compte inactif','inactive account'],rs_time:['خارج وقت الحصة','hors horaire','outside the session time'],
+  rs_room:['ليست قاعته الآن','pas sa salle','not their room'],rs_nosession:['لا حصة له اليوم','pas de séance aujourd’hui','no session today'],
+  rs_replay:['مسح مكرّر','passage répété','repeated tap'],aiTitle:['المساعد','Assistant','Assistant'],
   aiHelp:['اسأل عن الجدول والقاعات والأساتذة والحسابات والتوليد، أو ناقش طريقة تقسيم الجدول. يقترح المساعد تغييرات، ولا يتغيّر شيء قبل أن تضغط «طبّق».','Posez vos questions sur l’EDT, les salles, les enseignants, les comptes et la génération, ou discutez du découpage. L’assistant propose ; rien ne change avant « Appliquer ».','Ask about the timetable, rooms, teachers, accounts and generation, or discuss how it is divided. The assistant proposes; nothing changes until you press “Apply”.'],
   aiPrivacy:['لا تُرسل أسماء الطلبة ولا تواريخ ميلادهم ولا أرقام تسجيلهم، بل أعدادهم فقط.','Aucun nom, date de naissance ni matricule d’étudiant n’est envoyé : seulement des effectifs.','No student names, birth dates or registration numbers are sent: only counts.'],
   aiEmpty:['ابدأ بسؤال، مثلاً: من غائب اليوم؟ أو: لماذا قُسّمت هذه الدفعة إلى أربعة أفواج؟','Commencez par une question, par ex. : qui est absent aujourd’hui ? ou : pourquoi cette promotion a-t-elle quatre groupes ?','Start with a question, e.g. who is absent today? or: why does this cohort have four groups?'],
@@ -991,7 +1033,7 @@ function seed(){
     rf:{d:TD,s:Math.min(Math.max(1,slotNow()),6),type:'',q:'',free:true},
     mk:{cls:[],code:'',kind:'td',view:'all',cell:null,room:null,note:'',done:null},
     edView:'cls',edSel:{cls:'c0',prof:PM.t15?'t15':'t0',room:'r0'},ed:null,accView:'stu',accCls:'c0',
-    genSeg:'import',genDept:'GE',gp:null,genRes:null,genSel:0,imp:{lists:[],errs:[],busy:false,prog:''},ai:{msgs:[],busy:false,draft:'',left:null},
+    genSeg:'import',genDept:'GE',gp:null,genRes:null,genSel:0,imp:{lists:[],errs:[],busy:false,prog:''},ai:{msgs:[],busy:false,draft:'',left:null},dr:{data:null,busy:false,err:false},
     status:{},why:{},sessions,seq:100000,notifs:[],threads:{},profRead:{},sent:{}};
 }
 let db=seed();
@@ -1099,6 +1141,7 @@ function nText(n){
   switch(n.type){
     case 'absent':case 'absentX':return [t('nt_absent'),t('nb_'+n.type,{p:pp,st:low(stl(a.st)),why,list})];
     case 'present':return [t('nt_present'),t('nb_present',{p:pp})];
+    case 'arrived':return [t('nt_arrived'),t('nb_arrived',{p:pp,r:rlist(a.r),c:a.c,sl:slotS(a.s)})];
     case 'makeup':return [t('nt_makeup'),t('nb_makeup',{p:pp,c:a.c,k:kind(a.k),ds:ds(a.d,a.s),r:rlist(a.r),note:a.note?t('noteP',{n:a.note}):''})];
     case 'move':return [t('nt_move'),t('nb_move',{c:a.c,k:kind(a.k),p:pp,from:dayTxt(a.fd)+' '+slotS(a.fs),to:ds(a.d,a.s),r:rlist(a.r)})];
     case 'room':return [t('nt_room'),t('nb_room',{c:a.c,k:kind(a.k),ds:ds(a.d,a.s),from:rlist(a.from),to:rlist(a.to)})];
@@ -1224,7 +1267,7 @@ function vRooms(){
       <label class="fld">${t('fType')}<select id="rf-type">${opt([['',t('all')],...['room','amphi','lab','info'].map(k=>[k,t('rt_'+k)])],f.type)}</select></label>
       <label class="fld">${t('fRoom')}<input id="rf-q" type="search" placeholder="${esc(t('roomPh'))}" value="${esc(f.q)}"></label>
       <label class="chk"><input id="rf-free" type="checkbox"${f.free?' checked':''}> ${t('fFree')}</label>
-    </div><div id="rgrid">${roomGrid()}</div><p class="mut">${t('roomsNote')}</p></section>`;
+    </div><div id="rgrid">${roomGrid()}</div><p class="mut">${t('roomsNote')}</p></section>${db.role==='admin'?doorsPanel():''}`;
 }
 function vNotifs(){
   const k=uKey(),list=db.notifs.filter(n=>n.cls.includes(myCls()));
@@ -1266,7 +1309,7 @@ function vToday(){
     <p class="mut">${esc(t('teachesLine',{c:names(myClasses())}))}</p><p class="mut">${esc(subjectsOf(p.id))}</p>
     <h3 class="lbl">${t('myStatus')}</h3>
     <div class="seg">${['present','absent','mission','leave'].map(k=>`<button data-act="setStatus" data-v="${k}" aria-pressed="${s===k}">${esc(stl(k))}</button>`).join('')}</div>
-    <p class="mut">${t('statusVisible')}</p></section>
+    <p class="mut">${t('statusVisible')}</p></section>${nfcCard()}
     <div class="bar"><h2>${t('mySessions')}</h2><button class="btn s sm" data-act="tab" data-v="makeup">${ico('plus')} ${t('newMakeup')}</button></div>
     ${db.sessions.some(x=>x.d===TD&&mine(x))?dayList(mine,extra):`<p class="mut">${t('noToday')}</p>`}`;
 }
@@ -2669,6 +2712,58 @@ function genField(el){   // تحديث مباشر لمعطيات التوليد 
   saveGen();return true;
 }
 
+/* ========== تطبيق Android وأجهزة الأبواب (NFC) ========== */
+// داخل تطبيق SmartRoom تتوفر قناة SmartRoomApp؛ التطبيق يرد عبر window.srApp
+const APK='https://github.com/Abdorara/smart-room/releases/download/app-latest/smartroom.apk';
+const APP={on:typeof window.SmartRoomApp?.postMessage==='function',st:null,busy:false};
+const appSend=o=>{try{window.SmartRoomApp.postMessage(JSON.stringify(o))}catch(e){}};
+window.srApp=o=>{if(!o||o.t!=='state')return;const was=APP.st?.enrolled;APP.st=o;
+  if(APP.busy){APP.busy=false;toast(t(o.enrolled?'nfcDone':'nfcOffDone'))}else if(was&&!o.enrolled)toast(t('nfcOffDone'));
+  if(USER)render()};
+if(APP.on)appSend({t:'hello'});
+function nfcCard(){
+  const head=`<h2>${ico('nfc')} ${t('nfcT')}</h2>`;
+  if(!APP.on)return `<section class="panel" id="nfc-card">${head}<p class="mut">${t('nfcNoApp')}</p><div class="acts"><a class="btn s sm" href="${APK}" target="_blank" rel="noopener">${t('nfcGetApp')}</a></div></section>`;
+  const s=APP.st;
+  if(!s)return `<section class="panel" id="nfc-card">${head}<p class="mut">${t('loading')}</p></section>`;
+  if(!s.nfc||!s.hce)return `<section class="panel" id="nfc-card">${head}<p class="alert bad">${t('nfcNoNfc')}</p></section>`;
+  const mine=s.enrolled&&s.tname===meP()?.name;
+  return `<section class="panel" id="nfc-card">${head}
+    ${mine?`<p class="okline">${ico('shield')} <b>${t('nfcOn')}</b></p><p class="mut">${t('nfcHow')}</p>`:`<p class="mut">${t('nfcIntro')}</p>`}
+    ${s.enrolled&&!mine?`<p class="note">${esc(t('nfcOther',{n:s.tname||'?'}))}</p>`:''}
+    ${!s.enabled?`<p class="alert bad">${t('nfcDisabled')}</p>`:''}
+    <div class="acts">${mine?`<button class="btn sm danger" data-act="nfcOff">${t('nfcDisable')}</button>`:`<button class="btn p" data-act="nfcOn"${APP.busy?' disabled':''}>${t('nfcEnable')}</button>`}</div></section>`;
+}
+async function nfcEnroll(){
+  if(APP.busy)return;APP.busy=true;render();
+  const {data,error}=await SB.rpc('nfc_enroll');
+  if(error||!data||data.error){APP.busy=false;render();return toast(t(data?.error==='notprof'?'nfcNotProf':'syncErr'))}
+  appSend({t:'enroll',uid:data.uid,key:data.key,tname:data.tname,name:USER?.r?.name||data.tname});
+}
+// الإدارة: رموز ربط أجهزة الأبواب، الأجهزة، هواتف الأساتذة، سجل المسح
+const fdt=at=>at?new Date(at).toLocaleString(LOC[L],{timeZone:'Africa/Algiers',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):t('drNever');
+async function loadDoors(){db.dr.busy=true;const {data,error}=await SB.rpc('admin_doors');db.dr.busy=false;
+  if(error){db.dr.err=true;toast(t('syncErr'))}else{db.dr.data=data;db.dr.err=false}if(db.tab==='rooms')render()}
+async function drCall(fn,args,msg){const {error}=await SB.rpc(fn,args);if(error)return toast(t('syncErr'));if(msg)toast(t(msg));await loadDoors()}
+function doorsPanel(){
+  const D=db.dr;
+  if(!D.data){if(!D.busy&&!D.err)loadDoors();return `<section class="panel" id="doors"><h2>${ico('nfc')} ${t('drT')}</h2><p class="mut">${t(D.err?'syncErr':'loading')}</p>${D.err?`<button class="btn sm" data-act="drLoad">${t('drRefresh')}</button>`:''}</section>`}
+  const x=D.data,demo=v=>v?`<span class="tag warn">${t('drDemoTag')}</span>`:'';
+  return `<section class="panel" id="doors"><div class="bar"><h2>${ico('nfc')} ${t('drT')}</h2><button class="btn sm" data-act="drLoad">${t('drRefresh')}</button></div>
+    <p class="mut">${t('drHelp')}</p>
+    <div class="filters"><label class="fld">${t('fRoom')}<select id="dr-room">${ROOMS.map(r=>`<option value="${esc(r.name)}">${esc(r.name)}</option>`).join('')}</select></label>
+      <label class="chk"><input type="checkbox" id="dr-demo"> ${t('drDemo')}</label></div>
+    <div class="acts"><button class="btn s sm" data-act="drCode">${ico('plus')} ${t('drNewCode')}</button><a class="btn sm" href="${APK}" target="_blank" rel="noopener">${t('nfcGetApp')}</a></div>
+    <div class="dr-codes">${x.codes.map(c=>`<div class="arow"><span><b class="code">${esc(c.code)}</b> · ${esc(c.room)} ${demo(c.demo)} <span class="mut">${esc(t('drUntil',{d:fdt(c.expires_at)}))}</span></span><button class="lnk" data-act="drCodeDel" data-v="${esc(c.code)}">${t('accDel')}</button></div>`).join('')}</div>
+    <h3 class="lbl">${t('drDoors')}</h3>
+    <div class="dr-doors">${x.doors.map(d=>`<div class="arow"><span><b>${esc(d.room)}</b> ${demo(d.demo)}${d.active?'':` <span class="tag">${t('drOff')}</span>`} <span class="mut">${esc(t('drSeen',{d:fdt(d.last_seen)}))}</span></span>
+      <span class="acts"><button class="btn sm" data-act="drDemo" data-id="${d.id}">${t(d.demo?'drDemoOff':'drDemoOn')}</button><button class="btn sm" data-act="drActive" data-id="${d.id}">${t(d.active?'drDisable':'drEnable')}</button><button class="lnk" data-act="drDel" data-id="${d.id}">${t('accDel')}</button></span></div>`).join('')||`<p class="mut">${t('drNoDoors')}</p>`}</div>
+    <h3 class="lbl">${t('drKeys')}</h3>
+    <div class="dr-keys">${x.keys.map(k=>`<div class="arow"><span><b>${esc(k.tname||k.name||'?')}</b> <span class="mut">${esc(fdt(k.at))}</span></span><button class="lnk" data-act="drRevoke" data-v="${k.uid}">${t('drRevoke')}</button></div>`).join('')||`<p class="mut">${t('drNoKeys')}</p>`}</div>
+    <h3 class="lbl">${t('drLog')}</h3>
+    <div class="dr-log">${x.log.map(l=>`<div class="arow"><span><span class="dot ${l.ok?'ok':'bad'}"></span> <b>${esc(l.tname||t('drUnknownPhone'))}</b> · ${esc(l.room||'')}${l.code?` · ${esc(l.code)}${l.slot?' '+esc(slotS(l.slot)):''}`:''} ${demo(l.demo)}<br><span class="mut">${esc(fdt(l.at))} · ${esc(l.ok?t('drOk'):t('rs_'+(l.reason||'unknown')))}</span></span></div>`).join('')||`<p class="mut">${t('drNoLog')}</p>`}</div></section>`;
+}
+
 /* ========== المساعد (الإدارة فقط): نقاش حر مع المنصة، واقتراحات لا تُطبَّق إلا بضغطة ========== */
 const AI_ERR=['nokey','quota','auth','model','bad'],AI_TYPES=['move','room','del','groups','rule','cap','cons','gen','staff'];
 const findRoomN=n=>ROOMS.find(r=>r.name.toUpperCase()===String(n||'').trim().toUpperCase());
@@ -2983,6 +3078,20 @@ const A={
   consDel:o=>{gen().cons.splice(+o.i,1);saveGen();render()},
   aiApply:o=>{const x=db.ai.msgs[+o.i]?.acts?.[+o.j];if(!x||x.st!=='new')return;const c=aiCheck(x.a);if(!c.ok){render();return toast(c.why)}
     x.st='done';c.run();if(db.tab==='ai')render()},
+  nfcOn:()=>nfcEnroll(),
+  nfcOff:()=>sheet(`<h2>${t('nfcDisable')}</h2><p>${t('nfcOffQ')}</p><div class="acts"><button class="btn danger" data-act="nfcOffOk">${t('nfcDisable')}</button><button class="btn" data-act="close">${t('undo')}</button></div>`),
+  nfcOffOk:async()=>{shut();await SB.rpc('nfc_unenroll');APP.busy=true;appSend({t:'unenroll'})},
+  drLoad:()=>{db.dr.err=false;loadDoors()},
+  drCode:async()=>{const room=$('#dr-room')?.value,demo=!!$('#dr-demo')?.checked;if(!room)return;
+    const {data,error}=await SB.rpc('admin_door_code',{p_room:room,p_demo:demo});if(error)return toast(t('syncErr'));
+    await loadDoors();sheet(`<h2>${t('drCodeT',{r:room})}</h2><p class="bigcode">${esc(data)}</p><p>${t('drCodeHow')}</p><div class="acts"><button class="btn" data-act="close">${t('close')}</button></div>`)},
+  drCodeDel:o=>drCall('admin_code_delete',{p_code:o.v}),
+  drDemo:o=>{const d=db.dr.data?.doors.find(x=>x.id===o.id);if(d)drCall('admin_door_set',{p_id:d.id,p_active:null,p_demo:!d.demo})},
+  drActive:o=>{const d=db.dr.data?.doors.find(x=>x.id===o.id);if(d)drCall('admin_door_set',{p_id:d.id,p_active:!d.active,p_demo:null})},
+  drDel:o=>sheet(`<h2>${t('drDelT')}</h2><p>${t('drDelQ')}</p><div class="acts"><button class="btn danger" data-act="drDelOk" data-id="${o.id}">${t('accDel')}</button><button class="btn" data-act="close">${t('undo')}</button></div>`),
+  drDelOk:o=>{shut();drCall('admin_door_delete',{p_id:o.id},'drDeleted')},
+  drRevoke:o=>sheet(`<h2>${t('drRevoke')}</h2><p>${t('drRevokeQ')}</p><div class="acts"><button class="btn danger" data-act="drRevokeOk" data-v="${o.v}">${t('drRevoke')}</button><button class="btn" data-act="close">${t('undo')}</button></div>`),
+  drRevokeOk:o=>{shut();drCall('admin_nfc_revoke',{p_uid:o.v},'drRevoked')},
   aiSkip:o=>{const x=db.ai.msgs[+o.i]?.acts?.[+o.j];if(x&&x.st==='new'){x.st='skip';render()}},
   aiClear:()=>{if(db.ai.busy)return;db.ai.msgs=[];render()},
   gpAuto:()=>{const p=gen().proms.find(x=>x.id===db.gp);if(!p)return;delete p.groups;delete p.gnames;saveGen();gpDraw()},
