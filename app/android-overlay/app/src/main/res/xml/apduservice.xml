@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<host-apdu-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/hce_desc"
+    android:requireDeviceUnlock="true">
+    <aid-group android:category="other" android:description="@string/hce_desc">
+        <aid-filter android:name="F0534D524F4F4D" />
+    </aid-group>
+</host-apdu-service>

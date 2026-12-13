@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hce_desc">SmartRoom – الحضور عند باب القاعة</string>
+    <string name="hce_done">SmartRoom: تم المسح عند القاعة %1$s</string>
+</resources>
