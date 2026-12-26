@@ -1,0 +1,8 @@
+// Newest first. One entry for each website: the folder has the same name as id, and thumbs/ holds id-d.jpg (1200x750) and id-m.jpg (468x960).
+// bg and ink are the colours of the band, line says what a visitor can do on the site.
+self.WORKS = [
+  { id: 'chouf', name: 'Chouf', kind: 'Glasses shop', line: 'The town stays out of focus until you move the glasses over it. Then pick the frame, the colour and the lenses.', bg: '#0b2a63', ink: '#ffffff' },
+  { id: 'bab-nouar', name: 'Bab Nouar', kind: 'Flower shop', line: 'Build a bouquet flower by flower, turn it around, write the card and order it on WhatsApp.', bg: '#ffcf3f', ink: '#10261d' },
+  { id: 'nawat', name: 'Nawat', kind: 'Coffee roastery', line: 'Follow the coffee from the fruit to the cup, and drag a slider to roast a bean in 3D.', bg: '#1c0f0b', ink: '#ffffff', hash: '#en' },
+  { id: 'tanit', name: 'Tanit', kind: 'Car launch', line: 'Scroll to walk around the car, open its doors and choose its colour.', bg: '#8d0d12', ink: '#ffffff' }
+];

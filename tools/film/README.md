@@ -3,7 +3,7 @@
 Used to render Reels, stories and still designs of realistic 3D scenes on a machine without a GPU (made for Bab Nouar, 26 December 2026).
 
 Setup: copy this folder to the scratch folder, then
-`npm init -y && npm i three@0.170.0 @fontsource/lemonada @fontsource/readex-pro` (or the fonts of the day, and add them in `lib.js`), and run with `NODE_PATH=$(npm root -g)`.
+`npm init -y && npm i three@0.170.0 @fontsource/lemonada @fontsource/readex-pro @fontsource/rubik @fontsource/el-messiri @fontsource/alexandria @fontsource/krona-one @fontsource/instrument-sans` (and the fonts of the day, added in the list in `lib.js`), and run with `NODE_PATH=$(npm root -g)`.
 
 | File | What it does |
 |---|---|
@@ -13,7 +13,9 @@ Setup: copy this folder to the scratch folder, then
 | `render.js` | Renders one scene to mp4: `node render.js examples/gate.html 0 3.46 scene1.mp4` |
 | `examples/gate.*` | Flower box with two doors that open (story and still design). Needs the photos of `sites/bab-nouar` in `site/` |
 | `examples/phone.*`, `bq.js`, `uicap.js` | 3D phone that shows a filmed site, with its 3D object coming out of the screen. Run `uicap.js` from the root first |
-| `examples/music.py` | Beat, chords, bass and tap sounds made in code, then brought to -14 LUFS |
+| `music.py` | Original music with real instrument samples, in eight styles that loop: `python3 music.py funk 14 out.wav --seed 3`. Styles: funk, oriental, rai, french, italian, house, hiphop, trap. Needs `apt-get update && apt-get install -y fluidsynth fluid-soundfont-gm` and `pip install --break-system-packages mido` |
+| `thumbs.js` | Pictures of the websites for the portfolio page (computer and phone). Change the list of sites inside |
+| `examples/music.py` | The first, synthetic track, with tap and swoosh sounds |
 
 A page must set `self.ready`, `self.timed`, `self.at(seconds)`, `self.passes(seconds)` and `self.S` (the studio).
 
@@ -24,3 +26,7 @@ What we learned
 - Objects that pass through each other show at once in close shots: check every contact sheet for it.
 - Keep text between 250 px and 1540 px from the top.
 - Encode the joined file again at about 10 Mbit/s, under 25 MB.
+
+Portfolio page
+- `portfolio/` holds the source of the public page with all the websites (artifact 9cd88d5d-57d3-485b-9a70-2057fa33a408): `index.html`, `works.js` (one entry for each site, newest first) and `thumbs/`. Each site is a folder of that artifact with the same name as its `id`.
+- To add a site: publish its files under `<id>/`, two pictures in `thumbs/`, and the new `works.js`, in one patch. The page itself does not change.

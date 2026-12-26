@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tanit electric GT</title>
+<meta name="claude:search" content="A cinematic 3D launch site for a fictional electric sports car. Scrolling moves a camera around a realistic car: studio, night headlights, side profile, wheel, opening doors and cabin. Visitors change the paint colour and drag to turn the car. Also a car configurator, product launch page or 3D landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ground:#8d0f14;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:500 18px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Krona One",system-ui,sans-serif;font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,68px)}p{margin:0}a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border:0;border-radius:4px;background:#fff;color:#0b0d10;font:600 17px "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffd9d2}:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#load{position:fixed;inset:0;z-index:9;background:#8d0f14;display:grid;place-content:center;gap:18px;text-align:center;transition:opacity .7s,visibility .7s}
+#load b{font:400 clamp(30px,6vw,64px) "Krona One",sans-serif}#load i{display:block;width:min(320px,70vw);height:3px;background:#ffffff40}#load i::before{content:"";display:block;height:100%;width:calc(var(--p,0)*1%);background:#fff}
+.ready #load{opacity:0;visibility:hidden}
+header{position:fixed;inset:0 0 auto;z-index:4;display:flex;align-items:center;gap:28px;padding:22px max(20px,4vw)}
+header b{font:400 19px "Krona One",sans-serif;margin-right:auto}header a{font-weight:600;font-size:16px;text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:640px){header a:not(:last-child){display:none}}
+section{position:relative;z-index:2;min-height:100vh;min-height:100svh;padding:110px max(20px,5vw) 8vh;display:flex;flex-direction:column}
+.gap{height:55vh}
+.txt{max-width:520px}.txt p{margin-top:18px;font-size:clamp(17px,1.4vw,21px);max-width:42ch}
+.dark{color:#101418}.low{justify-content:flex-end}#cabin{background:linear-gradient(#0000 40%,#000000a6 85%,#0000)}.right{align-items:flex-end}
+.hero{z-index:0;justify-content:space-between}
+.hero h1{font-size:24.8vw;line-height:.86;letter-spacing:-.045em;margin:-1vh 0 0 -.05em;white-space:nowrap}
+.hero2{position:absolute;z-index:3;left:0;right:0;top:0;height:100vh;height:100svh;display:flex;align-items:flex-end;align-content:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:0 max(20px,5vw) 7vh}
+.hero2 p{max-width:30ch;font-size:clamp(17px,1.5vw,22px)}
+@media(max-width:700px){.hero h1{margin-top:9vh}.txt{max-width:none}}
+</style>
+<div id="load" role="status"><b>Tanit</b><i></i><span>Rolling the car in</span></div>
+<header><b>Tanit</b><a href="#profile">Performance</a><a href="#cabin">Cabin</a><a href="#colour">Choose a colour</a></header>
+<canvas id="gl" aria-label="Realistic 3D model of the Tanit sports car" role="img"></canvas>
+<main>
+<section class="hero" data-k="0"><h1>TANIT</h1></section>
+<div class="hero2"><p>An electric grand tourer for three. 640 km on a charge, first cars in spring 2028.</p><a class="btn" href="#colour">Choose your colour</a></div>
+<div class="gap"></div>
+<section class="low" data-k="1"><div class="txt"><h2>It sees the road before you do</h2><p>Two blade-thin lamps reach 600 metres ahead and bend their beam around the car coming towards you.</p></div></section>
+<div class="gap"></div>
+<style>
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px 40px;margin:auto 0 0;padding:0}
+.nums dd{margin:0;font:400 clamp(34px,6vw,92px)/1 "Krona One",sans-serif;letter-spacing:-.03em}.nums dd small{font-size:.36em;letter-spacing:0;margin-left:.2em}.nums dt{font-size:clamp(15px,1.2vw,18px);margin-top:10px}.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+@media(max-width:640px){.nums{grid-template-columns:1fr;gap:12px}.nums div{flex-direction:row-reverse;align-items:baseline;gap:14px;justify-content:flex-end}.nums dt{margin:0}}
+</style>
+<section class="dark" id="profile" data-k="2"><h2 style="max-width:14ch">Low, long and light</h2><dl class="nums"><div><dt>from 0 to 100 km/h</dt><dd>3.1<small>s</small></dd></div><div><dt>range on one charge</dt><dd>640<small>km</small></dd></div><div><dt>ready to drive</dt><dd>1,690<small>kg</small></dd></div></dl></section>
+<div class="gap"></div>
+<section class="low right" data-k="3"><div class="txt"><h2>Brakes that match the pace</h2><p>Drilled 410 mm discs sit behind forged wheels. From 100 km/h it stands still in 31 metres.</p></div></section>
+<div class="gap"></div>
+<section class="dark" data-k="4"><div class="txt"><h2>Doors that open upwards</h2><p>Each one lifts on a single hinge, so you can step out in a tight parking bay.</p></div></section>
+<div class="gap"></div>
+<section class="low" id="cabin" data-k="5"><div class="txt"><h2>The driver sits in the middle</h2><p>The road is straight ahead of you, with one screen on your eye line. Two friends sit just behind your shoulders.</p></div></section>
+<div class="gap"></div>
+<style>
+#drag{position:absolute;inset:0;touch-action:pan-y;cursor:grab}#drag:active{cursor:grabbing}
+.cfg{position:relative;margin-top:auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;pointer-events:none}.cfg>*{pointer-events:auto}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:12px;flex-wrap:wrap}legend{padding:0;margin-bottom:12px;font-weight:600;font-size:20px}
+fieldset label{position:relative;width:56px;height:56px;border-radius:50%;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 2px #ffffff59,inset 0 10px 14px #ffffff4d}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+fieldset label:has(:checked){box-shadow:0 0 0 4px var(--ground),0 0 0 7px #fff,inset 0 10px 14px #ffffff4d}fieldset label:has(:focus-visible){outline:3px solid #fff;outline-offset:10px}
+</style>
+<section id="colour" data-k="6"><div id="drag" aria-hidden="true"></div><div class="txt" style="position:relative;pointer-events:none"><h2>Choose its colour</h2><p>Drag the car to turn it.</p></div><div class="cfg"><fieldset id="sw"><legend id="cn" aria-live="polite">Carmine</legend></fieldset><a class="btn" href="#reserve">Reserve this one</a></div></section>
+<div class="gap"></div>
+<style>
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:520px}form label{flex:1 0 100%;font-weight:600}
+form input{flex:1 1 220px;min-height:52px;padding:12px 16px;border:1px solid #ffffff80;border-radius:4px;background:#0009;color:#fff;font:500 17px "Instrument Sans",system-ui,sans-serif}
+#msg{flex:1 0 100%;min-height:1.5em;font-size:16px}
+footer{position:relative;z-index:2;background:#000;color:#c6cbd1;padding:32px max(20px,5vw);font-size:15px;display:grid;gap:8px}
+</style>
+<section class="low" id="reserve" data-k="7"><div class="txt"><h2>Be among the first</h2><form id="f" novalidate><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="msg"><button class="btn">Reserve a drive</button><p id="msg" role="status">Demo form. Nothing is sent.</p></form></div></section>
+</main>
+<footer><p>Concept project by Abdenour Ralmia. Tanit is an invented car and its figures are fictional.</p><p>3D model: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed: logos removed, materials and compression edited.</p></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="./app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

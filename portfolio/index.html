@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdenour Ralmia, websites and design</title>
+<meta name="claude:search" content="Portfolio of a web and graphic designer: a page of finished demo websites for invented shops, each in its own colour band with a computer and a phone picture. Open any of them live inside the page. Showcase, gallery, web design work.">
+<meta name="description" content="Websites you can play with, made for shops. Open one and try it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2a2ad2;--orange:#ffa51f;--ink:#0d0d3a;--g:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{font:400 17px/1.5 Rubik,system-ui,sans-serif;color:#fff;background:var(--blue);overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:14px;background:var(--orange);color:var(--ink);font-weight:700;text-decoration:none}
+.b:hover{filter:brightness(1.07)}
+header{padding:clamp(28px,5vw,64px) var(--g) 0;position:relative;overflow:hidden;min-height:min(92svh,820px);display:flex;flex-direction:column}
+.me{font-weight:700;font-size:18px}
+h1{font-weight:800;font-size:clamp(46px,10.4vw,150px);line-height:.95;letter-spacing:-.045em;margin-top:clamp(28px,6vh,70px);max-width:8.5em;text-wrap:balance}
+header p{font-size:clamp(18px,1.6vw,22px);max-width:30em;margin:22px 0 26px}
+.fan{flex:1;position:relative;margin-top:36px;min-height:300px}
+.fan img{position:absolute;top:0;width:clamp(150px,19vw,270px);border-radius:26px 26px 0 0;border:6px solid var(--ink);border-bottom:0;box-shadow:0 -10px 50px #0006;transition:transform .5s cubic-bezier(.2,1.2,.4,1)}
+.fan a:hover img{transform:translateY(-18px)}
+.w{background:var(--bg);color:var(--fg);padding:clamp(48px,7vw,110px) var(--g);display:grid;gap:34px}
+.w h2{font-weight:800;font-size:clamp(44px,7.4vw,112px);line-height:.95;letter-spacing:-.04em}
+.w .k{font-weight:500;font-size:19px}
+.w .t{font-size:clamp(18px,1.5vw,21px);max-width:26em;margin:16px 0 26px}
+.pic{position:relative;display:block;padding-right:9%;padding-bottom:6%}
+.pic .d{width:100%;display:block;border-radius:14px;box-shadow:0 24px 70px #0007}
+.pic .m{position:absolute;right:0;bottom:0;width:23%;border-radius:clamp(12px,1.9vw,26px);border:clamp(3px,.45vw,6px) solid #0c0c10;box-shadow:0 18px 50px #0009}
+footer{background:var(--orange);color:var(--ink);padding:clamp(56px,8vw,120px) var(--g) 48px}
+footer h2{font-weight:800;font-size:clamp(40px,7.6vw,110px);line-height:.96;letter-spacing:-.04em;max-width:9em;text-wrap:balance}
+footer p{max-width:32em;margin:20px 0 28px;font-size:19px}footer .b{background:var(--ink);color:#fff}footer small{display:block;margin-top:56px;font-size:15px}
+#v{position:fixed;inset:0;z-index:5;background:var(--ink);display:grid;grid-template-rows:auto 1fr}#v[hidden]{display:none}
+#v nav{display:flex;align-items:center;gap:14px;padding:8px 12px}#v nav b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v button,#v nav a{min-height:44px;padding:0 16px;border-radius:12px;background:#ffffff1f;color:#fff;font-weight:500;display:flex;align-items:center;text-decoration:none;white-space:nowrap}#v nav a{background:var(--orange);color:var(--ink);font-weight:700}
+#v iframe{width:100%;height:100%;border:0;background:#fff}
+@media(max-width:699px){header{min-height:0}.fan{flex:none;height:264px;min-height:0;margin-top:40px}}
+@media(min-width:900px){.w{grid-template-columns:.8fr 1.5fr;align-items:center;gap:60px}.w:nth-child(even){grid-template-columns:1.5fr .8fr}.w:nth-child(even) .pic{order:-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="me">Abdenour Ralmia</div>
+  <h1>Websites you can play with</h1>
+  <p>I design websites, menus, packaging and posters for shops. Open one and try it.</p>
+  <div><a class="b" href="https://www.instagram.com/abdou._____.r_/" target="_blank" rel="noopener">Message me on Instagram</a></div>
+  <div class="fan" id="fan" aria-hidden="true"></div>
+</header>
+<main id="list"></main>
+<footer><h2>Want one for your shop?</h2><p>Send me the word WEBSITE and tell me what you sell. Write in English, French or Arabic.</p><a class="b" href="https://www.instagram.com/abdou._____.r_/" target="_blank" rel="noopener">Message me on Instagram</a><small>These are concept projects by Abdenour Ralmia. The shops, addresses and prices are invented. Photo and model credits are at the end of each website.</small></footer>
+<div id="v" hidden role="dialog" aria-modal="true" aria-labelledby="vn"><nav><button id="x" type="button">Back</button><b id="vn"></b><a href="https://www.instagram.com/abdou._____.r_/" target="_blank" rel="noopener">I want one</a></nav></div>
+<script src="works.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), W = self.WORKS, el = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
+  const pic = (w, k, cls, lazy) => el('img', { src: `thumbs/${w.id}-${k}.jpg`, className: cls, loading: lazy ? 'lazy' : 'eager', alt: k === 'd' ? `${w.name} on a computer` : `${w.name} on a phone` });
+  for (const w of W) {
+    const s = el('section', { className: 'w' }); s.style.setProperty('--bg', w.bg); s.style.setProperty('--fg', w.ink);
+    s.append(el('div', {}, el('p', { className: 'k', textContent: w.kind }), el('h2', { textContent: w.name }), el('p', { className: 't', textContent: w.line }), el('a', { className: 'b', href: '#' + w.id, textContent: 'Open the website' })),
+      el('a', { className: 'pic', href: '#' + w.id, tabIndex: -1 }, pic(w, 'd', 'd', true), pic(w, 'm', 'm', true)));
+    $('list').append(s);
+  }
+  const fan = () => { const n = Math.min(W.length, innerWidth < 700 ? 3 : 5), f = $('fan'); f.replaceChildren(...W.slice(0, n).map((w, i) => { const a = el('a', { href: '#' + w.id, tabIndex: -1 }, pic(w, 'm', '')); const im = a.firstChild, wide = innerWidth < 700 ? 88 : 96, iw = Math.max(150, Math.min(270, innerWidth * .19)), span = f.clientWidth - iw; im.style.left = (n > 1 ? span * i / (n - 1) : 0) + 'px'; im.style.top = [0, 46, 14, 58, 26][i] + 'px'; im.style.zIndex = [1, 2, 3, 2, 1][i]; return a; })); };
+  fan(); let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; fan(); } });
+  let back = null, y = 0;
+  const route = () => { const w = W.find(w => '#' + w.id === location.hash), v = $('v'); v.querySelector('iframe')?.remove();
+    if (w) { if (v.hidden) { back = document.activeElement; y = scrollY; } $('vn').textContent = `${w.name}, ${w.kind.toLowerCase()}`; v.append(el('iframe', { src: `${w.id}/index.html${w.hash || ''}`, title: `${w.name} website` })); v.hidden = false; document.body.style.overflow = 'hidden'; $('x').focus(); }
+    else if (!v.hidden) { v.hidden = true; document.body.style.overflow = ''; scrollTo({ top: y, behavior: 'instant' }); back?.focus?.({ preventScroll: true }); } };
+  const close = () => { location.hash = 'work'; };
+  $('x').onclick = close; addEventListener('keydown', e => { if (e.key === 'Escape' && !$('v').hidden) close(); }); addEventListener('hashchange', route); route();
+}
+</script>
+</body>
+</html>
