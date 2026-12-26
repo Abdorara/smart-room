@@ -1,0 +1,12 @@
+{
+  "redirects": [
+    { "source": "/:site([a-z0-9-]+)", "destination": "/:site/index.html", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/portfolio/index.html" },
+    { "source": "/works.js", "destination": "/portfolio/works.js" },
+    { "source": "/icon.png", "destination": "/portfolio/icon.png" },
+    { "source": "/thumbs/:file", "destination": "/portfolio/thumbs/:file" },
+    { "source": "/:site/:path*", "destination": "/sites/:site/:path*" }
+  ]
+}
