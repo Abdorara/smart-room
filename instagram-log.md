@@ -1,3 +1,17 @@
+# Plan of the week, 27 December 2026 to 2 January 2027
+
+Abdou asked for an organised plan on 26 December 2026. Both daily tasks follow this table. It comes before the rule about not returning to a field within ten days. If a subject turns out weak, change it for another one in the same field. On Saturday 2 January the design task adds the table of the next week in the same form, with other subjects.
+
+| Day | Website of the day (website Reel, story, image post) | Music | Design Reel and its story | Music | Quick Reel | Music |
+|---|---|---|---|---|---|---|
+| Day 1, Sunday 27 December | Pizzeria | italian | What is inside: headphones that open into their parts | house | Nawat coffee website on a laptop | hiphop |
+| Day 2, Monday 28 December | Real estate agency | house | Football shirt of an invented club | funk | Before and after: a restaurant menu | french |
+| Day 3, Tuesday 29 December | Gym (phone form) | trap | Perfume bottle and its box | french | One design tip for a shop owner | funk |
+| Day 4, Wednesday 30 December | Sneaker and clothes shop | hiphop | What is inside: an electric motor | trap | Three logos for one shop, which one do you prefer | house |
+| Day 5, Thursday 31 December | Traditional sweets | oriental | Van wrap for an invented delivery company | funk | Before and after: a shop sign | rai |
+| Day 6, Friday 1 January | Car care and garage (phone form) | funk | Magazine cover | italian | A satisfying loop: paper packaging that folds itself | hiphop |
+| Day 7, Saturday 2 January | Guest house in the desert | rai | What is inside: a wrist watch | house | Another strong moment of the Tanit car website | trap |
+
 # Instagram log
 
 One line for each piece, newest last. Do not repeat a subject, palette, layout or main effect.
