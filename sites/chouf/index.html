@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chouf, glasses shop</title>
+<meta name="claude:search" content="Website of an invented optician called Chouf. A blurred photo of a hillside town turns sharp only behind a pair of realistic 3D glasses that you move with a finger. You then choose a frame shape, a colour and the lenses, see the price in dinars and send the order on WhatsApp. English, French and Arabic, sky blue and cobalt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--ink:#0a2549;--sky:#bfe2f7;--cobalt:#1d4fd7;--pale:#e9f5fd}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.5 Rubik,Arial,sans-serif;color:var(--ink);background:var(--sky);overflow-x:clip}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,76px)}
+[dir=rtl] h1,[dir=rtl] h2{letter-spacing:0;line-height:1.2}
+button,a.go{font:inherit;color:inherit;cursor:pointer}
+a.go,button.go{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 28px;border:0;border-radius:27px;background:var(--cobalt);color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+main>section{position:relative;padding-inline:max(22px,calc(50vw - 610px))}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.skip{position:absolute;inset-inline-start:22px;top:-80px;background:#fff;padding:12px 18px;border-radius:12px;z-index:9;color:var(--ink)}.skip:focus{top:12px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+header{position:absolute;z-index:3;inset:0 0 auto;padding:18px max(22px,calc(50vw - 610px));display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:baseline;font-weight:800;line-height:1;letter-spacing:-.03em;direction:ltr}
+.logo i{font-style:normal}
+.lang{display:flex;gap:2px;background:#ffffffd9;border-radius:24px;padding:3px}
+.lang button{border:0;background:none;min-width:44px;height:42px;border-radius:21px;font-weight:500;font-size:15px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+#hero{height:100vh;height:100svh;min-height:560px;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:26px;color:#fff;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#hero h1{font-size:clamp(46px,8.4vw,112px);text-shadow:0 1px 26px #04203f8c}
+#hero p{margin:10px 0 18px;font-size:clamp(17px,1.6vw,21px);text-shadow:0 1px 14px #04203fb0}
+#hero button{align-self:flex-start;background:#fff;color:var(--ink);cursor:pointer}
+</style>
+<a class="skip" href="#frames" data-t="skip">Skip to the frames</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header><div class="logo" role="img" aria-label="Chouf"><i style="font-size:40px">C</i><i style="font-size:34px">h</i><i style="font-size:28px">o</i><i style="font-size:23px">u</i><i style="font-size:19px">f</i></div>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">عربي</button></div></header>
+<main>
+<section id="hero"><h1 data-t="h1">Chouf means look.</h1><p data-t="sub">Move the glasses over the town.</p><button type="button" class="go" id="wear" aria-pressed="false">Put them on</button></section>
+<style>
+#frames{z-index:1;min-height:100vh;min-height:100svh;padding-top:74px;padding-bottom:40px;display:grid;align-content:start}
+.stage{height:min(40vh,380px);touch-action:pan-y;cursor:grab}
+fieldset{border:0;padding:0}
+.pick{display:grid;gap:14px}
+.shape{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.shape label{display:grid;gap:5px;justify-items:center;padding:12px 8px 9px;border-radius:18px;background:#ffffff80;font-weight:500;cursor:pointer;font-size:16px}
+.shape svg{width:84%;height:auto;display:block}
+.shape input:checked+label{background:#fff;box-shadow:inset 0 0 0 3px var(--cobalt)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.col{display:flex;gap:4px}
+.col label{display:block;width:46px;height:46px;border-radius:50%;border:5px solid var(--sky);background:var(--c);cursor:pointer;box-shadow:inset 0 2px 5px #ffffff80,inset 0 -3px 7px #0003}
+.col input:checked+label{box-shadow:0 0 0 3px var(--cobalt),inset 0 2px 5px #ffffff80,inset 0 -3px 7px #0003}
+.glass{display:flex;background:#ffffff80;border-radius:24px;padding:3px}
+.glass label{min-height:42px;padding:0 17px;display:flex;align-items:center;border-radius:21px;cursor:pointer;font-weight:500}
+.glass input:checked+label{background:var(--ink);color:#fff}
+input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.sum b{display:block;font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.sum small{font-size:15px}
+.pick .go{flex:1 1 190px}
+@media(min-width:900px){#frames{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:50px;align-content:center;padding-block:90px}#frames h2{grid-column:2}.stage{grid-row:1/3;height:min(66vh,620px)}.pick{gap:24px;margin-top:30px}}
+</style>
+<section id="frames"><h2 data-t="h2">Pick your frame</h2><div class="stage" id="stage"></div>
+<div class="pick"><fieldset class="shape" id="shape" data-a="shape"></fieldset>
+<div class="row"><fieldset class="col" id="col" data-a="colour"></fieldset><fieldset class="glass" id="glass" data-a="lenses"></fieldset></div>
+<div class="row"><div class="sum" aria-live="polite"><b id="sum"></b><small id="what"></small></div><a class="go" id="order" target="_blank" rel="noopener" data-t="order">Order on WhatsApp</a></div></div></section>
+<style>
+#suits{background:#fff;z-index:2;padding-block:78px 70px}
+.cards{display:flex;gap:14px;margin:30px calc(-1*max(22px,50vw - 610px)) 0;padding-inline:max(22px,calc(50vw - 610px));overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;scrollbar-width:none}
+.cards article{flex:0 0 min(76vw,295px);scroll-snap-align:start;display:flex;flex-direction:column}
+.cards img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:26px;display:block}
+.cards h3{font-size:22px;font-weight:700;line-height:1.2;margin:16px 0 4px}
+.cards p{margin-bottom:12px}
+.cards button{margin-top:auto;align-self:flex-start;min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:23px;background:none;font-weight:700}
+@media(min-width:1290px){.cards{overflow:visible}.cards article{flex:1 1 0}}
+</style>
+<section id="suits"><h2 data-t="suits">Which one suits you?</h2><div class="cards" id="cards" tabindex="0"></div></section>
+<style>
+#prices{background:var(--cobalt);color:#fff;z-index:2;padding-block:78px;text-align:center}
+#prices ol{list-style:none;padding:0;margin:0 0 34px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
+#prices li{margin-top:.34em}
+#prices li b{font-weight:400;white-space:nowrap}
+#prices li:nth-child(1){font-size:clamp(39px,8.4vw,108px)}#prices li:nth-child(2){font-size:clamp(32px,6vw,76px)}#prices li:nth-child(3){font-size:clamp(26px,4.3vw,54px)}#prices li:nth-child(4){font-size:clamp(21px,3vw,38px)}#prices li:nth-child(5){font-size:17px;letter-spacing:0;margin-top:1em}
+#prices p{max-width:32em;margin:0 auto 24px;font-size:18px}
+#prices .go{background:#fff;color:var(--ink)}
+#prices :focus-visible{outline-color:#fff}
+</style>
+<section id="prices"><ol id="chart"></ol><p data-t="rx">Bring your prescription, or send a photo of it. Your glasses are ready in three days.</p><a class="go" id="send" target="_blank" rel="noopener" data-t="rxb">Send your prescription</a></section>
+<style>
+#visit{z-index:2;background:var(--ink);color:#fff;padding:0;display:grid}
+#visit img{width:100%;height:100%;min-height:300px;max-height:640px;object-fit:cover;display:block}
+#visit div{padding:52px 22px 56px}
+#visit dl{margin-top:26px;display:grid;gap:16px;font-size:18px}
+#visit dt{font-weight:700}#visit dd{margin:0}
+footer{position:relative;z-index:2;background:var(--ink);color:#cfe3f5;padding:22px max(22px,calc(50vw - 610px)) 34px;font-size:14px}
+@media(min-width:900px){#visit{grid-template-columns:1.15fr 1fr}#visit div{align-self:center;padding:60px max(22px,calc(50vw - 610px)) 60px 60px}[dir=rtl] #visit div{padding:60px 60px 60px max(22px,calc(50vw - 610px))}footer{border-top:1px solid #ffffff2e}}
+</style>
+<section id="visit"><img src="shop.jpg" alt="" loading="lazy" width="1700" height="1135"><div><h2 data-t="visit">Come and try them on</h2><dl><div style="padding:0"><dt data-t="open">Saturday to Thursday</dt><dd data-t="hours">9:00 to 18:30, closed on Friday</dd></div><div style="padding:0"><dt data-t="where">12 Rue des Mouettes, Mostaganem</dt><dd data-t="park">Parking in front of the shop</dd></div></dl></div></section>
+</main>
+<footer data-t="foot">Concept project by Abdenour Ralmia. The shop, address and prices are invented. Photos: Adobe Stock.</footer>
+<script type="module" src="shop.js"></script>
+<script type="module" src="glasses.js"></script>
+</body>
+</html>
