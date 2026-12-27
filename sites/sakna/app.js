@@ -90,14 +90,14 @@ function open(id, quick) { sel = id; const o = OPEN[id]; sp.first.to = o[0]; sp.
 function setHour(h) { hour = cl(h, 6, 22); sp.hour.to = hour; $('#hr').value = hour; $('#hr').setAttribute('aria-valuetext', tm(hour)); idle = 0; if (calm) sp.hour.x = hour; }
 const tm = h => { const m = Math.round(h*60/5)*5; return `${Math.floor(m/60)}:${String(m%60).padStart(2, '0')}`; };
 function size() {
-  const t = $('#top'); W = t.clientWidth; H = t.clientHeight; phone = W < 900; const d = still ? (typeof still === 'number' ? still : 1) : Math.min(devicePixelRatio || 1, phone ? 2 : 1.75);
+  for (const k in tagEls) tagEls[k]._w = 0; const t = $('#top'); W = t.clientWidth; H = t.clientHeight; phone = W < 900; const d = still ? (typeof still === 'number' ? still : 1) : Math.min(devicePixelRatio || 1, phone ? 2 : 1.75);
   R.setPixelRatio(d); R.setSize(W, H, false); const fs = phone ? W*.248 : Math.min(W*.247, H*.47); const c = $('#clock'); c.style.fontSize = fs + 'px'; c.style.top = (phone ? H*.13 : H*.115) + 'px';
 }
 function step(dt) {
-  clock += dt; idle += dt; spring(sp.first, 34, 10.5, dt); spring(sp.roof, 34, 10.5, dt); spring(sp.pitch, 30, 11, dt); spring(sp.near, 30, 11, dt); spring(sp.hour, 60, 15, dt); if (!drag) spring(sp.yaw, 26, 9, dt); sp.first.x = Math.max(-.0, sp.first.x); sp.roof.x = Math.max(sp.first.x, sp.roof.x);
+  clock += dt; idle += dt; spring(sp.first, 34, 10.5, dt); spring(sp.roof, 34, 10.5, dt); spring(sp.pitch, 30, 11, dt); spring(sp.near, 30, 11, dt); spring(sp.hour, 130, 21, dt); calmT = cl(calmT + ((drag || self.saknaTurn) ? -dt*7 : dt*(Math.abs(sp.yaw.v) > 9 ? -7 : 4))); if (!drag) spring(sp.yaw, 26, 9, dt); sp.first.x = Math.max(-.0, sp.first.x); sp.roof.x = Math.max(sp.first.x, sp.roof.x);
 }
 const v3 = new THREE.Vector3(), sunC = new THREE.Color(), cA = new THREE.Color('#ff7a2e').convertLinearToSRGB(), tagEls = {};
-let lastSky = '';
+let lastSky = '', calmT = 1;
 function paint() {
   const h = sp.hour.x, s = sunAt(h), lit = sst(-.005, .16, s.alt), nightK = 1 - sst(-.10, .20, s.alt), [sky, , nm] = day(h), ink = inkAt(h);
   // colour of the page
@@ -117,8 +117,10 @@ function paint() {
 const cs = $$('#clock span'); let shown = '';
 function clockText(h) { const t = tm(h).padStart(5, ' '); if (t !== shown) { shown = t; [0,1,3,4].forEach((k, i) => cs[i].textContent = t[k] === ' ' ? '' : t[k]); $('#clock').style.marginInlineStart = t[0] === ' ' ? '-.42em' : '0'; $('#clock').style.transform = ''; } }
 function tags(f, r) {
-  const k = sel === 'ground' ? cl((f - 7)/1.6) : sel === 'first' ? cl((r - f - 6)/1.6) : 0;
-  for (const m of ROOMS) { const e = tagEls[m.id]; if (m.p !== sel || k <= 0) { if (e._o) { e.style.opacity = 0; e._o = 0; } continue; } v3.set(m.x, (m.p === 'first' ? 3.12 + f : 0) + .9, m.z).project(cam); const x = (v3.x*.5 + .5)*W, y = (-v3.y*.5 + .5)*H; e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; e.style.opacity = k; e._o = k; }
+  const k = (sel === 'ground' ? cl((f - 7)/1.6) : sel === 'first' ? cl((r - f - 6)/1.6) : 0)*calmT, on = [];
+  for (const m of ROOMS) { const e = tagEls[m.id]; if (m.p !== sel || k <= 0) { if (e._o) { e.style.opacity = 0; e._o = 0; } continue; } v3.set(m.x, (m.p === 'first' ? 3.12 + f : 0) + .9, m.z).project(cam); if (!e._w) { e._w = e.offsetWidth; e._h = e.offsetHeight; } on.push({ e, x:(v3.x*.5 + .5)*W, y:(-v3.y*.5 + .5)*H }); }
+  // names never cover each other: the lower one moves down
+  on.sort((a, b) => a.y - b.y); on.forEach((a, i) => { for (let j = 0; j < i; j++) { const b = on[j]; if (Math.abs(a.x - b.x) < (a.e._w + b.e._w)/2 + 3 && a.y - b.y < b.e._h + 3) a.y = b.y + b.e._h + 3; } a.e.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) translate(-50%,-50%)`; a.e.style.opacity = k; a.e._o = k; });
 }
 
 /* ---------- words on the page ---------- */
@@ -135,7 +137,7 @@ function words() {
 }
 function setLang(l) {
   lang = l; li = ['en','fr','ar'].indexOf(l); root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; const t = L[l]; $$('[data-t]').forEach(e => e.textContent = t[e.dataset.t]); $$('[data-a]').forEach(e => e.setAttribute('aria-label', t[e.dataset.a])); $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); document.title = t.title;
-  ROOMS.forEach(m => tagEls[m.id].innerHTML = `${m.n[li]} <b>${m.a} ${t.sqm}</b>`); chart(); words(); try { localStorage.setItem('sakna', l); } catch {}
+  ROOMS.forEach(m => { const e = tagEls[m.id]; e.innerHTML = `${m.n[li]} <b>${m.a} ${t.sqm}</b>`; e._w = 0; }); chart(); words(); try { localStorage.setItem('sakna', l); } catch {}
 }
 function chart() {
   const c = $('#chart'); c.innerHTML = ''; let last = ''; const add = (h, k) => { const e = document.createElement('div'); e.className = k; e.innerHTML = h; c.append(e); return e; };
