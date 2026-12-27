@@ -32,3 +32,8 @@ One line for each piece, newest last. Do not repeat a subject, palette, layout o
 | 2026-12-26 | Catalogue | Bab Nouar, "The flower book" (bab-nouar-catalogue.jpg) | sun yellow, pink, leaf green | Printed flower catalogue lying among real flowers, open price page and red peony cover |
 | 2026-12-26 | Website | Chouf, optician (source in sites/chouf) | sky blue, cobalt, navy, Rubik | Town photo out of focus, sharp only behind 3D glasses you move; "put them on" zoom; frame, colour and lens picker; price list set like an eye chart |
 | 2026-12-26 | Story | Chouf (chouf-story.mp4) and Bab Nouar catalogue with turning pages (bab-nouar-catalogue-story.mp4) | as above | Glasses bring the end card into focus; printed catalogue opens in 3D |
+| 2026-12-27 | Website Reel (Day 1), story, image post | Tira Tira, pizzeria (source in sites/tira-tira, tira-tira-reel.mp4, tira-tira-story.mp4, tira-tira-menu.jpg) | lilac, aubergine, tomato red, cheese yellow | Pull a 3D slice and the cheese stretches and snaps while the title widens; pizza of two halves whose slices flip; WhatsApp order. Reel: one shot of a laptop in a dim room, loops, 15 s, music italian (seed 5). Story and image: folding menu that pulls open, one letter on each panel, music italian (seed 8) |
+
+# Lessons from the numbers
+
+- 2026-12-27: the three Reels of 26 December (all with a 3D phone, fast cuts and an end card) had 97 (Tanit, 21 s), 84 (Chouf, 13 s) and 81 plays (Bab Nouar, 16 s) after one day, 9 to 10 likes each. The subject changed almost nothing, so the form has to change: from today one shot of a laptop that starts in the middle of the action. Compare it next Sunday with the phone form of Tuesday and Friday.

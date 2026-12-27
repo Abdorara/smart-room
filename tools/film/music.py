@@ -92,21 +92,39 @@ def french(bars, r):
                 s.n(0, t + k / 2, .46, m - (1 if g else 0), 98 if k % 2 == 0 else 84)
     return s
 def italian(bars, r):
-    s = Song(168, 3); s.inst(0, 25, 112, 72, bank=16, rev=45); s.inst(1, 24, 98, 38, rev=25); s.inst(2, 32, 102, 64, rev=10); s.inst(3, 21, 96, 94, rev=45); s.inst(D, 0, 116)
-    prog = [(45, [57, 60, 64]), (40, [56, 59, 64]), (45, [57, 60, 64]), (45, [57, 60, 64]), (43, [55, 59, 62]), (48, [55, 60, 64]), (40, [56, 59, 64]), (45, [57, 60, 64])]
-    pat = r.choice([[0, 1, 2, 3, 2, 1], [2, 1, 0, 1, 2, 3], [3, 2, 3, 1, 2, 0]])
+    """Tarantella for dancing: two strong beats in each bar, mandolins in thirds, accordion, clean guitar, plucked bass, a break and a build-up before the loop."""
+    s = Song(168, 3); s.inst(0, 25, 116, 82, bank=16, rev=38); s.inst(5, 25, 100, 40, bank=16, rev=42); s.inst(1, 24, 96, 34, rev=22); s.inst(2, 33, 118, 64, rev=6); s.inst(3, 21, 108, 92, rev=40); s.inst(4, 48, 66, 64, rev=70); s.inst(6, 11, 84, 70, rev=60); s.inst(D, 0, 120)
+    Am, E7, Dm, F, C, G = (45, [57, 60, 64]), (40, [56, 59, 62]), (38, [57, 62, 65]), (41, [57, 60, 65]), (48, [55, 60, 64]), (43, [55, 59, 62])
+    form = {14: [Am, Am, E7, Am, Dm, Am, E7, Am, F, C, Dm, Am, E7, E7]}.get(bars) or [[Am, Am, E7, Am, Dm, Am, E7, E7], [F, C, Dm, Am, Dm, Am, E7, E7]][0] * (bars // 8 + 1)
+    A, B = r.sample([[0, 2, 4, 3, 2, 1], [4, 2, 3, 1, 2, 0], [2, 3, 4, 5, 4, 2], [5, 4, 2, 4, 1, 2], [0, 1, 2, 4, 5, 4]], 2); half = max(2, round(bars * 4.5 / 14)) if bars >= 8 else bars; build = bars - 2 if bars >= 8 else 99
+    S = [69, 71, 72, 74, 76, 77, 80, 81, 83, 84]
+    def fit(m, C): return m if (m % 12) in {c % 12 for c in C} else min((c + 12 * k for c in C for k in range(0, 4)), key=lambda x: abs(x - m))
     for b in range(bars):
-        t = b * 3; R, C = prog[b % 8]; T = [c + 12 for c in C] + [C[0] + 24, C[1] + 24]
-        s.n(2, t, .7, R - 12 if R > 44 else R, 104); s.n(2, t + 1.5, .7, R + 7 - 12, 88)
-        for o in (.5, 1, 2, 2.5): s.chord(1, t + o, .2, C, 74, .012)
-        for k in range(6): s.n(D, t + k / 2, .1, TAMB, 92 if k % 3 == 0 else 50)
-        s.n(D, t, .1, KICK, 70); s.n(D, t + 1.5, .1, CLAP, 56)
-        if b % 4 == 3:
-            m = T[3] if b % 8 == 7 else T[2] + 0
-            for k in range(20): s.n(0, t + k * .14, .13, m, 70 + k * 1.6, .002); 
+        t = b * 3; R, C = form[b % len(form)]; low = R if R < 44 else R - 12; second = half <= b < build; up = b >= build
+        # drums: kick on both strong beats, clap on the second, tambourine in triplets
+        if not (up and b == bars - 1):
+            for o in (0, 1.5): s.n(D, t + o, .2, KICK, 124, .001)
+            s.n(D, t + 1.5, .2, CLAP, 116, .002); s.n(D, t + 1.5, .2, SN, 88, .002)
+        for k in range(6): s.n(D, t + k / 2, .1, TAMB, 104 if k % 3 == 0 else 60 if k % 3 == 2 else 44); s.n(D, t + k / 2, .1, HH, 70 if k % 3 == 2 else 40)
+        if b % 2: s.n(D, t + 2.5, .2, KICK, 84); s.n(D, t + 1, .2, OPCO, 74)
+        if b in (0, half): s.n(D, t, 1, CRASH, 100)
+        if up:
+            for k in range(12 if b == bars - 1 else 6): q = 12 if b == bars - 1 else 6; s.n(D, t + k * 3 / q, .1, SN, 46 + (k + (6 if b == bars - 1 else 0)) * 4.2, .002)
+        # bass jumps between root and fifth
+        for o, i, v in ((0, 0, 116), (1, 12, 74), (1.5, 7, 108), (2.5, 12, 82)): s.n(2, t + o, .42, low + i, v)
+        for o in (.5, 1, 2, 2.5): s.chord(1, t + o, .16, C + [C[0] + 12], 92, .010)
+        if second or up: s.chord(4, t, 2.9, [c + 12 for c in C], 62)
+        line = (A if b % 2 == 0 else B) if not second else (B if b % 2 == 0 else A)
+        if up:
+            for k in range(6): m = fit(S[min(9, k // 2 + (b - build) * 3 + 2)], C); s.n(0, t + k / 2, .4, m, 96 + k * 3); s.n(5, t + k / 2, .4, fit(m - 4, C), 82); s.n(3, t + k / 2, .4, m, 84)
+        elif b % 4 == 3:
+            m = fit(S[5 if b % 8 == 3 else 7], C); [s.n(0, t + k * .125, .11, m, 82 + 8 * (k % 2 == 0) + k, .002) for k in range(18)]; [s.n(5, t + k * .125 + .06, .11, fit(m - 4, C), 66 + k, .002) for k in range(18)]
         else:
-            for k in range(6): s.n(0, t + k / 2, .42, T[pat[(k + b * 2) % 6]], 104 if k % 3 == 0 else 86)
-        if b % 2 == 0: s.chord(3, t, 5.6, C, 54)
+            for k in range(6):
+                m = S[line[k] + (1 if b % 4 == 2 else 0)]; m = fit(m, C) if k % 3 == 0 else m; v = 116 if k % 3 == 0 else 92; lead = 3 if second else 0
+                s.n(lead, t + k / 2, .44, m, v); s.n(0 if second else 5, t + k / 2, .40, fit(m - 3, C), v - 24)
+                if second: s.n(6, t + k / 2, .3, m + 12, v - 34)
+        if not second and not up: s.chord(3, t + .5, .3, C, 74); s.chord(3, t + 2, .3, C, 78)
     return s
 def house(bars, r):
     s = Song(122, 4); s.inst(0, 1, 96, 64, rev=45); s.inst(1, 38, 86, 64, rev=4); s.inst(2, 81, 62, 88, rev=60); s.inst(3, 50, 64, 40, rev=70); s.inst(D, 24, 118)
