@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sakna, a house you can open</title>
+<meta name="description" content="Lift the roof, take the floors apart, turn the sun around the house, then book the visit.">
+<meta property="og:title" content="Sakna, a house you can open">
+<meta property="og:description" content="Lift the roof, take the floors apart, turn the sun around the house, then book the visit.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/sakna-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/sakna">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc46b">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="house.bin" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#sun" data-t="skip">Skip the model</a>
+<header>
+  <a class="logo" href="#top">Sakna</a>
+  <nav><a href="#sun" data-t="n1">Sun hours</a><a href="#visit" data-t="n2">Book a visit</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+</header>
+<main>
+<section id="top">
+  <div id="clock" aria-hidden="true" dir="ltr"><span></span><span></span><i>:</i><span></span><span></span></div>
+  <canvas id="gl" role="img" data-a="model" aria-label="Scale model of the house, seen from the garden"></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div class="info">
+    <h1 id="nm"></h1>
+    <p id="ds" aria-live="polite"></p>
+    <div class="buy"><b id="pr"></b><a class="go" href="#visit" id="bk" data-t="n2">Book a visit</a></div>
+  </div>
+  <div id="floors" role="group" data-a="floors" aria-label="Open the house"></div>
+  <div id="dial"><label for="hr" class="vh" data-t="hour">Hour of the day</label><input id="hr" type="range" min="6" max="22" step="0.05" value="17.3" dir="ltr"><div class="ticks" dir="ltr" aria-hidden="true"><span>6:00</span><span>10:00</span><span>14:00</span><span>18:00</span><span>22:00</span></div></div>
+</section>
+<section id="sun">
+  <div class="head"><h2 data-t="s1">When does the sun come in?</h2><p data-t="s2">Each square is half an hour on 21 March. The more yellow, the more of the floor is in the sun. Touch one to see that moment in the model.</p></div>
+  <div id="chart"></div>
+</section>
+<section id="visit">
+  <h2 data-t="v1">Which part do you want to visit?</h2>
+  <div class="offers" role="radiogroup" data-a="part" aria-label="Part of the house"></div>
+  <div class="when"><div><h3 data-t="v2">Day</h3><div class="chips" id="days" role="radiogroup" data-a="day" aria-label="Day"></div></div><div><h3 data-t="v3">Hour</h3><div class="chips" id="times" role="radiogroup" data-a="time" aria-label="Hour" dir="ltr"></div></div></div>
+  <a class="go big" id="wa" target="_blank" rel="noopener"></a>
+</section>
+<footer><p><b data-t="f0">Sakna, office on the port road, Mostaganem</b><br><span data-t="f1">Saturday to Thursday, 9:00 to 18:00</span></p><p class="small"><span data-t="f2">Concept website by Abdenour Ralmia. The agency, the house and the prices are invented.</span> <span data-t="f3">3D model made for this site.</span></p></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
