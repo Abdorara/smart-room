@@ -38,10 +38,12 @@ const LAT = 35.93*rad; function sunAt(h) { const H = (h - 13.12)*15*rad, alt = M
 
 /* ---------- scene ---------- */
 const canvas = $('#gl'), still = self.still || 0, small = Math.min(innerWidth, innerHeight) < 600;
-const R = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, preserveDrawingBuffer:!!still, powerPreference:'high-performance' });
-R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.setClearColor(0, 0);
+let R = null; try { R = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, preserveDrawingBuffer:!!still, powerPreference:'high-performance' }); } catch {}
+// a device without 3D gets pictures of the model, everything else on the page works the same
+let flat = null; const goFlat = () => { if (flat) return; R = null; flat = new Image(); flat.id = 'flat'; flat.alt = ''; canvas.style.visibility = 'hidden'; canvas.after(flat); };
+if (!R) goFlat(); else { R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.setClearColor(0, 0); }
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(22, 1, 1, 200);
-const env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
+const env = !R ? null : new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 const sun = new THREE.DirectionalLight('#fff', 3); sun.castShadow = true; sun.shadow.mapSize.setScalar(small && !still ? 2048 : 4096); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035; sun.shadow.radius = 1.4; scene.add(sun, sun.target);
 const layer = {}; for (const k of ['base','ground','first','roof']) { layer[k] = new THREE.Group(); scene.add(layer[k]); }
 const U = {}; for (const k in layer) U[k] = { uLm:{ value:null }, uTex:{ value:null }, uIn:{ value:1 }, uSky:{ value:new THREE.Color() }, uLamp:{ value:new THREE.Color() }, uGlow:{ value:0 }, uOff:{ value:0 }, uSunB:{ value:new THREE.Color() } };
@@ -91,7 +93,7 @@ function setHour(h) { hour = cl(h, 6, 22); sp.hour.to = hour; $('#hr').value = h
 const tm = h => { const m = Math.round(h*60/5)*5; return `${Math.floor(m/60)}:${String(m%60).padStart(2, '0')}`; };
 function size() {
   for (const k in tagEls) tagEls[k]._w = 0; const t = $('#top'); W = t.clientWidth; H = t.clientHeight; phone = W < 900; const d = still ? (typeof still === 'number' ? still : 1) : Math.min(devicePixelRatio || 1, phone ? 2 : 1.75);
-  R.setPixelRatio(d); R.setSize(W, H, false); const fs = phone ? W*.248 : Math.min(W*.247, H*.47); const c = $('#clock'); c.style.fontSize = fs + 'px'; c.style.top = (phone ? H*.13 : H*.115) + 'px';
+  if (R) { R.setPixelRatio(d); R.setSize(W, H, false); } const fs = phone ? W*.248 : Math.min(W*.247, H*.47); const c = $('#clock'); c.style.fontSize = fs + 'px'; c.style.top = (phone ? H*.13 : H*.115) + 'px';
 }
 function step(dt) {
   clock += dt; idle += dt; spring(sp.first, 34, 10.5, dt); spring(sp.roof, 34, 10.5, dt); spring(sp.pitch, 30, 11, dt); spring(sp.near, 30, 11, dt); spring(sp.hour, 130, 21, dt); calmT = cl(calmT + ((drag || self.saknaTurn) ? -dt*7 : dt*(Math.abs(sp.yaw.v) > 9 ? -7 : 4))); if (!drag) spring(sp.yaw, 26, 9, dt); sp.first.x = Math.max(-.0, sp.first.x); sp.roof.x = Math.max(sp.first.x, sp.roof.x);
@@ -102,6 +104,7 @@ function paint() {
   const h = sp.hour.x, s = sunAt(h), lit = sst(-.005, .16, s.alt), nightK = 1 - sst(-.10, .20, s.alt), [sky, , nm] = day(h), ink = inkAt(h);
   // colour of the page
   const key = css(sky); if (key !== lastSky) { lastSky = key; root.style.setProperty('--sky', key); root.style.setProperty('--ink', css(ink)); root.style.setProperty('--n', css(nm)); root.style.setProperty('--sunc', nightK > .7 ? '#f2f4ff' : '#fff2b8'); if (!still) $('meta[name=theme-color]').content = key; }
+  if (flat) { const f = `still-${sel}.webp`; if (!flat.src.endsWith(f)) flat.src = f; flat.style.filter = `brightness(${mix(1, .42, nightK).toFixed(3)}) saturate(${mix(1, .8, nightK).toFixed(3)})`; clockText(h); return; }
   // light
   const warm = sst(.03, .62, s.alt); sunC.setRGB(1, mix(.50, .93, warm), mix(.20, .82, warm)); const moon = 1 - sst(-.10, -.02, s.alt); if (moon > 0) sun.color.setRGB(.42, .55, 1); else sun.color.copy(sunC); sun.intensity = moon > 0 ? 1.15*moon : 4.3*lit;
   const skyI = mix(.46, .52, sst(-.12, .30, s.alt)); const g = (sky[0]+sky[1]+sky[2])/3;
@@ -160,7 +163,7 @@ $('#hr').style.setProperty('--day', `linear-gradient(90deg,${DAY.map(d => `${d[1
 /* ---------- start ---------- */
 let first = 'en'; try { first = localStorage.getItem('sakna') || 'en'; } catch {} const hs = location.hash.slice(1); if (L[hs]) first = hs;
 setLang(first); size(); setHour(17.3);
-const ready = Promise.all([load(), document.fonts.load('800 100px Unb')]).then(() => {
+const ready = Promise.all([R ? load().catch(e => { console.warn(e); goFlat(); }) : 0, document.fonts.load('800 100px Unb').catch(() => 0)]).then(() => {
   size(); paint(); let last = 0, busy = true; if (!still && !calm) { sp.yaw.x = -62; sp.hour.x = 14.5; }
   const loop = t => { const dt = Math.min(.05, (t - last)/1000 || .016); last = t; if (scrollY < H) { for (let i = 0, n = Math.ceil(dt/.009); i < n; i++) step(dt/n); paint(); } requestAnimationFrame(loop); };
   if (!still) requestAnimationFrame(loop);
