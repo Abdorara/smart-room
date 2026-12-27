@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Fuller tracks for Reels: drums, bass and plucks made here from scratch, chords and tunes from real samples (FluidR3 GM), the chords breathe with the kick.
+  python3 beats.py house 12 out.wav --seed 3 --form AABCAD
+Styles: house, lofi, trap. One letter of the form for each bar:
+  A everything   B break: only kick, deep bass and soft chords   C build-up: rolling claps, rising noise   D everything, with a fill that leads back to the first bar
+The track fills SECONDS exactly and loops without a gap (every tail runs over into the beginning)."""
+import sys, os, random, subprocess, tempfile, json, wave, numpy as np
+from scipy.signal import butter, sosfilt, fftconvolve
+import music as M
+SR = 48000; rng = np.random.default_rng(5); TAU = 2 * np.pi
+hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+def flt(x, kind, f, order=2): return sosfilt(butter(order, np.array(f) / (SR / 2), kind, output='sos'), x)
+def tt(d): return np.arange(int(d * SR)) / SR
+def noise(d): return rng.normal(0, 1, int(d * SR))
+class Mix:
+    def __init__(s, sec): s.n = int(round(sec * SR)); s.b = {}
+    def bus(s, k): return s.b.setdefault(k, np.zeros((s.n, 2)))
+    def add(s, k, x, t, g=1., pan=0.):
+        b = s.bus(k); i = int(round(t * SR)); x = np.asarray(x); L = len(x)
+        for q in range(0, L, s.n): # tails wrap around, so that the loop has no gap
+            y = x[q:q + s.n]; idx = (np.arange(len(y)) + i + q) % s.n; b[idx, 0] += y * g * min(1, 1 - pan); b[idx, 1] += y * g * min(1, 1 + pan)
+def kick(f0=165, f1=49, sweep=.045, dec=.26, click=.5, drive=1.6):
+    t = tt(dec * 2.4); f = f1 + (f0 - f1) * np.exp(-t / sweep) + 900 * np.exp(-t / .004); x = np.sin(TAU * np.cumsum(f) / SR) * np.exp(-(t / dec) ** 1.6); c = flt(noise(.012), 'highpass', 1800) * np.exp(-tt(.012) / .003); x = np.tanh(x * drive) / np.tanh(drive); x[:len(c)] += c * click * .5; x[:40] *= np.linspace(0, 1, 40); return x
+def clap(dec=.13, lo=850, hi=4200):
+    x = np.zeros(int(.4 * SR)); 
+    for i, o in enumerate((0, .011, .021, .030)): e = np.exp(-tt(.4 - o) / (.006 if i < 3 else dec)); y = noise(.4 - o)[:len(e)] * e; x[-len(y):] += y * (.6 if i < 3 else 1)
+    return flt(x, 'bandpass', [lo, hi]) * 1.3
+def snare(tone=188, dec=.16, bright=6500): t = tt(.4); return .75 * np.sin(TAU * np.cumsum(tone + 90 * np.exp(-t / .012)) / SR) * np.exp(-t / .075) + flt(noise(.4), 'bandpass', [900, bright]) * np.exp(-t / dec) * .85
+def hat(dec=.035, f=8200):
+    t = tt(max(.06, dec * 5)); m = sum(np.sign(np.sin(TAU * q * t + i)) for i, q in enumerate((3170, 4210, 5330, 6090, 7430, 8810))) / 6; return flt(m * .5 + noise(len(t) / SR + 1e-9)[:len(t)] * .5, 'highpass', f, 4) * np.exp(-t / dec)
+def shaker(): t = tt(.09); return flt(noise(.09), 'bandpass', [5200, 11000]) * np.sin(np.pi * t / .09) ** 1.5
+def rim(): t = tt(.06); return (np.sin(TAU * 1720 * t) * .6 + np.sin(TAU * 480 * t)) * np.exp(-t / .011)
+def bass(m, d, bright=700, sub=.8):
+    t = tt(d + .05); f = hz(m); ph = f * t; s = 2 * (ph % 1) - 1; q = np.sign(np.sin(TAU * ph * 1.003)); x = s * .55 + q * .35; env = np.exp(-t / .16)
+    x = flt(x, 'lowpass', bright, 2) * (.55 + .45 * env) + .25 * flt(x, 'bandpass', [bright, bright * 3.2]) * env; x = np.tanh(x * 1.4) * .8 + sub * np.sin(TAU * f * t); g = np.minimum(1, t / .004) * np.clip((d + .04 - t) / .04, 0, 1); return x * g * .6
+def warm(m, d): t = tt(d + .08); f = hz(m); x = np.sin(TAU * f * t) + .28 * np.sin(TAU * 2 * f * t + .4) * np.exp(-t / .3) + .10 * np.sin(TAU * 3 * f * t) * np.exp(-t / .12); return np.tanh(x * 1.2) * np.minimum(1, t / .006) * np.clip((d + .07 - t) / .07, 0, 1) * np.exp(-t / 1.6) * .75
+def b808(m, d, glide=None):
+    t = tt(d + .1); f = np.full(len(t), hz(m)); 
+    if glide: k = np.clip((t - d * .55) / (d * .18), 0, 1); f = hz(m) * (hz(glide) / hz(m)) ** (k * k * (3 - 2 * k))
+    f = f + 60 * np.exp(-t / .02); x = np.sin(TAU * np.cumsum(f) / SR); x = np.tanh(x * 2.3) * .8 + .15 * np.tanh(x * 7); return x * np.exp(-t / (d * .9)) * np.clip((d + .08 - t) / .08, 0, 1) * np.minimum(1, t / .003)
+def pluck(m, d=.5, bright=3200, det=.006):
+    t = tt(d); f = hz(m); x = sum(2 * ((f * (1 + det * k) * t + .13 * k) % 1) - 1 for k in (-2, -1, 0, 1, 2)) / 5; e = np.exp(-t / .11); lo = flt(x, 'lowpass', 900); hi = flt(x, 'lowpass', bright); return (lo * (1 - e) + hi * e) * np.exp(-t / (d * .36)) * np.minimum(1, t / .003)
+def riser(d): 
+    x = noise(d); n = len(x); out = np.zeros(n); K = 24
+    for i in range(K): a, b = i * n // K, (i + 1) * n // K; f = 350 * (26 ** ((i + 1) / K)); y = flt(x[max(0, a - 2000):b], 'bandpass', [f * .7, min(f * 1.5, 20000)]); out[a:b] = y[-(b - a):]
+    return flt(out, 'lowpass', 14000) * (np.arange(n) / n) ** 2.2
+def verb(x, d=1.1, pre=.012, lo=300, hi=7000): # room made of dying noise, wrapped around the loop
+    n = len(x); o = np.zeros_like(x); r = np.random.default_rng(9)
+    for c in (0, 1): ir = r.normal(0, 1, int(d * SR)) * np.exp(-tt(d) / (d / 5.5)); ir = flt(ir, 'bandpass', [lo, hi]); ir /= np.sqrt((ir ** 2).sum()); y = fftconvolve(np.concatenate([x[:, c]] * 2), ir); o[:, c] = np.roll(y[n:2 * n], int(pre * SR))
+    return o
+def echo(x, t, fb=.42, n=5): 
+    o = np.zeros_like(x); 
+    for k in range(1, n + 1): y = np.roll(x, int(k * t * SR), 0) * fb ** k; o += y if k % 2 else y[:, ::-1]
+    return o
+def duck(sec, times, depth=.75, rel=.24):
+    n = int(round(sec * SR)); g = np.ones(n); t = tt(rel * 1.6); e = 1 - depth * np.exp(-(t / rel) ** 2 * 2.2); e[:200] = np.linspace(1, e[200], 200)
+    for q in times: idx = (np.arange(len(e)) + int(q * SR)) % n; g[idx] = np.minimum(g[idx], e)
+    return g[:, None]
+def gm(song, bpm, total, sec): # chords and tunes from the samples: three rounds, the middle one is kept
+    d = tempfile.mkdtemp(); M.midi(song, 3, bpm, total, d + '/a.mid'); subprocess.run(['fluidsynth', '-ni', '-q', '-r', str(SR), '-g', '.6', '-R', '1', '-C', '1', '-F', d + '/a.wav', M.SF, d + '/a.mid'], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    w = wave.open(d + '/a.wav'); a = np.frombuffer(w.readframes(-1), np.int16).reshape(-1, 2) / 32768; n = int(round(sec * SR)); return a[n:2 * n]
+def eq(x, kind, f, o=2): return np.stack([flt(np.concatenate([x[:, c]] * 2), kind, f, o)[len(x):] for c in (0, 1)], 1)
+
+def house(bars, form, bpm, r, sec):
+    s = M.Song(bpm, 4); s.inst(0, 1, 104, 60, rev=30); s.inst(1, 17, 78, 74, rev=25); s.inst(2, 50, 70, 40, rev=70); s.inst(3, 48, 78, 90, rev=70); m = Mix(sec); q = 60 / bpm; ks = []
+    P = r.choice([[(41, [60, 63, 67, 72]), (37, [60, 65, 68, 72]), (44, [58, 63, 67, 72]), (39, [58, 62, 67, 70])], [(45, [59, 64, 67, 72]), (41, [57, 60, 64, 72]), (48, [59, 64, 67, 71]), (43, [57, 62, 67, 71])], [(38, [60, 65, 69, 72]), (43, [58, 62, 65, 70]), (36, [58, 62, 67, 70]), (41, [57, 60, 65, 69])]])
+    top = r.choice([[(0, 3), (.75, 2), (1.5, 3), (2.25, 1), (3, 2), (3.5, 3)], [(.5, 2), (1, 3), (1.75, 1), (2.5, 3), (3.25, 2)], [(0, 3), (.5, 2), (1.25, 3), (2, 1), (2.75, 2), (3.5, 1)]])
+    st = r.choice([(0, .75, 1.5, 2.5, 3.25), (0, .75, 1.75, 2.5, 3.5), (.5, 1.25, 2, 2.75, 3.5)])
+    K, C, H, O, SH = kick(), clap(), hat(.028), hat(.15, 7200), shaker(); s2 = snare(210, .10)
+    for b in range(bars):
+        F = form[b]; t0 = b * 4
+        for h in (0, 1):
+            R, N = P[(b * 2 + h) % 4]; t = t0 + h * 2
+            if F in 'AD':
+                for o in st:
+                    if o // 2 == h: s.chord(0, t0 + o, .22, N + [N[0] + 12], 104); s.chord(1, t0 + o, .16, N, 88)
+                s.chord(2, t, 1.95, [n + 12 for n in N[1:]], 62)
+            else: s.chord(2, t, 1.95, N, 66); s.chord(3, t, 1.95, [N[0], N[2]], 56)
+            if F == 'C' : [s.chord(0, t + o, .2, [n + 12 for n in N], 70 + 14 * h + 8 * o) for o in (0, .75, 1.5)]
+            for o, i, d in ([(.5, 0, .3), (.75, 12, .18), (1.5, 0, .3), (1.75, 7, .18)] if F in 'AD' else [(.02, 0, .85), (1.02, 0, .85)] if F == 'B' else [(0, 0, 1.7)]): m.add('bass', bass(R - 12 + i, d * q, 900 if F in 'AD' else 320, .8 if F in 'AD' else 1.3), (t + o) * q, .62 if F != 'B' else .8)
+        for k in range(4):
+            if not (F == 'D' and k == 3) and not (F == 'C' and k >= 3): m.add('kick', K, (t0 + k) * q, 1.); ks.append((t0 + k) * q)
+            if F in 'AD': m.add('top', O, (t0 + k + .5) * q, .30, .15)
+            if F in 'AD' and k % 2: m.add('clap', C, (t0 + k) * q, .62)
+        for k in range(16):
+            if F in 'AD': m.add('top', H, (t0 + k / 4) * q + (.012 if k % 2 else 0), (.26 if k % 4 == 2 else .15) * r.uniform(.8, 1.1), -.25); m.add('top', SH, (t0 + k / 4) * q, .20 if k % 2 else .10, .35)
+            if F == 'B' and k % 4 == 2: m.add('top', H, (t0 + k / 4) * q, .10)
+        if F in 'AD': [m.add('pl', pluck(P[(b * 2 + int(o // 2)) % 4][1][i] + 12, .5), (t0 + o) * q, .30, .3 * (-1) ** i) for o, i in top]
+        if F == 'B': [m.add('pl', pluck(P[(b * 2 + int(o // 2)) % 4][1][i] + 12, .5, 1500), (t0 + o) * q, .13) for o, i in top[::2]]
+        if F == 'C':
+            for k in range(16):
+                if k < 8 and k % 2 == 0 or 8 <= k: m.add('clap', s2, (t0 + k / 4) * q, .10 + .024 * k)
+            m.add('fx', riser(4 * q), t0 * q, .34)
+        if F == 'D':
+            m.add('fx', riser(2 * q), (t0 + 2) * q, .30); [m.add('clap', s2, (t0 + 3 + k / 4) * q, .22 + .07 * k) for k in range(4)]; m.add('clap', s2, (t0 + 3.875) * q, .42)
+        if b == 0 or (form[b - 1] == 'C'): cr = flt(noise(1.6), 'highpass', 4200) * np.exp(-tt(1.6) / .42); m.add('fx', cr, t0 * q, .20)
+    ch = gm(s, bpm, bars * 4, sec); ch = eq(ch, 'highpass', 170); g = duck(sec, ks, .72, .22); W = m.bus
+    wet = verb(W('clap') * .5 + W('pl') * .5 + ch * .25, 1.0)
+    ba = W('bass') * duck(sec, ks, .85, .20); ba = ba * .42 + eq(np.tanh(ba * 3), 'bandpass', [160, 1400]) * .30 # the overtones carry the bass on a phone
+    return W('kick') * .60 + ba + ch * 4.6 * g + (W('pl') + echo(W('pl'), q * .75) * .8) * 1.5 * g + W('clap') * .95 + W('top') * 1.15 + W('fx') * 1.1 + wet * .55 * g
+
+def lofi(bars, form, bpm, r, sec):
+    s = M.Song(bpm, 4); s.inst(0, 4, 112, 58, rev=35); s.inst(1, 11, 112, 88, rev=60); s.inst(2, 26, 100, 36, rev=45); s.inst(3, 48, 54, 64, rev=70); m = Mix(sec); q = 60 / bpm; ks = []; sw = .085
+    P = r.choice([[(38, [60, 64, 65, 69]), (43, [59, 64, 65, 69]), (36, [59, 62, 64, 67]), (45, [61, 64, 67, 70])], [(41, [57, 60, 64, 67]), (40, [55, 59, 62, 67]), (38, [57, 60, 65, 69]), (43, [57, 60, 64, 65])]])
+    pent = [69, 72, 74, 76, 79, 81]; mot = []; p = 3; t = r.choice([.5, 1.])
+    while t < 7.2: d = r.choice([.5, .5, .75, 1, 1.5]); mot.append((t, pent[p], min(d, 1.2))); p = max(0, min(5, p + r.choice([-2, -1, -1, 1, 1, 2]))); t += d
+    K, S, H, O, RM = kick(120, 52, .035, .20, .35, 2.2), snare(182, .13, 5200), hat(.03, 7600), hat(.12, 6800), rim(); sn = S + np.pad(clap(.09)[:len(S)], (0, max(0, len(S) - int(.4 * SR)))) [:len(S)] * .35
+    for b in range(bars):
+        F = form[b]; t0 = b * 4; R, N = P[b % 4]
+        s.chord(0, t0, 1.55, N, 86, .025); s.chord(0, t0 + 1.75 + sw, .35, N, 62, .015); s.chord(0, t0 + 2.5, 1.35, [n + (12 if i == 0 else 0) for i, n in enumerate(N)], 78, .025); s.chord(3, t0, 3.9, [n + 12 for n in N[:3]], 46)
+        kp = [(0, 1.), (.75 + sw, .7), (2.5, .95)] if b % 2 == 0 else [(0, 1.), (1.75 + sw, .75), (2.5, .95), (2.75 + sw, .6)]
+        if F != 'B':
+            for o, v in kp: m.add('kick', K, (t0 + o) * q, v); ks.append((t0 + o) * q)
+            for o in (1, 3): m.add('sn', sn, (t0 + o) * q + .012, .62)
+            for o in (1.75, 3.25): m.add('sn', S, (t0 + o + sw) * q, .07)
+        for k in range(8): m.add('top', H, (t0 + k / 2 + (sw if k % 2 else 0)) * q, (.30 if k % 2 == 0 else .20) * r.uniform(.75, 1.1), .2)
+        for k in (3, 6, 11, 14): m.add('top', shaker(), (t0 + k / 4 + (sw if k % 2 else 0)) * q, .16, -.35)
+        if b % 2: m.add('top', O, (t0 + 3.5 + sw) * q, .22, .2)
+        lo = R - (12 if R > 40 else 0)
+        for o, i, d in ((0, 0, 1.3), (1.75 + sw, 0, .45), (2.5, 7, .8), (3.5, 10 if R != 36 else 12, .4)): m.add('bass', warm(lo + i, d * q), (t0 + o) * q, .8)
+        for o, n, d in mot:
+            if o // 4 == b % 2: n = 73 if n == 72 and N[0] == 61 else n; s.n(1, t0 + o % 4 + (sw if (o * 2) % 2 else 0), d, n, 96); s.n(2, t0 + o % 4 + (sw if (o * 2) % 2 else 0) + .01, d, n - 12, 58)
+        if b % 2: s.chord(2, t0 + 1.5, .2, N[1:], 84, .015)
+        if F == 'D': [m.add('sn', S, (t0 + 3 + o) * q, v) for o, v in ((.5, .3), (.75 + sw, .42))]
+    ch = gm(s, bpm, bars * 4, sec); ch = eq(eq(ch, 'highpass', 150), 'lowpass', 9500); n = m.n; t = np.arange(n) / SR; ch = np.stack([np.interp((t + .0011 * np.sin(TAU * t * round(sec * .55) / sec)) % sec, t, ch[:, c], period=sec) for c in (0, 1)], 1); g = duck(sec, ks, .42, .20)
+    cr = np.zeros(n); i = rng.integers(0, n, int(sec * 16)); cr[i] = rng.normal(0, 1, len(i)) ; cr = flt(cr, 'bandpass', [1500, 7000]) * 1.1 + flt(rng.normal(0, 1, n), 'bandpass', [900, 6000]) * .0045; W = m.bus
+    wet = verb(W('sn') * .5 + ch * .3, .8)
+    return np.tanh((W('kick') * .66 + W('bass') * .34 * duck(sec, ks, .5, .12) + eq(np.tanh(W('bass') * 2.5), 'bandpass', [150, 1100]) * .20 + ch * 3.6 * g + W('sn') * 1.4 + W('top') * 1.5 + wet * .4) * 1.15) / 1.05 + cr[:, None] * .5
+
+def trap(bars, form, bpm, r, sec):
+    s = M.Song(bpm, 4); s.inst(0, 11, 120, 74, rev=60); s.inst(1, 48, 92, 50, rev=70); s.inst(2, 46, 104, 84, rev=60); s.inst(3, 52, 70, 64, rev=80); m = Mix(sec); q = 60 / bpm; ks = []
+    P = r.choice([[(38, [62, 65, 69, 74]), (34, [62, 65, 70, 74]), (31, [62, 67, 70, 74]), (33, [61, 64, 69, 73])], [(36, [60, 63, 67, 72]), (32, [60, 63, 68, 72]), (41, [60, 65, 68, 72]), (31, [59, 62, 67, 71])]]); mo = [r.randrange(4) for _ in range(8)]; rh = r.choice([(0, .75, 1.5, 2.25, 3, 3.5), (0, .5, 1.5, 2, 3, 3.5), (0, .75, 1.5, 2, 2.75, 3.5)])
+    K, S, C, H, O = kick(190, 47, .03, .2, .7, 2.4), snare(205, .13, 7500), clap(.16), hat(.022), hat(.17, 7000)
+    for b in range(bars):
+        F = form[b]; t0 = b * 4; R, N = P[b % 4]
+        hits = [(0, 1.45, None), (1.5, 1.2, None), (2.75, 1.2, R + 12)] if b % 2 == 0 else [(0, .7, None), (.75, 1.7, None), (2.5, 1.45, R - 5)]
+        for o, d, gl in hits: m.add('bass', b808(R, d * q, gl), (t0 + o) * q, .85); m.add('kick', K, (t0 + o) * q, .9); ks.append((t0 + o) * q)
+        m.add('sn', S * .7 + np.pad(C, (0, max(0, len(S) - len(C))))[:len(S)] * .7, (t0 + 2) * q, .85)
+        k = 0.
+        while k < 4:
+            roll = (b % 2 == 0 and 3 <= k < 3.5) or (b % 2 and 1 <= k < 1.5) or (F == 'D' and k >= 3); st = (1 / 6 if roll and b % 2 else 1 / 8) if roll else .5; m.add('top', H, (t0 + k) * q, (.34 if k % 1 == 0 else .24) * (.55 + .45 * (k % .5) / .5 if roll else 1), .25 * np.sin(k * 2)); k = round(k + st, 5)
+        m.add('top', O, (t0 + 3.5) * q, .22, -.2)
+        for i, o in enumerate(rh): s.n(0, t0 + o, .6, N[mo[i]] + 12, 106); s.n(2, t0 + o + .01, .5, N[mo[i]] + 24, 74)
+        s.chord(1, t0, 3.9, N[:3], 62); s.chord(3, t0, 3.9, [n + 12 for n in N[1:3]], 50)
+        if F == 'D': m.add('fx', riser(2 * q), (t0 + 2) * q, .30)
+        if b == 0: cr = flt(noise(1.8), 'highpass', 3800) * np.exp(-tt(1.8) / .5); m.add('fx', cr, 0, .20)
+    ch = gm(s, bpm, bars * 4, sec); ch = eq(ch, 'highpass', 190); g = duck(sec, ks, .40, .20); W = m.bus; wet = verb(W('sn') * .5 + ch * .35, 1.5)
+    return W('kick') * .55 + W('bass') * .40 + eq(np.tanh(W('bass') * 3), 'bandpass', [140, 1300]) * .30 + (ch * 3.6 + echo(ch, q * .75, .35) * .9) * g + W('sn') * 1.0 + W('top') * 1.05 + W('fx') + wet * .5
+
+BPM = dict(house=122, lofi=82, trap=140); FN = dict(house=house, lofi=lofi, trap=trap)
+def master(x, out):
+    d = tempfile.mkdtemp(); x = x / np.abs(x).max() * .8; w = wave.open(d + '/r.wav', 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); y = np.concatenate([x, x, x]); w.writeframes((y * 32767).astype(np.int16).tobytes()); w.close(); sec = len(x) / SR
+    pre = 'highpass=f=30,equalizer=f=60:t=q:w=1:g=1.2,equalizer=f=350:t=q:w=1.1:g=-1.8,equalizer=f=3400:t=q:w=1.2:g=1.4,treble=g=2:f=9500,acompressor=threshold=-18dB:ratio=2.2:attack=18:release=120:makeup=1.5'
+    lufs = lambda f: (lambda j: (float(j['input_i']), float(j['input_tp'])))(json.loads((lambda e: e[e.rindex('{'):e.rindex('}') + 1])(subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr)))
+    g = 0.
+    for _ in range(4): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', d + '/r.wav', '-af', f'{pre},volume={g}dB,aresample=192000,alimiter=limit=0.80:attack=2:release=60:level=false,aresample=48000,atrim={sec}:{2 * sec},asetpts=PTS-STARTPTS', '-ar', '48000', out], check=True); i, tp = lufs(out); g += -14 - i
+    return i, tp
+def make(style, sec, out, seed=1, form=None):
+    global rng
+    rng = np.random.default_rng(seed); random.seed(seed); r = random.Random(seed); bars = len(form) if form else max(2, round(sec * BPM[style] / 240)); form = form or 'A' * (bars - 1) + 'D'; bpm = bars * 240 / sec; x = FN[style](bars, form, bpm, r, sec); i, tp = master(x, out); print(f'{style}: {bars} bars at {bpm:.1f} bpm, form {form}, {i:.1f} LUFS, peak {tp:.1f} dB, {out}')
+if __name__ == '__main__':
+    a = sys.argv[1:]; k = lambda n, d: a[a.index(n) + 1] if n in a else d; make(a[0], float(a[1]), a[2], int(k('--seed', 1)), k('--form', None))

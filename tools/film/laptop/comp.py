@@ -13,7 +13,7 @@ pad=2; ms=cv2.warpPerspective(m,M@np.float32([[1,0,0],[0,1,0],[0,0,1]]),(W,H),fl
 bez=1-ms
 cur=cv2.imread('cur.png',-1).astype(np.float32); C=json.load(open('cap/cursor.json')); N=len(C)
 def put(im,f):
-    x,y,p=C[f]; k=1.25; s=(.58 if p else .64); c=cv2.resize(cur,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); h,w=c.shape[:2]; ox,oy=x*k-15*s,y*k-10*s; T=np.float32([[1,0,ox-int(ox)],[0,1,oy-int(oy)]]); c=cv2.warpAffine(c,T,(w+1,h+1)); X,Y=int(ox),int(oy); H_,W_=im.shape[:2]; x0,y0,x1,y1=max(0,X),max(0,Y),min(W_,X+w+1),min(H_,Y+h+1)
+    x,y,p=C[f][:3]; k=1.25; s=(.58 if p else .64); c=cv2.resize(cur,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); h,w=c.shape[:2]; ox,oy=x*k-15*s,y*k-10*s; T=np.float32([[1,0,ox-int(ox)],[0,1,oy-int(oy)]]); c=cv2.warpAffine(c,T,(w+1,h+1)); X,Y=int(ox),int(oy); H_,W_=im.shape[:2]; x0,y0,x1,y1=max(0,X),max(0,Y),min(W_,X+w+1),min(H_,Y+h+1)
     if x1<=x0 or y1<=y0: return im
     a=c[y0-Y:y1-Y,x0-X:x1-X,3:4]/255; sh=cv2.GaussianBlur(a,(0,0),5)[...,None]*.35; R=im[y0:y1,x0:x1].astype(np.float32); R=R*(1-sh)*(1-a)+c[y0-Y:y1-Y,x0-X:x1-X,:3]*a; im[y0:y1,x0:x1]=np.clip(R,0,255).astype(np.uint8); return im
 tx=cv2.imread('text.png',-1).astype(np.float32); ta=tx[...,3:4]/255; tsh=cv2.GaussianBlur(ta,(0,0),14)[...,None]*.55
@@ -30,7 +30,7 @@ def shutter(a,b,d): # the page moves by d pixels between the two pictures: fill 
     return acc/n
 for i in range(F0,F1,ST):
     a,b=cv2.imread(f'cap/{2*i:04d}.jpg'),cv2.imread(f'cap/{2*i+1:04d}.jpg'); d=(scr(2*i+1)-scr(2*i))*1.25
-    if abs(d)>1.2: A=put(np.clip(shutter(a.astype(np.float32),b.astype(np.float32),d),0,255).astype(np.uint8),2*i); A=lut[A]
+    if abs(d)>1.2: ab=(a.astype(np.float32)+b)*.5; bl=shutter(a.astype(np.float32),b.astype(np.float32),d); k_=np.clip((np.arange(bl.shape[0])-62)/24,0,1)[:,None,None].astype(np.float32); A=lut[put(np.clip(bl*k_+ab*(1-k_),0,255).astype(np.uint8),2*i)]
     else: A=(lut[put(a,2*i)]+lut[put(b,2*i+1)])*.5
     A=cv2.resize(A,(SW,SH),interpolation=cv2.INTER_AREA); u=i/(N/2)
     e=room[...,::-1]*1.35
@@ -38,7 +38,7 @@ for i in range(F0,F1,ST):
     s=cv2.warpPerspective(A,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); f=e*bez+s*ms*.98
     g=cv2.resize(s*ms,(W//4,H//4),interpolation=cv2.INTER_AREA); g=cv2.GaussianBlur(g,(0,0),5)*.030+cv2.GaussianBlur(g,(0,0),24)*.045; f=f+cv2.resize(g,(W,H),interpolation=cv2.INTER_LINEAR)
     # breathing hands: whole cycles, so that the film loops
-    dx=7*math.sin(T*u*2+.6)+3.4*math.sin(T*u*5+2)+1.1*math.sin(T*u*13); dy=6*math.sin(T*u*3+1.2)+3*math.sin(T*u*4)+1.0*math.sin(T*u*11+1); ro=.22*math.sin(T*u*2+2.2)+.10*math.sin(T*u*5+.4); z=1.0+.010*math.sin(T*u-1.2)
+    dx=7*math.sin(T*u*2+.6)+3.4*math.sin(T*u*5+2)+1.1*math.sin(T*u*13); dy=6*math.sin(T*u*3+1.2)+3*math.sin(T*u*4)+1.0*math.sin(T*u*11+1); ro=.22*math.sin(T*u*2+2.2)+.10*math.sin(T*u*5+.4); z=1.035+.035*math.sin(T*u-1.2)
     R=cv2.getRotationMatrix2D((W/2,H/2),ro,z); R[0,2]+=540-W/2+dx; R[1,2]+=960-H/2+dy; o=cv2.warpAffine(f.astype(np.float32),R,(1080,1920),flags=cv2.INTER_CUBIC)
     o=tone(o*vig*1.04); rng=np.random.default_rng(i); n=rng.normal(0,1,(960,540)).astype(np.float32); n=cv2.resize(n,(1080,1920),interpolation=cv2.INTER_LINEAR)*.55+rng.normal(0,1,(1920,1080)).astype(np.float32)*.6; o=o+n[...,None]*(.0085*(1-.55*np.clip(o,0,1)))
     o=o*(1-tsh); o=o*(1-ta)+tx[...,:3]/255*ta; o=(np.clip(o,0,1)*255+.5).astype(np.uint8)
