@@ -39,7 +39,8 @@ The twin Reel (made for Karmousa, 27 December 2026): 3 minutes of rendering for 
 3. In `twin.html` change: the list `LAND` (second at which each action lands, always on a beat), the colours `C` of the wall, the line, the keyword, and `advance` (which function an action calls, and where the pointer has to be). The wall reads its shader from the website; for another shop write another reaction of the wall (light, shadow, dust, water), not the melting again.
 4. `PHASE` in `film.py` and `mixsnd.py` is the second of the loop at which the film begins: the strongest moment. The loop runs twice before it is filmed, so the end meets the beginning.
 5. `python3 film.py sheet 0,1,2.5 ` writes stills `s_*.jpg`. `python3 film.py run 0 180 8411 fr & python3 film.py run 180 360 8412 fr` renders (3 moments for each frame, that is the motion blur). `mixsnd.py` puts the sounds of the object under the track of `beats.py`.
-6. For "Phone close" and "Builds itself" keep one frame, make it large, and hide the other.
+6. `film2.py page.html sheet|run ...` films any page that offers `go()` and `frame(seconds)`; `story.html` (tower of scoops that falls over) is an example.
+7. For "Phone close" and "Builds itself" keep one frame, make it large, and hide the other.
 
 "What is inside" (made for the headphones, 27 December 2026)
 1. `pip install bpy` in a venv. `tex.py` and `leather.py` draw the pictures of the circuit board, the battery and the leather. `model.py` has the helpers (`lathe`, `box`, `tube`, `sweep`, `hexgrille`, `scatter`) and the parts, `scene.py` the light, the background and the assembly.

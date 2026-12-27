@@ -26,6 +26,6 @@ async def main(mode,a,b,port,out):
                     await pg.evaluate('t=>frame(t)',(f+k*.5/SUB)/30); im=cv2.imdecode(np.frombuffer(await pg.screenshot(type='jpeg',quality=96),np.uint8),1).astype(np.uint16); acc=im if acc is None else acc+im
                 cv2.imwrite(f'{out}/{f:04d}.jpg',((acc+SUB//2)//SUB).astype(np.uint8),[1,96])
         await br.close()
-m=sys.argv
+m=sys.argv if __name__=="__main__" else ["","none"]
 if m[1]=='sheet': asyncio.run(main('sheet',0,0,8401,m[2]))
-else: asyncio.run(main('run',int(m[2]),int(m[3]),int(m[4]),m[5]))
+elif m[1]=="run": asyncio.run(main("run",int(m[2]),int(m[3]),int(m[4]),m[5]))

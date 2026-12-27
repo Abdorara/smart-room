@@ -22,7 +22,7 @@ Use these principles. Never copy their layouts, texts, names or pictures.
 
 - The movement comes from the subject and exists only in that shop. Ice cream melts, a loaf is cut, a carpet unrolls. If the same movement would fit another shop, look for a better one.
 - The world around the devices reacts too: in number 1 the wall behind the computer melts together with the site.
-- Real photographs cut out well, or realistic 3D. Best source: one stock photo that shows the whole range in the same light (number 1 uses seven scoops and an empty cone from one photo). Never drawings.
+- Real photographs cut out well, or realistic 3D. Best source: one stock photo that shows the whole range in the same light (number 1 uses eight scoops and one empty cone from two photos of the same light). Never drawings.
 - A finished shop, not one screen: products, prices in dinars, hours, place, WhatsApp order with the order written, English, French and Arabic, phone first.
 - Another typeface, palette, layout and first screen every time. Two neighbours on the Instagram grid never have the same main colour.
 

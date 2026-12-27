@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Baloo;src:url(/site/fonts/baloo.woff2);font-weight:400 800}
+@font-face{font-family:Climate;src:url(/site/fonts/climate.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Baloo}
+#bg,#gl{position:absolute;inset:0;width:1080px;height:1920px}#w{position:absolute;left:0;top:0;width:0;height:0}
+#w img{position:absolute;left:0;top:0;max-width:none;transform-origin:50% 50%}
+.sh{position:absolute;left:0;top:0;width:400px;height:230px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,8,0,.55),rgba(30,8,0,0))}
+#q{position:absolute;left:70px;top:300px;font:800 118px/.96 Baloo;letter-spacing:-.02em}
+#n{position:absolute;left:74px;top:262px;font:400 300px/1 Climate;opacity:0}
+#f{position:absolute;left:74px;top:1470px;font:700 40px/1.2 Baloo}
+</style></head><body><div id="bg"></div><canvas id="gl" width="1080" height="1920"></canvas>
+<div id="n"></div><div id="q">How many scoops<br>is too many?</div><div id="w"></div>
+<script>
+const C={fig:['#ea93cd','#420a2c'],strawberry:['#ffa9bb','#4a0014'],pistachio:['#c1e88f','#152c00'],lemon:['#f7e47c','#3f2a00'],caramel:['#f0c48f','#331100'],blueberry:['#a9bdf8','#101d5e'],coconut:['#7fd6dd','#00282d'],chocolate:['#b98a72','#2a0d02']};
+const SEQ=['strawberry','pistachio','caramel','blueberry','lemon','fig','coconut','chocolate'],Q=.4,LAND=SEQ.map((_,i)=>Q*(i+1)),TOP=Q*11.4,LAST=Q*16,S=1.13,D=468,STEP=262,LIP=1330,G=5200;
+const $=s=>document.querySelector(s),hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sst=x=>{x=cl(x);return x*x*(3-2*x)},rnd=i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)},mix=(a,b,t)=>`rgb(${hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t))})`;
+const W=1080,H=1920,ND=9,gl=$('#gl').getContext('webgl',{premultipliedAlpha:true,alpha:true,preserveDrawingBuffer:true}),U={};
+async function shader(){const src=await(await fetch('/site/shop.js')).text(),fs=src.match(/FRAGMENT_SHADER,`([\s\S]*?)`\)/)[1].replaceAll('${ND}',ND),sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);for(const k of['R','C','B','K','S','D','P'])U[k]=gl.getUniformLocation(p,k);gl.viewport(0,0,W,H)}
+const POUR=[[-9,'lemon',.4],...SEQ.map((id,i)=>[LAND[i],id,i==7?.95:.52]),[LAST,'fig',1.2]];
+function wall(t){let i=0;POUR.forEach((p,k)=>{if(t>=p[0])i=k});const [t0,id,d]=POUR[i],from=POUR[Math.max(0,i-1)][1],q=(t-t0)/d;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(q>=1){$('#bg').style.background=C[id][0];$('#q').style.color=C[id][1];return}
+ $('#bg').style.background=C[from][0];const b=-.12*H+1.32*H*(q*q*(1.5-.5*q)),A=[],sd=i*17+5;for(let k=0;k<ND;k++){const x=(k+.5+(rnd(k+sd)-.5)*.7)*W/ND,r=40+34*rnd(k+sd+40),l=rnd(k+sd+80)*.2,u=cl((q-l)/(1-l));A.push(x,H*(.04+.27*Math.pow(rnd(k+sd+20),1.3))*Math.pow(Math.sin(Math.PI*Math.pow(u,.72)),.85),r)}
+ gl.uniform2f(U.R,W,H);gl.uniform1f(U.K,1);gl.uniform1f(U.S,.8);gl.uniform1f(U.B,b);gl.uniform1f(U.P,i*1.7);gl.uniform3fv(U.C,hex(C[id][0]).map(v=>v/255));gl.uniform3fv(U.D,A);gl.drawArrays(gl.TRIANGLES,0,3);$('#q').style.color=mix(C[from][1],C[id][1],cl((b-340)/60))}
+const im=(s)=>{const e=new Image();e.src=s;return e},back=im('/site/cone-back.webp'),front=im('/site/cone-front.webp'),sc=SEQ.map(i=>im(`/site/${i}.webp`)),shd=SEQ.map(()=>{const d=document.createElement('div');d.className='sh';return d}),one=im('/site/fig.webp');
+$('#w').append(back,...sc.flatMap((s,i)=>i?[shd[i-1],s]:[s]),one,front);
+const put=(e,x,y,w,r=0,sx=1,sy=1,o='50% 50%')=>{e.style.width=w+'px';e.style.transformOrigin=o;e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sx},${sy})`};
+const sq=dt=>dt<0?0:.30*Math.exp(-dt*7.5)*Math.cos(dt*23), sway=t=>{const a=t<LAND[3]?0:Math.pow((t-LAND[3])/(TOP-LAND[3]),2.2);return a*.52*Math.sin((t-LAND[3])*4.3)};
+const cam=t=>{let c=0;LAND.forEach((l,i)=>{if(i>=2)c+=STEP*.985*sst((t-l+.34)/.42)});return c*(1-sst((t-TOP-.12)/.95))};
+self.at=t=>{wall(t);const c=cam(t),th=sway(Math.min(t,TOP)),bump=LAND.concat(LAST).reduce((a,l)=>a+(t>l?18*Math.exp(-(t-l)*8)*Math.cos((t-l)*24):0),0),cx=540,ly=LIP+c+bump;
+ const rot=th*2.2*(t<TOP?1:Math.exp(-(t-TOP)*3));const o='50% 100%';put(back,cx-208*S,ly-310*S,416*S,rot,1,1,o);put(front,cx-208*S,ly-310*S,416*S,rot,1,1,o);
+ let y=ly-(310-105)*S; // centre of the lowest scoop
+ let drop=0;sc.forEach((s,i)=>{const l=LAND[i],k=t-l;let x=cx+th*Math.pow(i+1,1.75)*14,yy=y-i*STEP+drop,r=th*(i+1)*5+rnd(i)*40,z=0;
+  if(k<-.34){s.style.display='none'}else{s.style.display='block';if(k<0){const f=(k+.34)/.34;yy-=(1-f*f)*1500+0;r-=(1-f)*60}}
+  const q=sq(k)+(i<7?sq(t-LAND[i+1])*.42:0);
+  if(t>TOP){const d=Math.max(0,t-TOP-(7-i)*.018),v0=(sway(TOP)-sway(TOP-.02))/.02;x+=(v0*Math.pow(i+1,1.75)*14+Math.sign(v0||1)*(90+i*75))*d;yy+=-(260+rnd(i+9)*420)*d+G*.5*d*d;r+=Math.sign(v0||1)*(120+rnd(i+4)*260)*d}
+  else drop+=STEP*q*.5;
+  put(s,x-D/2,yy-D/2,D,r,1+q*.42,1-q*.8);
+  if(i<7){const h=shd[i],nx=LAND[i+1]-.05;h.style.display=t>nx&&t<=TOP?'block':'none';h.style.transform=`translate(${x-200}px,${yy-D/2-46}px)`}
+ });
+ {const k=t-LAST;one.style.display=k<-.34?'none':'block';const f=cl((k+.34)/.34),q=sq(k);put(one,cx-D/2,y-(1-f*f)*1500-D/2,D,0,1+q*.42,1-q*.8)}
+ // the shadow of a scoop lies on the one below it
+};
+self.go=async()=>{await shader();await document.fonts.load('800 80px Baloo');await Promise.all([back,front,one,...sc].map(i=>i.decode()));return 0};
+self.frame=t=>self.at(t);
+</script></body></html>
