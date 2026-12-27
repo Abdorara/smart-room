@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tira Tira, pizzeria</title>
+<meta name="description" content="Grab a slice and pull. The cheese stretches, the strings snap, and the slice lands in your order.">
+<meta property="og:title" content="Tira Tira, pizzeria">
+<meta property="og:description" content="Grab a slice and pull. The cheese stretches, the strings snap, and the slice lands in your order.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/tira-tira-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/tira-tira">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c3aef0">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#halves" data-t="skip">Skip to the pizzas</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#top" aria-label="Tira Tira"><b>Tira</b><b>Tira</b></a>
+  <nav><a href="#halves" data-t="n1">Two halves</a><a href="#menu" data-t="n2">Prices</a><a href="#visit" data-t="n3">Find us</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+  <button type="button" class="pill" id="pill" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span data-t="order">Your order</span> <i id="cnt">0</i></button>
+</header>
+<main>
+<section id="top">
+  <h1><span class="st" id="st">Pull</span><span class="nx" id="nx">a slice</span></h1>
+  <div class="slot" id="s1"></div>
+  <div class="how"><p data-t="how">Grab a slice and drag it away. It lands in your order for 150 DA.</p><button type="button" class="ghost" id="auto" data-t="auto">Pull one for me</button></div>
+</section>
+<section id="halves">
+  <h2 data-t="h2a">Half this, half that</h2>
+  <div class="trio">
+    <fieldset class="side" id="L"><legend data-t="left">Left half</legend></fieldset>
+    <div class="slot" id="s2"></div>
+    <fieldset class="side" id="R"><legend data-t="right">Right half</legend></fieldset>
+  </div>
+  <div class="bar">
+    <fieldset class="size" id="size"><legend data-t="size">Size</legend></fieldset>
+    <div class="sum"><p id="mix" aria-live="polite"></p><p class="rule" data-t="rule">Two halves cost the price of the dearer one.</p></div>
+    <button type="button" class="go" id="add"></button>
+  </div>
+</section>
+<section id="menu">
+  <div class="head"><h2 data-t="h2b">Tap a price to add it</h2></div>
+  <table><thead><tr><th scope="col"><span class="vh" data-t="pz">Pizza</span></th><th scope="col">26 <small>cm</small></th><th scope="col">33 <small>cm</small></th><th scope="col">40 <small>cm</small></th></tr></thead><tbody id="tb"></tbody></table>
+  <ul id="more"></ul>
+</section>
+<section id="oven">
+  <picture><source media="(max-width:700px)" srcset="oven-m.jpg"><img src="oven.jpg" alt="" loading="lazy" width="2160" height="1386"></picture>
+  <div><h2 data-t="h2c">Ninety seconds in the fire</h2><p data-t="ovp">The dough rests for two days in the cold. Then it gets ninety seconds at 430 degrees over olive wood. That is why the edge is dark in places.</p></div>
+</section>
+<section id="visit">
+  <h2 data-t="h2d">Eat it while it stretches</h2>
+  <dl>
+    <div><dt data-t="v1">Here</dt><dd data-t="v1d">7 Rue du Four, Mostaganem</dd></div>
+    <div><dt id="now"></dt><dd data-t="v2d">Saturday to Thursday, 11:30 to 23:00. Friday, 17:00 to midnight.</dd></div>
+    <div><dt data-t="v3">At your door</dt><dd data-t="v3d">Delivery in Mostaganem for 200 DA, in about 35 minutes.</dd></div>
+  </dl>
+</section>
+</main>
+<footer data-t="foot">Concept project by Abdenour Ralmia. The pizzeria, address and prices are invented. Photos: Adobe Stock. 3D slices made from those photos.</footer>
+<dialog id="dlg" aria-labelledby="dh">
+  <form method="dialog"><h2 id="dh" data-t="order">Your order</h2><button class="x" data-ta="close" aria-label="Close">×</button></form>
+  <p id="empty" data-t="empty">Nothing here yet. Pull a slice, or tap a price.</p>
+  <ul id="lines"></ul>
+  <div id="full">
+    <fieldset class="how2"><legend class="vh" data-t="where">Pick up or delivery</legend><label><input type="radio" name="w" value="p" checked><span data-t="pick">I will pick it up</span></label><label><input type="radio" name="w" value="d"><span data-t="deliv">Deliver it, 200 DA</span></label></fieldset>
+    <label class="f"><span data-t="name">Your name</span><input id="nm" autocomplete="name"></label>
+    <label class="f" id="adl" hidden><span data-t="addr">Address</span><input id="ad" autocomplete="street-address"></label>
+    <a class="go" id="send" target="_blank" rel="noopener"></a>
+  </div>
+</dialog>
+<script type="module" src="shop.js"></script>
+</body>
+</html>
