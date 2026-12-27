@@ -1,9 +1,16 @@
 Portfolio address: https://abdenour-ralmia.vercel.app
-Link in the Instagram bio: not yet confirmed by Abdou
+Link in the Instagram bio: yes, the link is in the bio (he said on 27 December 2026 that he had put it there the day before)
 
 # The plan
 
-From 28 December 2026 both daily tasks follow `plan-100.md` (100 websites, 200 posts), which Abdou asked for on 27 December. The plan of the week of 27 December to 2 January is replaced; its subjects are in the new table.
+From 27 December 2026 both daily tasks follow `plan-100.md` (100 websites, 200 posts), which Abdou asked for on 27 December. The plan of the week of 27 December to 2 January is replaced; its subjects are in the new table.
+
+# How he wants to work, and what he did not like
+
+On 27 December 2026 he said: work and publish directly, do not wait for him. He looks at the posts on Instagram afterwards and says what he did not like, and that must not come back the next time. Read this list before every piece, and add a line each time he says something.
+
+- No drawing, no illustration, no anime, nothing painted. Real photographs and realistic 3D only (26 December).
+- The first music samples were not to his taste: he wants real, pleasant, lively music in mixed styles (26 December).
 
 # Lessons from the numbers
 
@@ -32,4 +39,4 @@ One line for each piece, newest last. Do not repeat a subject, palette, layout o
 | 2026-12-27 | Design Reel (Day 1), what is inside | Wireless headphones of our own design, no brand (headphones-inside-reel.mp4, model in tools/film/headphones) | mint, chestnut leather, copper, champagne metal | Tower of parts in one shot: names of the parts on the beats, dive to the driver where the coil shakes the membrane with the kick, parts click together to headphones, open again and loop. 12 s, music house at 120 bpm (beats.py, seed 3, form AABCAD). Published on Instagram 2026-12-27, https://www.instagram.com/reel/Dhcu6MhAOCw/ |
 | 2026-12-27 | Quick Reel (Day 1), website on a laptop | Nawat, coffee roastery (nawat-quick-reel.mp4) | as the website: black, coffee red, cream, background that roasts from yellow to brown | Starts in the middle of the roast slider, turns the bean, two bags in the basket, up to the cup, fruit to cup, back to the slider. 12 s, music hiphop, soft (beats.py lofi, seed 2, 80 bpm). Published on Instagram 2026-12-27, https://www.instagram.com/reel/DhczmyHJzJU/ |
 | 2026-12-27 | Design story (Day 1) | The same headphones from the front (headphones-inside-story.mp4) | mint, chestnut leather, copper | Layer after layer flies past the lens on the beats ("Not this.", "The magnet helps.") until only the membrane moves with the deep bass; ends with "What should I open next?". 6.4 s, music trap at 150 bpm (beats.py, seed 4). Published on Instagram 2026-12-27 |
-| 2026-12-27 | Website and Reel 1 of 100, ready | Karmousa, ice cream shop (source in sites/karmousa, karmousa-reel.mp4) | plum, pink, green, yellow, orange, blue: the page takes the colour of the flavour | Real scoops fly onto a cone and the colour melts down the page in thick cream, the giant name melts too (typeface Climate Crisis). Reel: form twin, 12 s, loops, the wall melts with the site, keyword SCOOP, music house (beats.py seed 7, form AABACD). NOT published yet: it goes out on 28 December as number 1 |
+| 2026-12-27 | Website and Reel 1 of 100, ready | Karmousa, ice cream shop (source in sites/karmousa, karmousa-reel.mp4) | plum, pink, green, yellow, orange, blue: the page takes the colour of the flavour | Real scoops fly onto a cone and the colour melts down the page in thick cream, the giant name melts too (typeface Climate Crisis). Reel: form twin, 12 s, loops, the wall melts with the site, keyword SCOOP, music house (beats.py seed 7, form AABACD). Published on Instagram 2026-12-27, https://www.instagram.com/reel/DhdQqveA3Yz/ |
