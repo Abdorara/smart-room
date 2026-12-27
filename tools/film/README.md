@@ -65,3 +65,12 @@ Portfolio page
 - To add a site: put its files in `sites/<id>/` (small letters, digits and hyphens; not `portfolio`, `sites`, `thumbs` or `tools`), two pictures in `portfolio/thumbs/` (`<id>-d.jpg` 1200x750 and `<id>-m.jpg` 468x960), and a new first entry in `portfolio/works.js`. The front page itself does not change.
 - Relative paths only. In the head, after the title, put the description, og and twitter tags like the other sites, so that the link shows a picture in WhatsApp.
 - Check after the push: the commit status of Vercel says success (`gh api repos/Abdorara/smart-room/commits/<sha>/status`), then open the page with a web fetch and one picture with the Picsart media probe. The shell cannot reach vercel.app.
+
+Lessons of 27 December 2026 (Sakna and the lock)
+- The laptop form for a site with real 3D: `laptop/cap-sakna.py` films it (1200x750 at 1.5, so that the words on the screen are larger; `comp.py` then needs `k=1.5` for the pointer), `laptop/text-sakna.py` writes the line, a picture with the keyword goes over the finished film with ffmpeg. `pip install --break-system-packages OpenEXR` first.
+- A whole house with baked light: `tools/house/` (`house.py` model, `bake.py 24` light of sky and lamps in 7 minutes, `pack.py` small files for the page, `sunhours.py` sun in each room). Keep the light in two maps, sky and lamps, and one page can show every hour.
+- See-through plastic in three.js: `transmission:1, roughness:0, ior:1.15`. A higher ior blurs what stands behind it. Metal looks like wood when the lines of the brush are coarse and orange: fine lines, pale brass `#f0cd7c`.
+- `studio.js` in `lock/` takes a third value in `render(N, seed, step)`: `step(u)` moves the scene between the passes, that is real motion blur. `lock/film.py run f0 f1 port dir 8` renders, about 12 pictures a minute with two processes.
+- The sound encoder of ffmpeg can add a loud click at the start: always `-aac_coder fast -b:a 256k`, then check the peak with ebur128. `enc.sh` does it.
+- `blend60.py` makes 30 soft pictures a second out of 60 sharp ones.
+- To see whether a post is really online, without signing in: open https://www.instagram.com/abdou._____.r_/embed/ in the cloud browser. It shows the last six posts, the number of posts and the followers. If the publishing tool answers with an error, look there first and never send the post again before that.
