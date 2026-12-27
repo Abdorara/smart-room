@@ -74,3 +74,5 @@ Lessons of 27 December 2026 (Sakna and the lock)
 - The sound encoder of ffmpeg can add a loud click at the start: always `-aac_coder fast -b:a 256k`, then check the peak with ebur128. `enc.sh` does it.
 - `blend60.py` makes 30 soft pictures a second out of 60 sharp ones.
 - To see whether a post is really online, without signing in: open https://www.instagram.com/abdou._____.r_/embed/ in the cloud browser. It shows the last six posts, the number of posts and the followers. If the publishing tool answers with an error, look there first and never send the post again before that.
+- Every site with real 3D needs a second way for devices without WebGL: Sakna failed completely there until the start of the renderer was put in a `try` and pictures of the model (`tools/house/stills.py`, `still-*.webp`) took its place. Test it with the flags `--disable-gpu --disable-webgl --disable-3d-apis`, and look at the live page in the cloud browser, which has no WebGL, before the Reel goes out.
+- A chosen button must not change with the mouse over it: `:hover` only on `:not([aria-pressed=true])` and inside `@media(hover:hover)`.
