@@ -28,5 +28,8 @@ What we learned
 - Encode the joined file again at about 10 Mbit/s, under 25 MB.
 
 Portfolio page
-- `portfolio/` holds the source of the public page with all the websites (artifact 9cd88d5d-57d3-485b-9a70-2057fa33a408): `index.html`, `works.js` (one entry for each site, newest first) and `thumbs/`. Each site is a folder of that artifact with the same name as its `id`.
-- To add a site: publish its files under `<id>/`, two pictures in `thumbs/`, and the new `works.js`, in one patch. The page itself does not change.
+- The public address is https://abdenour-ralmia.vercel.app. Vercel builds it again about one minute after every push to `portfolio-images`. The rules are in `vercel.json` (root of the branch); `.vercelignore` keeps the videos, the log and the tools out of it.
+- `portfolio/` holds the front page: `index.html`, `works.js` (one entry for each site, newest first) and `thumbs/`. Each website is a folder in `sites/` and opens at `https://abdenour-ralmia.vercel.app/<id>`.
+- To add a site: put its files in `sites/<id>/` (small letters, digits and hyphens; not `portfolio`, `sites`, `thumbs` or `tools`), two pictures in `portfolio/thumbs/` (`<id>-d.jpg` 1200x750 and `<id>-m.jpg` 468x960), and a new first entry in `portfolio/works.js`. The front page itself does not change.
+- Relative paths only. In the head, after the title, put the description, og and twitter tags like the other sites, so that the link shows a picture in WhatsApp.
+- Check after the push: the commit status of Vercel says success (`gh api repos/Abdorara/smart-room/commits/<sha>/status`), then open the page with a web fetch and one picture with the Picsart media probe. The shell cannot reach vercel.app.

@@ -1,3 +1,6 @@
+Portfolio address: https://abdenour-ralmia.vercel.app
+Link in the Instagram bio: not yet confirmed by Abdou
+
 # Plan of the week, 27 December 2026 to 2 January 2027
 
 Abdou asked for an organised plan on 26 December 2026. Both daily tasks follow this table. It comes before the rule about not returning to a field within ten days. If a subject turns out weak, change it for another one in the same field. On Saturday 2 January the design task adds the table of the next week in the same form, with other subjects.
