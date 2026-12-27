@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karmousa, ice cream by the scoop</title>
+<meta name="description" content="Tap a flavour. The scoop lands on your cone and the whole shop melts into its colour.">
+<meta property="og:title" content="Karmousa, ice cream by the scoop">
+<meta property="og:description" content="Tap a flavour. The scoop lands on your cone and the whole shop melts into its colour.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/karmousa-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/karmousa">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8c2766">
+<link rel="preload" href="fonts/climate.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#trays" data-t="skip">Skip to the flavours</a>
+<header>
+  <a class="logo" href="#top">Karmousa</a>
+  <nav><a href="#trays" data-t="n1">Flavours</a><a href="#home" data-t="n2">Take home</a><a href="#visit" data-t="n3">Find us</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+</header>
+<main>
+<section id="top" aria-labelledby="h1">
+  <h1 id="h1" class="vh" data-t="h1">Karmousa, ice cream by the scoop</h1>
+  <div class="name old" aria-hidden="true"></div>
+  <canvas id="melt" aria-hidden="true"></canvas>
+  <div class="name new" aria-hidden="true"></div>
+  <div id="cone"><img id="cb" src="cone-back.webp" alt="" width="416" height="905"><div id="stack"></div><img id="cf" src="cone-front.webp" alt="" width="416" height="905"></div>
+  <div id="fly" aria-hidden="true"></div>
+  <div id="wheel" role="group" data-a="wheel" aria-label="Flavours"></div>
+  <div class="info">
+    <p id="what" aria-live="polite"></p>
+    <div class="buy"><span id="mix"></span><b id="price"></b><a class="go" id="go" target="_blank" rel="noopener" data-t="go">Order on WhatsApp</a></div>
+  </div>
+</section>
+<section id="trays"><h2 class="vh" data-t="n1">Flavours</h2></section>
+<section id="home">
+  <figure><img src="hands.jpg" width="1068" height="1600" loading="lazy" alt="Two hands holding three waffle cones in front of a pink wall" data-alt="hands"></figure>
+  <div class="tub">
+    <h2 data-t="t1">Take the same mix home</h2>
+    <p data-t="t2">What is on your cone goes into the tub, in equal parts. It keeps for a month in the freezer.</p>
+    <div id="mini" aria-live="polite"></div>
+    <div class="sizes" role="radiogroup" data-a="size" aria-label="Tub size">
+      <button type="button" role="radio" data-s="0" aria-checked="true"><b data-t="s0">Cone only</b><i></i></button>
+      <button type="button" role="radio" data-s="500" aria-checked="false"><b data-t="s1">500 ml</b><i>900</i></button>
+      <button type="button" role="radio" data-s="1000" aria-checked="false"><b data-t="s2">1 litre</b><i>1,600</i></button>
+    </div>
+    <a class="go" id="go2" target="_blank" rel="noopener"></a>
+  </div>
+</section>
+<section id="visit">
+  <h2 data-t="v1">At the end of the promenade</h2>
+  <dl><dt data-t="d1">Saturday to Thursday</dt><dd>14:00 – 00:00</dd><dt data-t="d2">Friday</dt><dd>15:30 – 01:00</dd><dt data-t="d3">Where</dt><dd data-t="d4">Facing the sea, after the last bench</dd></dl>
+  <p class="foot"><span data-t="f1">Concept website by Abdenour Ralmia. Karmousa is an invented shop.</span> <span data-t="f2">Photos: Adobe Stock.</span></p>
+</section>
+</main>
+<script src="shop.js"></script>
+</body>
+</html>

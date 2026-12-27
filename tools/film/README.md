@@ -16,6 +16,7 @@ Setup: copy this folder to the scratch folder, then
 | `music.py` | Original music with real instrument samples, in eight styles that loop: `python3 music.py funk 14 out.wav --seed 3`. Styles: funk, oriental, rai, french, italian, house, hiphop, trap. Needs `apt-get update && apt-get install -y fluidsynth fluid-soundfont-gm` and `pip install --break-system-packages mido` |
 | `beats.py` | Fuller tracks (27 December): drums, bass and plucks made from scratch, chords from samples, the chords breathe with the kick, balanced for phone speakers: `python3 beats.py house 12 out.wav --seed 3 --form AABCAD`. Styles: house, lofi (the hiphop of the plan), trap. One letter for each bar: A everything, B break, C build-up, D fill that leads back to the start. Prefer it to `music.py` for these styles; new styles are one function each |
 | `headphones/` | "What is inside": realistic exploded headphones in Blender (Cycles). See below |
+| `twin/` | Computer and phone in step on a wall that reacts (website 1 of 100). See below |
 | `thumbs.js` | Pictures of the websites for the portfolio page (computer and phone). Change the list of sites inside |
 | `sfx.py` | Small sounds under the music (string that snaps, click, scroll), then -14 LUFS again |
 | `laptop/` | The realistic laptop of the daily website Reel, already rendered (Blender Cycles): `full_room.exr` is the room, `full_s0..5.exr` the light of six parts of the screen, `full_cam.json` the corners of the screen. See below |
@@ -31,6 +32,14 @@ The laptop Reel (made for Tira Tira, 27 December 2026): about 15 minutes instead
 4. `comp.py 0 225 r1.mp4` and `comp.py 225 450 r2.mp4` at the same time (2 minutes): warps the site onto the screen, lets the average colour of each part of the screen light the keyboard and the desk, blurs the scrolling, adds glow, grain and a small hand-held movement that loops.
 5. Join, add the sound, encode at about 11.5 Mbit/s.
 To change the laptop, the camera or the room, edit `scene.py` (`pip install bpy` in a venv, 7 pictures, about 25 minutes) and keep the names.
+
+The twin Reel (made for Karmousa, 27 December 2026): 3 minutes of rendering for 12 seconds
+1. Working folder: `site/` (the website) and `film/` (these files) side by side. Run from `film/`.
+2. The website runs in two frames, 1440x900 and 390x864, on one clock. It has to offer, when `self.still` is set: `ready` (promise), `tick(seconds)` (moves the clock without drawing), `paint()` (draws), and one function for each action (`karmousa.pick`, `eat`, `wheel` in `sites/karmousa/shop.js`). Nothing may move with CSS transitions while it is filmed.
+3. In `twin.html` change: the list `LAND` (second at which each action lands, always on a beat), the colours `C` of the wall, the line, the keyword, and `advance` (which function an action calls, and where the pointer has to be). The wall reads its shader from the website; for another shop write another reaction of the wall (light, shadow, dust, water), not the melting again.
+4. `PHASE` in `film.py` and `mixsnd.py` is the second of the loop at which the film begins: the strongest moment. The loop runs twice before it is filmed, so the end meets the beginning.
+5. `python3 film.py sheet 0,1,2.5 ` writes stills `s_*.jpg`. `python3 film.py run 0 180 8411 fr & python3 film.py run 180 360 8412 fr` renders (3 moments for each frame, that is the motion blur). `mixsnd.py` puts the sounds of the object under the track of `beats.py`.
+6. For "Phone close" and "Builds itself" keep one frame, make it large, and hide the other.
 
 "What is inside" (made for the headphones, 27 December 2026)
 1. `pip install bpy` in a venv. `tex.py` and `leather.py` draw the pictures of the circuit board, the battery and the leather. `model.py` has the helpers (`lathe`, `box`, `tube`, `sweep`, `hexgrille`, `scatter`) and the parts, `scene.py` the light, the background and the assembly.

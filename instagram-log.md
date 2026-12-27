@@ -1,23 +1,15 @@
 Portfolio address: https://abdenour-ralmia.vercel.app
 Link in the Instagram bio: not yet confirmed by Abdou
 
-# Plan of the week, 27 December 2026 to 2 January 2027
+# The plan
 
-Abdou asked for an organised plan on 26 December 2026. Both daily tasks follow this table. It comes before the rule about not returning to a field within ten days. If a subject turns out weak, change it for another one in the same field. On Saturday 2 January the design task adds the table of the next week in the same form, with other subjects.
-
-| Day | Website of the day (website Reel, story, image post) | Music | Design Reel and its story | Music | Quick Reel | Music |
-|---|---|---|---|---|---|---|
-| Day 1, Sunday 27 December | Pizzeria | italian | What is inside: headphones that open into their parts | house | Nawat coffee website on a laptop | hiphop |
-| Day 2, Monday 28 December | Real estate agency | house | Football shirt of an invented club | funk | Before and after: a restaurant menu | french |
-| Day 3, Tuesday 29 December | Gym (phone form) | trap | Perfume bottle and its box | french | One design tip for a shop owner | funk |
-| Day 4, Wednesday 30 December | Sneaker and clothes shop | hiphop | What is inside: an electric motor | trap | Three logos for one shop, which one do you prefer | house |
-| Day 5, Thursday 31 December | Traditional sweets | oriental | Van wrap for an invented delivery company | funk | Before and after: a shop sign | rai |
-| Day 6, Friday 1 January | Car care and garage (phone form) | funk | Magazine cover | italian | A satisfying loop: paper packaging that folds itself | hiphop |
-| Day 7, Saturday 2 January | Guest house in the desert | rai | What is inside: a wrist watch | house | Another strong moment of the Tanit car website | trap |
+From 28 December 2026 both daily tasks follow `plan-100.md` (100 websites, 200 posts), which Abdou asked for on 27 December. The plan of the week of 27 December to 2 January is replaced; its subjects are in the new table.
 
 # Lessons from the numbers
 
 - 2026-12-27: the three Reels of 26 December (all with a 3D phone, fast cuts and an end card) had 97 (Tanit, 21 s), 84 (Chouf, 13 s) and 81 plays (Bab Nouar, 16 s) after one day, 9 to 10 likes each. The subject changed almost nothing, so the form has to change: from today one shot of a laptop that starts in the middle of the action. Compare it next Sunday with the phone form of Tuesday and Friday.
+
+- 2026-12-27: Abdou sent three pieces as his taste: a drinks menu on a computer and a phone in step, a jacket shop on a laptop in a red room, a hoodie shop with a slider. What they share is in `plan-100.md`.
 
 # Instagram log
 
@@ -40,3 +32,4 @@ One line for each piece, newest last. Do not repeat a subject, palette, layout o
 | 2026-12-27 | Design Reel (Day 1), what is inside | Wireless headphones of our own design, no brand (headphones-inside-reel.mp4, model in tools/film/headphones) | mint, chestnut leather, copper, champagne metal | Tower of parts in one shot: names of the parts on the beats, dive to the driver where the coil shakes the membrane with the kick, parts click together to headphones, open again and loop. 12 s, music house at 120 bpm (beats.py, seed 3, form AABCAD). Published on Instagram 2026-12-27, https://www.instagram.com/reel/Dhcu6MhAOCw/ |
 | 2026-12-27 | Quick Reel (Day 1), website on a laptop | Nawat, coffee roastery (nawat-quick-reel.mp4) | as the website: black, coffee red, cream, background that roasts from yellow to brown | Starts in the middle of the roast slider, turns the bean, two bags in the basket, up to the cup, fruit to cup, back to the slider. 12 s, music hiphop, soft (beats.py lofi, seed 2, 80 bpm). Published on Instagram 2026-12-27, https://www.instagram.com/reel/DhczmyHJzJU/ |
 | 2026-12-27 | Design story (Day 1) | The same headphones from the front (headphones-inside-story.mp4) | mint, chestnut leather, copper | Layer after layer flies past the lens on the beats ("Not this.", "The magnet helps.") until only the membrane moves with the deep bass; ends with "What should I open next?". 6.4 s, music trap at 150 bpm (beats.py, seed 4). Published on Instagram 2026-12-27 |
+| 2026-12-27 | Website and Reel 1 of 100, ready | Karmousa, ice cream shop (source in sites/karmousa, karmousa-reel.mp4) | plum, pink, green, yellow, orange, blue: the page takes the colour of the flavour | Real scoops fly onto a cone and the colour melts down the page in thick cream, the giant name melts too (typeface Climate Crisis). Reel: form twin, 12 s, loops, the wall melts with the site, keyword SCOOP, music house (beats.py seed 7, form AABACD). NOT published yet: it goes out on 28 December as number 1 |
