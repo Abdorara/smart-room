@@ -19,5 +19,5 @@ def wr(p,x): v=wave.open(p,'w'); v.setnchannels(2); v.setsampwidth(2); v.setfram
 wr(tmp,o*.8)
 g=1.0
 for _ in range(3):
-    subprocess.run(['ffmpeg','-v','error','-y','-i',tmp,'-af',f'volume={g:.3f}dB,aresample=192000,alimiter=limit=0.70:attack=1.5:release=60:level=false,aresample=48000','-ar','48000',out],check=True); r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',out,'-af','loudnorm=print_format=json','-f','null','-'],capture_output=True,text=True).stderr; d=json.loads(r[r.rindex('{'):r.rindex('}')+1]); g+=-14-float(d['input_i'])
+    subprocess.run(['ffmpeg','-v','error','-y','-i',tmp,'-af',f'volume={g:.3f}dB,lowpass=f=17000,aresample=192000,alimiter=limit=0.74:attack=1.5:release=60:level=false,aresample=48000','-ar','48000',out],check=True); r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',out,'-af','loudnorm=print_format=json','-f','null','-'],capture_output=True,text=True).stderr; d=json.loads(r[r.rindex('{'):r.rindex('}')+1]); g+=-14-float(d['input_i'])
 print(d['input_i'],d['input_tp'])
