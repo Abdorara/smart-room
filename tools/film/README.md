@@ -14,6 +14,8 @@ Setup: copy this folder to the scratch folder, then
 | `examples/gate.*` | Flower box with two doors that open (story and still design). Needs the photos of `sites/bab-nouar` in `site/` |
 | `examples/phone.*`, `bq.js`, `uicap.js` | 3D phone that shows a filmed site, with its 3D object coming out of the screen. Run `uicap.js` from the root first |
 | `music.py` | Original music with real instrument samples, in eight styles that loop: `python3 music.py funk 14 out.wav --seed 3`. Styles: funk, oriental, rai, french, italian, house, hiphop, trap. Needs `apt-get update && apt-get install -y fluidsynth fluid-soundfont-gm` and `pip install --break-system-packages mido` |
+| `beats.py` | Fuller tracks (27 December): drums, bass and plucks made from scratch, chords from samples, the chords breathe with the kick, balanced for phone speakers: `python3 beats.py house 12 out.wav --seed 3 --form AABCAD`. Styles: house, lofi (the hiphop of the plan), trap. One letter for each bar: A everything, B break, C build-up, D fill that leads back to the start. Prefer it to `music.py` for these styles; new styles are one function each |
+| `headphones/` | "What is inside": realistic exploded headphones in Blender (Cycles). See below |
 | `thumbs.js` | Pictures of the websites for the portfolio page (computer and phone). Change the list of sites inside |
 | `sfx.py` | Small sounds under the music (string that snaps, click, scroll), then -14 LUFS again |
 | `laptop/` | The realistic laptop of the daily website Reel, already rendered (Blender Cycles): `full_room.exr` is the room, `full_s0..5.exr` the light of six parts of the screen, `full_cam.json` the corners of the screen. See below |
@@ -30,7 +32,16 @@ The laptop Reel (made for Tira Tira, 27 December 2026): about 15 minutes instead
 5. Join, add the sound, encode at about 11.5 Mbit/s.
 To change the laptop, the camera or the room, edit `scene.py` (`pip install bpy` in a venv, 7 pictures, about 25 minutes) and keep the names.
 
+"What is inside" (made for the headphones, 27 December 2026)
+1. `pip install bpy` in a venv. `tex.py` and `leather.py` draw the pictures of the circuit board, the battery and the leather. `model.py` has the helpers (`lathe`, `box`, `tube`, `sweep`, `hexgrille`, `scatter`) and the parts, `scene.py` the light, the background and the assembly.
+2. `anim.py` (Reel) and `story.py` (story) hold the moments of every part and of the camera in beats. Contact sheet: `python anim.py sheet 200 0,1.5,3 3 sheet.jpg` (2 seconds for each picture).
+3. `rf.py fr 360` renders the frames (900x1600, 8 samples, motion blur, about 20 seconds each on 2 processors, so 12 seconds of film take 2 hours; begin with it, before the other pieces). It goes on where it stopped. Now and then a frame comes out with black leather: `odd.py fr` lists the frames that differ from both neighbours (more than 300 points means a fault). Delete them and start `rf.py` again.
+4. `anc.py` writes where each part is on the screen, `comp1.py` (Reel) and `comp2.py` (story) draw the text and the names of the parts and encode. They need `bg600.ttf` and `bg700.ttf` (Bricolage Grotesque from @fontsource, turned into ttf with fontTools).
+For the next object keep the helpers, the light and the timing, and change the palette, the background, the direction of the opening and the camera.
+
 What we learned
+- Procedural leather made the render 35 percent slower. A small tileable picture with box projection looks the same.
+- Any website can be filmed without changing it: `laptop/cap-nawat.js` gives the page its own clock (requestAnimationFrame and performance.now). The fourth value in `cursor.json` must be how far the page really moves on the screen (nothing while a scene is pinned), otherwise the scroll blur shows double letters.
 - 8 passes are enough for moving shots, 14 with depth of field, 80 for a still. One 1080x1920 frame takes about 4 to 8 seconds, so 300 frames take 20 to 40 minutes. Render scene by scene in the background, and look at contact sheets before the full render.
 - Use `MeshLambertMaterial` for paper, cloth and flowers. Standard materials only for metal and glass, with `envMap: S.env`.
 - Paper and petals that go black: set `material.shadowSide = FrontSide`, or let a hidden shape cast the shadow.
