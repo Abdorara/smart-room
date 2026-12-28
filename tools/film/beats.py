@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fuller tracks for Reels: drums, bass and plucks made here from scratch, chords and tunes from real samples (FluidR3 GM), the chords breathe with the kick.
   python3 beats.py house 12 out.wav --seed 3 --form AABCAD
-Styles: house, lofi, trap. One letter of the form for each bar:
+Styles: house, lofi, trap, italo. One letter of the form for each bar:
   A everything   B break: only kick, deep bass and soft chords   C build-up: rolling claps, rising noise   D everything, with a fill that leads back to the first bar
 The track fills SECONDS exactly and loops without a gap (every tail runs over into the beginning)."""
 import sys, os, random, subprocess, tempfile, json, wave, numpy as np
@@ -147,7 +147,45 @@ def trap(bars, form, bpm, r, sec):
     ch = gm(s, bpm, bars * 4, sec); ch = eq(ch, 'highpass', 190); g = duck(sec, ks, .40, .20); W = m.bus; wet = verb(W('sn') * .5 + ch * .35, 1.5)
     return W('kick') * .55 + W('bass') * .40 + eq(np.tanh(W('bass') * 3), 'bandpass', [140, 1300]) * .30 + (ch * 3.6 + echo(ch, q * .75, .35) * .9) * g + W('sn') * 1.0 + W('top') * 1.05 + W('fx') + wet * .5
 
-BPM = dict(house=122, lofi=82, trap=140); FN = dict(house=house, lofi=lofi, trap=trap)
+def italo(bars, form, bpm, r, sec):
+    """Italian summer: four on the floor, strummed guitar, octave bass, accordion, a mandolin tune with a little tremolo and hand claps."""
+    s = M.Song(bpm, 4); s.inst(0, 25, 100, 44, rev=30); s.inst(1, 21, 74, 88, rev=45); s.inst(2, 105, 104, 70, rev=45); s.inst(3, 48, 66, 60, rev=70); s.inst(4, 1, 92, 30, rev=35); m = Mix(sec); q = 60 / bpm; ks = []
+    K0 = r.choice([0, 2, -3]); up = lambda l: [n + K0 for n in l]
+    P = [(R + K0, up(N)) for R, N in r.choice([[(36, [60, 64, 67, 72]), (45, [60, 64, 69, 72]), (41, [60, 65, 69, 72]), (43, [59, 62, 67, 71])], [(36, [60, 64, 67, 72]), (45, [60, 64, 69, 72]), (38, [57, 62, 65, 69]), (43, [59, 62, 65, 71])]])]
+    tune = [(0, 76, .5), (.5, 79, .5), (1, 79, .75), (1.75, 77, .25), (2, 76, .5), (2.5, 74, .5), (3, 72, 1), (4, 77, .5), (4.5, 76, .5), (5, 77, .75), (5.75, 79, .25), (6, 74, 1), (7, 71, .5), (7.5, 74, .5)]
+    tune2 = [(0, 84, .5), (.5, 83, .5), (1, 84, .75), (1.75, 79, .25), (2, 81, 1), (3, 76, .5), (3.5, 79, .5), (4, 81, .5), (4.5, 79, .5), (5, 77, .5), (5.5, 76, .5), (6, 74, .5), (6.5, 76, .5), (7, 79, 1)]
+    K, C, H, O, SH, S = kick(160, 50, .04, .22), clap(.10), hat(.026), hat(.13, 7200), shaker(), snare(196, .10)
+    for b in range(bars):
+        F = form[b]; t0 = b * 4
+        for h in (0, 1):
+            R, N = P[(b * 2 + h) % 4]; t = t0 + h * 2; lo = R if R > 38 else R + 12
+            for o, v, dn in ((0, 96, 1), (.5, 66, 1), (.75, 80, 0), (1.25, 72, 0), (1.5, 88, 1), (1.75, 62, 0)): s.chord(0, t + o, .42, (N + [N[0] + 12])[:: 1 if dn else -1], v, .016)
+            if F != 'B':
+                for o in (.5, 1.5): s.chord(1, t + o, .30, N, 78)
+                s.chord(4, t, .5, [N[0] - 12, N[0]], 70); s.chord(4, t + 1, .4, N[1:], 62)
+                for k in range(4): m.add('bass', bass(lo - 12 + (12 if k % 2 else 0), .40 * q, 820, .9), (t + k / 2) * q, .60)
+            else: s.chord(1, t, 1.9, N, 60); m.add('bass', warm(lo - 12, 1.8 * q), t * q, .75)
+            s.chord(3, t, 1.95, [n + 12 for n in N[1:]], 58)
+        for k in range(4):
+            if F != 'B' and not (F == 'D' and k == 3): m.add('kick', K, (t0 + k) * q, 1.); ks.append((t0 + k) * q)
+            if F != 'B': m.add('top', O, (t0 + k + .5) * q, .26, .15)
+            if k % 2 or F == 'B': m.add('clap', C, (t0 + k) * q, .60 if F != 'B' else .42)
+        for k in range(16): m.add('top', SH, (t0 + k / 4) * q + (.010 if k % 2 else 0), .22 if k % 2 else .12, .35); (k % 4 == 2 and m.add('top', H, (t0 + k / 4) * q, .22, -.25))
+        T = tune2 if (b // 2) % 2 else tune
+        if F != 'B':
+            for o, n, d in T:
+                if o // 4 == b % 2:
+                    n += K0; o2 = t0 + o % 4
+                    if d >= .75: [s.n(2, o2 + i / 6, .16, n, 104 - 5 * (i % 2)) for i in range(int(d * 6))]
+                    else: s.n(2, o2, d * .95, n, 110)
+                    m.add('pl', pluck(n, .4, 2600), o2 * q, .10, -.2)
+        if F in 'BD': m.add('fx', riser(1.5 * q), (t0 + 2.5) * q, .26); [m.add('clap', S, (t0 + 3 + k / 4) * q, .16 + .08 * k) for k in range(4)]
+        if b == 0 or b % 2 == 0: m.add('fx', flt(noise(1.5), 'highpass', 4200) * np.exp(-tt(1.5) / .38), t0 * q, .17 if b == 0 else .09)
+    ch = gm(s, bpm, bars * 4, sec); ch = eq(ch, 'highpass', 150); g = duck(sec, ks, .50, .18); W = m.bus; wet = verb(W('clap') * .5 + W('pl') * .5 + ch * .3, 1.1)
+    ba = W('bass') * duck(sec, ks, .7, .16); ba = ba * .42 + eq(np.tanh(ba * 3), 'bandpass', [160, 1400]) * .28
+    return W('kick') * .56 + ba + ch * 4.9 * g + W('pl') * 1.2 * g + W('clap') * .95 + W('top') * 1.15 + W('fx') * 1.1 + wet * .5 * g
+
+BPM = dict(house=122, lofi=82, trap=140, italo=120); FN = dict(house=house, lofi=lofi, trap=trap, italo=italo)
 def master(x, out):
     d = tempfile.mkdtemp(); x = x / np.abs(x).max() * .8; w = wave.open(d + '/r.wav', 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); y = np.concatenate([x, x, x]); w.writeframes((y * 32767).astype(np.int16).tobytes()); w.close(); sec = len(x) / SR
     pre = 'highpass=f=30,equalizer=f=60:t=q:w=1:g=1.2,equalizer=f=350:t=q:w=1.1:g=-1.8,equalizer=f=3400:t=q:w=1.2:g=1.4,treble=g=2:f=9500,acompressor=threshold=-18dB:ratio=2.2:attack=18:release=120:makeup=1.5'

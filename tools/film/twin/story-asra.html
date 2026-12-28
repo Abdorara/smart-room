@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script><style>
+@font-face{font-family:Gasoek;src:url(/site/fonts/gasoek.woff2)}@font-face{font-family:Onest;src:url(/site/fonts/onest.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative}#bg,#gl{position:absolute;inset:0;width:1080px;height:1920px}
+#w{position:absolute;left:0;right:0;top:300px;text-align:center;font:400 300px/.9 Gasoek;white-space:nowrap;transform-origin:50% 100%}
+#q{position:absolute;left:70px;top:300px;font:400 158px/.93 Gasoek}#q span{display:inline-block}
+</style></head><body><div id="bg"></div><div id="w"></div><div id="q"></div><canvas id="gl"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255), css=c=>`rgb(${c.map(v=>Math.round(v*255))})`;
+let F,g,B=[],sim=0;
+// fruit, second it lands (on the beat), place in the glass, size, tilt of the cut face
+const SEQ=[['orange',.5,-1.55,-.95,1.10,[-.62,.24,.1]],['moro',1.5,1.42,-1.25,1.06,[-.58,-.32,-.1]],['lemon',2.5,.02,.45,.98,[-.60,.05,.2]],['lime',3.5,-1.72,.95,.80,[-.66,.30,.3]],['ruby',4.5,1.62,.80,1.02,[-.60,-.20,-.2]]], ASK=5.5, END=8;
+async function make(){ let s=await (await fetch('/site/glass.js')).text(); const R=(a,b)=>{ if(!s.includes(a)) throw Error('story: '+a.slice(0,60)); s=s.replace(a,b); };
+ R('const HZ = .24, G = 9, ZB = -1.0, ZF = 1.12','const HZ = -.30, G = 9, ZB = -2.7, ZF = 1.9'); R('hf.g.visible = !!show; if (!show) return;','hf.g.visible = false; return;'); R('const out = flow*ss(S.q,.40,.45)*(1-ss(S.q,.86,.92));','const out = 0;'); R('LU.uFlow.value = endF; LU.uImp.value.set(x0,ZI);','LU.uFlow.value = 0; LU.uImp.value.set(S.ix,S.iz);'); R('LU.uFlow.value, S.inC, S.avg','S.jet, S.inC, S.avg'); R('const c0 = GX/2,','const c0 = GX/2+self.__S.ix/X*GX/2|0,'); R('clock += dt; if (prevMl','self.__S = S; clock += dt; if (prevMl'); R('if (S.ml > 0 || press) burst(1, A);',''); R('dripT > 1.15','false'); R('foam += ((streams[0].end || 0)*1.0-foam)*(1-Math.exp(-dt*((streams[0].end||0) > foam ? 5 : .55)))','foam += (S.jet-foam)*(1-Math.exp(-dt*(S.jet > foam ? 9 : .45)))');
+ s=s.replaceAll("load(id+","load('/site/'+id+").replaceAll("load('peel.webp')","load('/site/peel.webp')").replaceAll("load('blush.webp')","load('/site/blush.webp')"); R('return { R, g, size,','return { Half, root, hit, at, pushDrop:d => drops.push(d), rnd, R, g, size,');
+ const m=await import(URL.createObjectURL(new Blob([s],{type:'text/javascript'}))); F=(await (await fetch('/site/shop.js')).text()).match(/const F = (\{[\s\S]*?\n\});/)[1]; F=(0,eval)('('+F+')');
+ g=m.makeGlass(THREE,$('#gl'),F,{still:1}); g.size(1080,1920,1,.5); g.g.L0=.80; g.g.L1=.52; await g.ready('orange'); g.warm(Object.keys(F)); await new Promise(r=>setTimeout(r,2500));
+ for(const [f,t,x,z,sz,tl] of SEQ){ const h=new g.Half(1); h.dress(f); h.g.visible=false; B.push({f,t,x,z,sz,tl,h,y:0,vy:0,on:0,a:0,va:0,b:0,vb:0,r0:g.rnd()*6}); } }
+const V=t=>120+SEQ.reduce((a,[,s])=>a+96*cl((t-s)/.35),0);
+let mix=rgb('#ff9d12');
+function step(d,geo){ const t=sim; let cur=SEQ[0]; for(const s of SEQ) if(t>=s[1]-.02) cur=s; const since=t-cur[1], jet=t>=SEQ[0][1]&&since<.42?1-since/.42:0;
+ const n=SEQ.filter(s=>t>=s[1]).length, c=[0,0,0]; (n?SEQ.slice(0,n):SEQ.slice(0,1)).forEach(s=>rgb(F[s[0]].juice).forEach((v,k)=>c[k]+=v*v/Math.max(1,n))); const avg=c.map(Math.sqrt);
+ g.step(d,{ml:V(t),id:cur[0],key:0,q:.4,q2:null,id2:null,key2:null,inC:rgb(F[cur[0]].juice),avg,deep:avg.map(v=>v*.93),bg:rgb(F[cur[0]].bg),ink:cur[0]==='lime'?'#12001c':F[cur[0]].ink,press:0,wave:null,geo,jet:jet*.9,ix:cur[2]*.92,iz:cur[3]});
+ const yL=g.g.yL; for(const b of B){ const fall=.42; if(t<b.t-fall) continue; const ff=F[b.f], R=b.sz*.90; if(!b.on){ b.on=1; b.h.g.visible=true; b.vy=-4; b.y=yL+.1+4*fall+.5*20*fall*fall; }
+   const w=g.at(b.x,b.z), rest=yL+w+R*.13; if(b.on===1){ b.vy-=20*d; b.y+=b.vy*d; if(b.y<yL+.1){ b.on=2; b.vy*=.42; g.hit(b.x,b.z,-15,.62); b.va=2.2*(g.rnd()-.5); b.vb=-3.2; for(let i=0;i<64;i++){ const a=g.rnd()*6.283,u=.35+g.rnd(); g.pushDrop({x:b.x+Math.cos(a)*R*.9,y:yL+.12,z:b.z+Math.sin(a)*R*.7,vx:Math.cos(a)*u*2.1,vy:2.4+g.rnd()*4.6,vz:Math.sin(a)*u*1.4,r:.014+.044*g.rnd()**2,t:0}); } } }
+   else { b.vy+=((rest-b.y)*62-b.vy*5.2)*d; b.y+=b.vy*d; const sx=(g.at(b.x+.35,b.z)-g.at(b.x-.35,b.z))/.7, sz=(g.at(b.x,b.z+.35)-g.at(b.x,b.z-.35))/.7; b.va+=((sx*.9-b.a)*42-b.va*4)*d; b.a+=b.va*d; b.vb+=((-sz*.9-b.b)*42-b.vb*4)*d; b.b+=b.vb*d; if(g.rnd()<d*3) g.hit(b.x+(g.rnd()-.5)*R,b.z,(g.rnd()-.5)*.5,.3); }
+   b.h.u.uS.value=b.on===2?Math.max(0,.10*Math.exp(-(t-b.t)*6)):0; b.h.g.scale.setScalar(R*ff.size); b.h.g.position.set(b.x+Math.sin(t*.8+b.r0)*.03,b.y+Math.sin(t*1.7+b.r0)*.02,b.z); const sp=b.on===1?(b.t-t)*3.4:0; b.h.g.rotation.set(b.tl[0]+b.b+sp,b.tl[1]+Math.sin(t*.5+b.r0)*.12,b.tl[2]+b.a+b.r0*0,'YXZ'); }
+ sim+=d; }
+self.go=async()=>{ await document.fonts.load('80px Gasoek'); $('#q').innerHTML='<span>What</span> <span>goes</span><br><span>in</span> <span>yours?</span>'; await make(); return 0; };
+self.frame=(t,draw=true)=>{ while(sim<t-1e-6){ const d=Math.min(1/120,t-sim); step(d,sim+d>=t-1e-6); } if(!draw) return; g.draw(); $('#bg').style.background=css(g.bg);
+ let cur=null; for(const s of SEQ) if(t>=s[1]-.03) cur=s; const W=$('#w'); const f=cur||SEQ[0], ink=F[f[0]].name; W.style.color=ink; if(cur&&t<ASK-.12){ const tx=F[cur[0]].en[0].toUpperCase(); if(W.textContent!==tx){ W.textContent=tx; W.style.transform='none'; W.style.display='inline-block'; W.style.right='auto'; W._w=W.getBoundingClientRect().width; } const u=t-cur[1], p=1-Math.exp(-Math.max(0,u)*14)*Math.cos(u*26); W.style.transform=`translate(${540-W._w/2}px,0) scale(${960/W._w},${Math.max(0,p)*1.32})`; W.style.opacity=1; } else W.style.opacity=0;
+ $('#q').style.color=F[f[0]].ink; [...document.querySelectorAll('#q span')].forEach((e,i)=>{ const u=t-ASK-[0,.25,.5,.75][i], p=u<0?0:1-Math.exp(-u*12)*Math.cos(u*22); e.style.transform=`translateY(${(1-Math.min(1.2,p))*60}px) scale(${Math.max(0,p)})`; e.style.opacity=u<0?0:1; }); };
+self.loaded=1;
+</script></body></html>
