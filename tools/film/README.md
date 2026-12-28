@@ -88,3 +88,4 @@ Lessons of 28 December 2026 (Asra, number 3)
 - Position `inset-inline-end` follows the direction of the element itself. In Arabic an element with `direction:ltr` needs `left:0;right:auto` written out.
 - `tools/film/examples/site-test/`: widths in three languages, real touches, keyboard, reduced motion and no 3D.
 - Check an invented name with one search first: Tchina, the name in the plan, is a juice brand in Algeria.
+- A wet cut face in the sun: when its normal lies halfway between the sun and the camera it turns white. Turn the fruit 30 degrees, and render only that corner again (`use_border`) instead of the whole picture.

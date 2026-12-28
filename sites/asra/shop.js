@@ -47,7 +47,7 @@ function pick(f) {
 function swapNow(id, key) { swap = { id, key, q:Math.max(curQ,.885), t:0 }; }
 function letGo(s) { s.am = raw; s.av = vis; s.k = curKey; if (curQ > .6 && !swap) { swapNow(s.f, curKey); s.k++; } } // the hand opens: scrolling back is drinking, not squeezing backwards
 function read() { // from the scroll position to the glass
-  raw = cl((scrollY-topS.offsetTop)/px, 0, TOP); let s = last();
+  const was = raw; raw = cl((scrollY-topS.offsetTop)/px, 0, TOP); let s = last(); if (raw-was > 300 && !still) { s.am = raw; s.av = vis; s.k = curKey; peak = raw; } // back from further down the page: the glass is as it was
   while (segs.length > 1 && raw < s.m0-.5) { segs.pop(); const u = last(); swapNow(s.f, curKey); u.am = s.m0; u.av = s.v0; u.k = ++curKey; curQ = .4; vis = Math.min(vis, s.v0); peak = 0; s = u; }
   if (raw > peak) peak = raw; else if (raw > s.am && raw < peak-10) { letGo(s); peak = raw; }
   if (raw < s.am) { vis = s.v0+(raw-s.m0)*(s.av-s.v0)/Math.max(s.am-s.m0,.001); s.am = raw; s.av = vis; peak = raw; if (raw < .5 && segs.length === 1) vis = s.av = 0; }
@@ -101,6 +101,7 @@ $$('.sizes button').forEach(b => b.onclick = () => pour(+b.dataset.ml));
 $('#go').addEventListener('click', e => { if (round(vis) < 100) { e.preventDefault(); pour(330, 1.9); } });
 $('#keep').onclick = () => { const p = {}; Object.entries(parts()).forEach(([f,m]) => { if (round(m)) p[f] = round(m); }); plusOne({ p, ml:round(vis), price:cost(parts()), c:css(blend()) }); $('#keep').textContent = T[lang].kept; $('#keep')._t = Math.round(vis); };
 const btn = $('#press'); btn.addEventListener('pointerdown', e => { hold = true; auto = null; if (e.pointerType !== 'touch') btn.setPointerCapture(e.pointerId); }); ['pointerup','pointercancel','lostpointercapture'].forEach(k => btn.addEventListener(k, () => hold = false)); btn.addEventListener('contextmenu', e => e.preventDefault()); btn.addEventListener('click', e => { if (!e.detail) pour(Math.min(1000, vis+F[last().f].y), .8); });
+$$('.logo,#go2').forEach(a => a.addEventListener('click', e => { if (a.getAttribute('href') === '#top') { e.preventDefault(); goRaw(raw); } }));
 addEventListener('wheel', () => auto = null, { passive:true }); addEventListener('touchmove', () => { auto = null; }, { passive:true });
 if (!still) addEventListener('pointermove', e => { if (glass && e.pointerType === 'mouse') glass.tilt((e.clientX/W-.5)*.5, (e.clientY/H-.4)*.35); }, { passive:true });
 
