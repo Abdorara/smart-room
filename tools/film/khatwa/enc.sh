@@ -1,0 +1,3 @@
+# enc.sh frames-pattern mix.wav out.mp4 seconds bitrate
+ffmpeg -y -v error -framerate 30 -i $1 -i $2 -map 0:v -map 1:a -vf "noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -b:v $5M -maxrate $(($5+3))M -bufsize 28M -g 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -aac_coder fast -movflags +faststart -t $4 $3
+ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration -of csv=p=0 $3; ls -la $3; ffmpeg -nostats -hide_banner -i $3 -af ebur128=peak=true -f null - 2>&1 | tail -12 | grep -E "I:|Peak:"
