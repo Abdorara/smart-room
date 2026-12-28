@@ -11,6 +11,7 @@ On 27 December 2026 he said: work and publish directly, do not wait for him. He 
 
 - No drawing, no illustration, no anime, nothing painted. Real photographs and realistic 3D only (26 December).
 - The first music samples were not to his taste: he wants real, pleasant, lively music in mixed styles (26 December).
+- The videos must bring clients, not only look good: he sent a post by an Algerian agency about why a client does not buy (nobody sees you, nobody stops, nobody understands the offer, nobody trusts you, nobody comes back) and asked that the next videos be built on that. How we do it: the section "Every piece has to bring clients" in plan-100.md (28 December).
 
 # Lessons from the numbers
 

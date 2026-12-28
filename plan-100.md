@@ -11,6 +11,42 @@ Abdou asked for this plan on 27 December 2026. He sent three Instagram pieces th
 - Every number has two posts. The first is the website Reel in the form named in the table. The second is the piece in the column "Second post": an image or a carousel for odd numbers, a Reel for even numbers.
 - After publishing, change the state in the table here (`published`, with the date and the folder of the website) and in the sheet.
 
+## Every piece has to bring clients (added on 28 December 2026 at 18:20, Abdou asked for it)
+
+He sent a picture of a post by an Algerian agency that explains why a client does not buy, and asked that all videos be built on it from now on. In our own words, a piece has to answer eight questions. This section comes before the older text here and in the tasks when they differ. Never copy that post, its list or its layout.
+
+| The client | What we do about it, in every number |
+|---|---|
+| does not see us | First line of the caption in the words that people type: "website for a bakery", "3D website". The story of the day points to the Reel of the day. |
+| does not stop | First frame in the middle of the action, first line of 7 words at most, about the viewer's own problem or wish, not about our technique. |
+| does not know us from the others | Three things stay the same in every piece: "Website N of 100" on top with the small AR mark beside it (`tools/film/ar-logo-white.svg` or `-blue.svg`), the keyword in a yellow pill (`#ffd45c`, dark letters), and the sentence of the offer. Everything else changes. |
+| does not like it | The rules of taste: real photo or realistic 3D, one thing huge, finished. |
+| does not listen | The second post of every number speaks to the OWNER of such a shop: one thing that sends his customers away, and the repair, shown with the website of that number. The picture or movement of the table stays, the line changes: see the list below. |
+| does not understand what we sell | Every caption ends with the same offer, word for word: "I build websites like this one for real shops: three languages, orders on WhatsApp, made for the phone. Send me a message with what you sell." No price until Abdou gives one, no promised results. |
+| does not trust | No invented reviews, clients or numbers, ever. Until the first real client the proof is the website itself: "try it, it works". When a real client is happy, Abdou asks for one sentence and it goes out with the name only if the client agrees. |
+| does not come back | Abdou answers every comment and message on the same day: always give him the reply ready to copy, with one question about THEIR business. A vote or a question gets its answer in the story of the next day. |
+
+Lines for the owner, for the second post (English, on the piece from the first frame; a better one is welcome, never the same idea twice):
+
+| N | The line | What is shown |
+|---|---|---|
+| 6 | "Price? Send us a message." And they leave. | The plan and its price build up plate by plate |
+| 7 | You sell a smell. Your photo shows a box. | The mist, the light and the colour in place of the box |
+| 8 | Nobody reads "best quality". Show the before. | Half dirty, half clean, one wipe |
+| 9 | Your bread is ready at 7. Who knows? | The oven, the hour and the button to keep a loaf |
+| 11 | They look for three seconds. Give them something to touch. | The gears turn under the finger |
+| 12 | Forty things on the menu. Which one is yours? | One burger, huge, the rest steps back |
+| 13 | "Are you free at 5?" Ten calls a day. | The chair turns, the free hours light up |
+| 14 | They want it as a gift. Did you ask for the name? | A name breaks into the chocolate |
+| 15 | Nobody buys a mattress from a photo of a mattress. | It opens layer by layer |
+| 16 | Full in August. And in November? | The same room in the other season |
+| 17 | Which village? Which month? Then the price. | The label tells it |
+| 18 | "It depends" is not a price. | A tap on the part, a price |
+| 19 | They always ask the size. Put it first. | The carpet with its measures in a room |
+| 21 to 98 | Ask: which question does this owner hear ten times a day? Answer it on the page. | |
+
+The first piece of this kind is "Why does nobody buy here?" (28 December, tools/film/owner): a bad page turns into a good one in seven steps, with the same chair and the same price. Number 48 (chairs) must use another chair.
+
 ## What the three pieces have in common
 
 1. A drinks menu shown on a computer and a phone at the same moment (2,559 likes and 879 comments in six days). 2. A leather jacket shop on a dark laptop in a red room (522 likes and 233 comments in 17 hours). 3. A hoodie shop with a slider, as a carousel with the text behind it (211 comments).

@@ -1,0 +1,68 @@
+<!DOCTYPE html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>@font-face{font-family:Bri;src:url(site/fonts/bri.woff2);font-weight:200 800;font-stretch:75% 100%}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Bri}canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#t{position:absolute;left:70px;right:60px;top:236px;font:800 100px/.98 Bri;letter-spacing:-.045em}#t div{overflow:hidden;padding-bottom:14px;margin-bottom:-14px}#t span{display:inline-block;white-space:pre}
+.a{position:absolute}#pr{left:70px;top:1356px;font:800 84px/1 Bri;letter-spacing:-.05em;color:#fff;white-space:nowrap}#pr i{display:inline-block;height:1em;overflow:hidden;font-style:normal;vertical-align:top}#pr i b{display:block;font-weight:800;line-height:1}
+#go{right:60px;top:1340px;height:112px;border-radius:56px;background:#fff;color:#003f39;font:700 41px/112px Bri;letter-spacing:-.03em;padding:0 44px;white-space:nowrap}#ring{width:120px;height:120px;border-radius:50%;border:8px solid #fff}
+#re{right:60px;top:1150px;border-radius:38px 38px 10px 38px;background:#ffd45c;color:#2b1d00;font:600 38px/1.16 Bri;letter-spacing:-.025em;padding:26px 34px 28px;transform-origin:100% 100%;box-shadow:0 18px 40px rgba(0,40,36,.28)}
+#kw{left:70px;right:60px;top:1492px;font:700 40px/1.1 Bri;letter-spacing:-.03em;color:#fff}#kw b{background:#ffd45c;color:#2b1d00;border-radius:12px;padding:2px 14px 6px;font-weight:800}</style>
+<canvas id="c"></canvas><div id="t"></div><div id="pr" class="a"></div><div id="go" class="a">Order on WhatsApp</div><div id="ring" class="a"></div><div id="re" class="a">Your chair arrives<br>on Thursday at 10:00.</div><div id="kw" class="a">Comment <b>SHOP</b> and tell me what you sell</div>
+<script type="module">
+import { studio, ease } from './studio.js'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const Q = new URLSearchParams(location.search), sc = +(Q.get('s') || 1), bad = Q.has('bad'), W = 1080, H = 1920, S = studio({ W:bad ? 480 : W*sc, H:bad ? 480 : H*sc, canvas:document.querySelector('#c'), shadow:1536, soft:2 }), { THREE, scene, cam, env, st } = S;
+const T = 14.4, BAR = 1.8, B = BAR/4, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = x => (x = cl(x), x*x*(3 - 2*x)), mix = (a, b, t) => a + (b - a)*t, $ = s => document.querySelector(s), sp = (t, f = 3.2, d = 5.5) => t <= 0 ? 0 : 1 - Math.exp(-d*t)*Math.cos(2*Math.PI*f*t*.5);
+const g = await new GLTFLoader().loadAsync('site/chair.glb'), G = new THREE.Group(), C = new THREE.Group(); scene.add(G); G.add(C); const ch = g.scene; C.add(ch); const K = 3.05; ch.scale.setScalar(K); ch.position.y = 0;
+ch.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material; if (m.name === 'label') o.visible = false; m.envMap = env; m.envMapIntensity = .55; for (const k of ['map','normalMap','roughnessMap','sheenColorMap','sheenRoughnessMap','aoMap']) if (m[k]) m[k].anisotropy = 8; });
+if (bad) { // the photo that most shops have: flash, brown room, crooked
+  const r = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshLambertMaterial({ color:'#8d7c5e' })); r.position.z = -1.0; r.receiveShadow = true; const f = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshLambertMaterial({ color:'#5a4634' })); f.rotation.x = -Math.PI/2; f.receiveShadow = true; scene.add(r, f);
+  C.rotation.y = 2.5; cam.fov = 40; cam.aspect = 1; cam.position.set(.5, 2.5, 5.2); cam.up.set(.13, 1, 0); cam.lookAt(.35, 1.15, 0); st.keyDir.set(.06, .1, 1); st.keySize = .01; st.keyI = 2.1; st.keyC = '#ffe6a8'; st.skyI = .5; st.skyC = '#ffcf87'; st.bounceI = .2; st.target.set(0, 1, 0); await new Promise(r => setTimeout(r, 200)); S.render(16, 1); self.ready = true;
+}
+const U = 6/H, px = y => (H/2 - y)*U; cam.fov = 22; cam.position.set(0, 0, 3/Math.tan(11*Math.PI/180)); cam.lookAt(0, 0, 0); const FL = px(1300); G.position.y = FL;
+const page = document.createElement('canvas'); page.width = W; page.height = H; const x = page.getContext('2d'), tex = new THREE.CanvasTexture(page); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
+const ZW = -1.9, kz = (cam.position.z - ZW)/cam.position.z, wall = new THREE.Mesh(new THREE.PlaneGeometry(W*U*kz, H*U*kz), new THREE.MeshBasicMaterial({ map:tex, toneMapped:false })); wall.position.z = ZW; scene.add(wall);
+const sh = (o, m) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity:o, color:'#00231f' })); p.receiveShadow = true; scene.add(p); return p; }; const sw = sh(.42); sw.position.set(0, FL + 20, ZW + .01); const sf = sh(.62); sf.rotation.x = -Math.PI/2; sf.position.y = FL + .002;
+st.keyDir.set(-.62, 1.05, .85); st.keySize = .16; st.keyI = 2.7; st.skyI = 2.1; st.bounceC = '#7fe0cf'; st.bounceI = .7; st.radius = 2.5; st.target.set(0, FL + 1, 0);
+const snap = new Image(); if (!bad) { snap.src = 'site/bad.jpg'; await snap.decode(); }
+const COL = '#00796c', MINT = '#59d6c1', WORD = 'SIT', DULL = '#ebe9e4';
+/* ---------- the page ---------- */
+const w0 = 1*BAR, c0 = 2*BAR, p0 = 3*BAR, m0 = 4*BAR, b0 = 5*BAR, r0 = 6*BAR, e0 = 7*BAR;
+function word(col, y, sy) { x.save(); x.fillStyle = col; x.font = '800 700px Bri'; x.letterSpacing = '-30px'; x.textAlign = 'left'; const m = x.measureText(WORD), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, k = 948/w; x.translate(540, 1060 + y); x.scale(k, k*sy*1.02); x.fillText(WORD, -w/2 + m.actualBoundingBoxLeft, 0); x.restore(); }
+function draw(t) {
+  // t = 0 is the crash: the good page falls back into the bad one
+  const back = 1 - ease.io(t/.42), wy = t < w0 - .01 ? (t < .6 ? mix(0, 1500, Math.pow(cl(t/.45), 2)) : -1e4) : 0, wk = sp(t - w0, 4.6, 9), ws = t < w0 ? 1 : mix(1.7, 1, wk), wdrop = t >= w0 && t < w0 + .5 ? mix(-260, 0, wk) : 0;
+  const R = t < c0 ? 1300*back : 1300*ease.o(cl((t - c0)/.62)), cx = 540, cy = 1010; const wordOn = t < .5 || t >= w0;
+  x.fillStyle = DULL; x.fillRect(0, 0, W, H); if (wordOn) word('#171614', wy + wdrop, ws);
+  if (R > 1) { x.save(); x.beginPath(); // the edge of the colour is a soft wave
+    for (let i = 0; i <= 90; i++) { const a = i/90*Math.PI*2, q = R*(1 + .05*Math.sin(a*5 + t*9)*(1 - R/1300) + .03*Math.sin(a*9 - t*7)*(1 - R/1300)); x[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a)*q, cy + Math.sin(a)*q); } x.clip(); x.fillStyle = COL; x.fillRect(0, 0, W, H); if (wordOn) word(MINT, wy + wdrop, ws); x.restore(); }
+  // the bad photo and the bad words
+  const inn = sp(t - .30, 3, 8), out = cl((t - p0)/.5), on = t > .28 && out < 1;
+  if (on) { const s = mix(.2, 1, inn)*(1 + .10*sm((t - p0 + .18)/.18)*(t < p0 ? 1 : 0)), dy = out > 0 ? -300*out + 2600*out*out : 0; x.save(); x.translate(540 + out*260, 1010 + dy); x.rotate(out*1.5 + (t > .3 && t < w0 ? 0 : Math.sin((t - w0)*40)*Math.exp(-(t - w0)*9)*.05)); x.scale(s, s); x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 24; x.shadowOffsetY = 8; x.fillStyle = '#fff'; x.fillRect(-236, -236, 472, 472); x.shadowColor = 'transparent'; x.drawImage(snap, -224, -224, 448, 448); x.restore(); }
+  const cap = (s, y, a, dy = 0) => { if (a <= 0) return; x.save(); x.globalAlpha = a; x.fillStyle = R > 700 ? '#d6efe9' : '#4b4945'; x.font = '400 34px "Liberation Sans",Arial,sans-serif'; x.letterSpacing = '0px'; x.textAlign = 'left'; x.fillText(s, 74, y + dy); x.restore(); };
+  cap('chair for sale good quality!!', 1342, cl((t - .42)/.1)*(1 - cl((t - p0)/.2))); cap('price in DM', 1392, cl((t - .5)/.1)*(t < m0 ? 1 : 0));
+}
+/* ---------- the chair ---------- */
+function chair(t) {
+  let s, y = 0, r, z = 0; const base = -.52;
+  if (t < p0) { const k = cl(t/.34); s = t < .34 ? mix(1, .05, k*k) : 0; r = base - k*3; } else { const u = t - p0; s = mix(.30, 1, sp(u, 2.5, 7)); y = Math.max(0, .95*Math.sin(Math.PI*cl(u/.46)))*(u < .46 ? 1 : 0) + (u > .46 ? .10*Math.abs(Math.sin((u - .46)*13))*Math.exp(-(u - .46)*8) : 0); r = base - 2*Math.PI*(1 - ease.o(u/.95)); }
+  // a quarter of a turn on the bars that follow, one whole turn at the end
+  const q = (a, d, am) => am*ease.io(cl((t - a)/d)); if (t >= m0) r += q(m0, .7, .95) + q(b0, .7, -1.75) + q(r0, .7, 1.25) + q(e0, 1.25, 2*Math.PI - .45);
+  C.visible = s > .02; C.scale.setScalar(Math.max(s, .001)); C.position.set(0, y + (1 - s)*.9, 0); C.rotation.y = r; const o = cl(s*1.2 - .1); sw.material.opacity = .42*o; sf.material.opacity = .62*o;
+}
+/* ---------- words over the picture ---------- */
+const TX = [[0,'Why does nobody','buy here?'],[w0,'One big word.','They stop.'],[c0,'One colour.','They remember.'],[p0,'One real photo.','They want it.'],[m0,'One clear price.','They decide.'],[b0,'One button.','They order.'],[r0,'One reply.','They come back.'],[e0,'Same chair.','Same price.']];
+$('#pr').innerHTML = [...'18,500'].map((c, i) => /\d/.test(c) ? `<i data-d="${c}" data-i="${i}">${`<b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b>`.repeat(2)}</i>` : c).join('') + ' DZD';
+const fitDigits = () => { const m = document.createElement('span'); m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre'; $('#pr').append(m); $('#pr').querySelectorAll('i').forEach(i => { m.textContent = i.dataset.d; i.style.width = m.getBoundingClientRect().width + 'px'; i.style.textAlign = 'center'; }); m.remove(); };
+function over(t) {
+  let k = 0; TX.forEach((q, i) => { if (t >= q[0] - 1e-6) k = i; }); const [a, l1, l2] = TX[k], n = k === 0 ? .5 : B*1.5, line = (l, d) => { const u = ease.o5(cl((t - a - d)/.42)), o = cl((a + BAR - t)/.10); return `<div><span style="transform:translateY(${((1 - u)*108).toFixed(1)}%)${o < 1 ? `;opacity:${o.toFixed(2)}` : ''}">${l}</span></div>`; };
+  const first = k === 0 ? 0 : 0; $('#t').innerHTML = (k === 0 ? `<div><span>${l1}</span></div><div><span>${l2}</span></div>`.replaceAll('<span>', `<span style="opacity:${cl((BAR - t)/.1).toFixed(2)}">`) : line(l1, 0) + line(l2, n)); $('#t').style.color = (t > .20 && t < c0 + .13) ? '#171614' : '#fff';
+  const fall = () => t < .5 ? 1600*Math.pow(cl(t/.42), 2) : 0;
+  // price: the wheels of numbers roll, then stop
+  const pr = $('#pr'), P = t >= m0 || t < .42; pr.style.display = P ? 'block' : 'none'; if (P) { const u = t < 1 ? 9 : t - m0; pr.style.transform = `translateY(${fall()}px) rotate(${t < 1 ? t*30 : 0}deg)`; pr.querySelectorAll('i').forEach(i => { const d = +i.dataset.d, m = +i.dataset.i, v = (10 + d)*ease.o(cl(u/(.45 + m*.07))); i.firstChild.style.marginTop = `-${(v).toFixed(3)}em`; }); pr.style.opacity = t < 1 ? 1 : cl(u/.06); }
+  const go = $('#go'), O = t >= b0 || t < .42, press = b0 + 2*B, pk = Math.exp(-Math.pow((t - press - .06)/.07, 2)); go.style.display = O ? 'block' : 'none'; if (O) { const u = t < 1 ? 1 : sp(t - b0, 3, 7); go.style.transform = `translate(${(1 - u)*560}px,${fall()}px) rotate(${t < 1 ? -t*24 : 0}deg) scale(${1 - .07*pk})`; go.textContent = t >= press + .10 || t < 1 ? 'Ordered' : 'Order on WhatsApp'; go.style.background = t >= press + .10 || t < 1 ? '#25e08a' : '#fff'; }
+  const ri = $('#ring'), ru = (t - press)/.42; ri.style.display = ru > 0 && ru < 1 ? 'block' : 'none'; if (ru > 0 && ru < 1) { ri.style.left = '745px'; ri.style.top = '1336px'; ri.style.transform = `scale(${.4 + 1.9*ease.o(ru)})`; ri.style.opacity = 1 - ru; }
+  const re = $('#re'), A = t >= r0 + B || t < .42; re.style.display = A ? 'block' : 'none'; if (A) { const u = t < 1 ? 1 : sp(t - r0 - B, 3.4, 8); re.style.transform = `translateY(${fall()}px) rotate(${t < 1 ? t*20 : 0}deg) scale(${Math.max(u, .001)})`; }
+  const kw = $('#kw'), L = t >= e0 + B || t < .42; kw.style.display = L ? 'block' : 'none'; if (L) { kw.style.transform = `translateY(${fall() + (t < 1 ? 0 : (1 - ease.o5((t - e0 - B)/.4))*60)}px)`; kw.style.opacity = t < 1 ? 1 : cl((t - e0 - B)/.15); }
+}
+await document.fonts.load('800 100px Bri'); await document.fonts.load('700 40px Bri'); $('#pr').style.display = 'block'; fitDigits();
+if (!bad) { self.frame = (t, N = 8, s = .5/30) => { t = ((t % T) + T) % T; draw(t); tex.needsUpdate = true; S.render(N, Math.round(t*30), u => chair(((t + u*s) % T + T) % T)); over(t); }; self.ready = true; }
+</script>
