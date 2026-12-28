@@ -30,6 +30,40 @@ He sent a picture of a post by an Algerian agency that explains why a client doe
 | does not trust | No invented reviews, clients or numbers, ever. Until the first real client the proof is the website itself: "try it, it works". When a real client is happy, Abdou asks for one sentence and it goes out with the name only if the client agrees. |
 | does not come back | Abdou answers every comment and message on the same day: always give him the reply ready to copy, with one question about THEIR business. A vote or a question gets its answer in the story of the next day. |
 
+### Every Reel keeps a secret (28 December 2026, 19:19, Abdou asked for it)
+
+In his words: the viewer has to stay, feel a surprise, always have something he does not know yet, so that he watches to the end, then watches other Reels and follows. This holds for every Reel, the website Reel and the second post. When it differs from "The five forms" below, this section wins; the forms stay as the way it is filmed.
+
+1. **A question in the first picture.** Something is seen that cannot be named yet: too close, too dark, half covered, or doing something odd. At most five words with it ("Don't open it yet."). The website, the shop and the product are not named.
+2. **A new clue every two seconds at most.** Every clue is true, and together they lead to a wrong guess ("covered in gold", "twelve inside", "they won't last the night": everybody thinks of jewels).
+3. **Never a second without an open question.** Before building, write the loops down: what opens, at which second, at which second it closes. If a stretch has none, shorten it.
+4. **Silence, then the surprise.** 0.1 to 0.2 s of nothing just before it, and the surprise at 55 to 65 percent of the length. Light, colour, sound and speed all change on that beat.
+5. **A second surprise: we were inside a website.** The camera leaves the page through the glass of the phone or the laptop (or goes in through it), and the real page is there with its price and its button. Film the scene with the website's own 3D and end on the website's own camera, so that it is true.
+6. **The door to the next one.** The last 1.5 s give one true clue about the next number, with "Follow for tomorrow" in the yellow pill. Take it from the table below, and keep the promise in that number.
+7. **The end runs into the beginning**, so that the second viewing starts by itself.
+8. **Fair play.** The answer to the first question is always in the same Reel. No "part 2 for the answer", no false clue, no invented number. The cover and the first line of the caption do not give the answer away; the caption asks "What did you think it was?".
+
+Length up to 16 s when every second has its question, otherwise 10 to 14 s. The example is `tools/film/secret/` (box of number 5).
+
+| N | First picture, and the words | The surprise | Clue for the next number |
+|---|---|---|---|
+| 6 | A black edge turns in the dark, heavy metal sound. "Can you lift this?" | It is lifted by one finger: the plate is on a phone. Must show a 20 kg plate, the Reel of 28 December promised it | Number 7 has no smell. Yet. |
+| 7 | Violet fog, a glint of glass. "You can't smell this." | The fog writes the name of the scent | Number 8 is filthy. |
+| 8 | Brown dust from edge to edge, one finger mark. "What's under the dust?" | One wipe, and a headlight looks at you | Number 9 gets up at four. |
+| 9 | Cracked ground that glows from below, crackling. "Where is this?" | It is the crust of a loaf | Number 10 never stands still. |
+| 10 | A circle of light, too fast to see. "Guess before it stops." | It slows down: a wheel | Number 11 knows what time it is. |
+| 11 | A city of brass, something ticks. "Something is alive in here." | We leave it through the glass of a watch | Number 12 falls from the sky. |
+| 12 | A round shadow grows on a plate. "Something is falling." | Six layers land one after the other | Number 13: take a seat. |
+| 13 | Chrome and leather turn in the dark, like a cockpit. "Take a seat." | The light goes on: a barber's chair | Number 14 breaks. |
+| 14 | Dark hills in rows, a crack runs through. "Don't touch it." | A bar of chocolate, and it snaps | Number 15 puts you to sleep. |
+| 15 | White hills under the moon, one of them breathes. "Where is this?" | It is a mattress, somebody sits down | Number 16 has no neighbours. |
+| 16 | Black, one small window is lit. "Who lives here?" | The stars come out, then the whole house | Number 17 is one drop. |
+| 17 | A green lamp hangs in the dark and grows. "Wait for it." | It falls: a drop of oil | Number 18 is broken. |
+| 18 | A dead phone rings. "Somebody is calling." | It opens, and the broken part still glows | Number 19 is rolled up. |
+| 19 | A long roll tied with a string. "What's rolled up in here?" | It unrolls through a real living room | Number 20 is already on its way. |
+| 20 | A parcel without a name moves by itself. "Is it for you?" | It stops at the door on the map, under your finger | |
+| 21 and on | Look for the picture that is taken for something else | | |
+
 ### The language of the owner pieces (28 December 2026, 18:43)
 
 Asked whether these videos should be in English or in Darija, Abdou answered Darija. So, from number 6 on:
