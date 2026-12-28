@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khatwa, sneakers you build yourself</title>
+<meta name="description" content="Open the sneaker, tap any of its twelve parts, give it a colour and watch the price follow. Then order your pair on WhatsApp.">
+<meta property="og:title" content="Khatwa, sneakers you build yourself">
+<meta property="og:description" content="Open the sneaker, tap any of its twelve parts, give it a colour and watch the price follow. Then order your pair on WhatsApp.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/khatwa-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/khatwa">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1430ff">
+<link rel="preload" href="fonts/shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="sneaker.bin" as="fetch" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#pairs" data-t="skip">Skip the builder</a>
+<main>
+<section id="top" aria-labelledby="h1">
+  <div id="worlds" aria-hidden="true"><div class="w"><b></b></div><div class="w"><b></b></div></div>
+  <header role="banner">
+    <a class="logo" href="#top"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M0 30V20h10V10h10V0h14v30z"/></svg><span data-t="logo">Khatwa</span></a>
+    <nav><a href="#pairs" data-t="n1">Ready pairs</a><a href="#inside" data-t="n2">The 12 parts</a><a href="#size" data-t="n3">Your size</a><a href="#order" data-t="n4">Order</a></nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+  </header>
+  <h1 id="h1" class="vh" data-t="h1">Khatwa, sneakers you build yourself</h1>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="flat" aria-hidden="true" hidden></div>
+  <p id="tip" data-t="tip" aria-hidden="true">Tap a part</p>
+  <div id="hud">
+    <div id="what"><h2 id="pn"></h2><p id="pd"></p></div>
+    <div id="parts" role="radiogroup" data-a="parts" aria-label="Part"></div>
+    <div id="dyes" role="radiogroup" data-a="dyes" aria-label="Colour"></div>
+    <div id="acts"><button type="button" id="join"></button><button type="button" id="luck" data-t="luck">Surprise me</button><button type="button" id="again" data-a="again" aria-label="Start again, all chalk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v6h6M5.6 11A7.6 7.6 0 1 1 6 16"/></svg></button><label><span data-t="sz">Size</span> <select id="sz"></select></label></div>
+    <a class="go" id="go" target="_blank" rel="noopener"><span data-t="go">Order on WhatsApp</span><b id="price"></b></a>
+    <p id="say" class="vh" aria-live="polite"></p>
+  </div>
+</section>
+<section id="pairs"><div class="hd"><h2 data-t="p0">Four pairs we keep on the shelf</h2><p data-t="p1">Take one as it is, or open it in the builder and change the part that bothers you.</p></div><div id="rail"></div></section>
+<section id="inside"><div class="pic"><div class="fig"><img src="parts.webp" width="1500" height="1700" loading="lazy" data-alt="parts" alt=""><div id="pins" aria-hidden="true"></div></div></div><div class="txt"><h2 data-t="i0">Twelve parts, and what each one is for</h2><ol id="list"></ol></div></section>
+<section id="size"><div class="hd"><h2 data-t="s0">Your size, from a sheet of paper</h2><p data-t="s1">Put the paper against a wall and stand on it with your heel touching. Mark your longest toe and measure. Do it in the evening, when feet are at their longest.</p></div>
+  <div class="rule"><div class="shoe"><img src="sole.webp" width="1500" height="560" loading="lazy" alt=""></div><div id="ticks" aria-hidden="true"></div></div>
+  <div class="calc"><label for="cm"><span data-t="s2">Foot</span> <b id="cmv" dir="ltr"></b></label><input id="cm" type="range" min="22" max="29.5" step="0.1" value="26.5"><output id="eu" for="cm"></output><button type="button" id="use"></button></div>
+</section>
+<section id="shop"><figure class="a"><img src="stitch.jpg" width="1000" height="1250" loading="lazy" data-alt="stitch" alt=""><figcaption data-t="w1">Day 2. Two rows of stitches on every edge that takes a beating: toe cap, heel, eyestay.</figcaption></figure><figure class="b"><img src="last.jpg" width="1500" height="1000" loading="lazy" data-alt="last" alt=""><figcaption data-t="w2">Day 5. The upper is pulled over a wooden foot in your size and stays there for two nights, so it keeps the shape.</figcaption></figure><div class="txt"><h2 data-t="w0">Nine days between your message and your pair</h2><p data-t="w3">We cut after you order, so nothing waits in a warehouse. Scuffed a part a year from now? We take that one part off and sew a new one on, 900 DZD.</p></div></section>
+<section id="order"><div class="slip"><h2 data-t="o0">Your pair</h2><ul id="sum"></ul><div class="lab"><label for="nm" data-t="o1">Name on the tongue, free</label><input id="nm" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Khatwa"><div id="tag" aria-hidden="true"><svg viewBox="0 0 34 30"><path d="M0 30V20h10V10h10V0h14v30z"/></svg><b></b></div></div><div class="tot"><span id="how"></span><b id="total"></b></div><a class="go" id="go2" target="_blank" rel="noopener" data-t="go">Order on WhatsApp</a><p class="sm" data-t="o2">You pay when you hold them. If the size is wrong, we change it once for free.</p></div>
+  <div class="visit"><h2 data-t="v0">Come and step on the samples</h2><dl><div><dt data-t="v1">Saturday to Wednesday</dt><dd dir="ltr">10:00 – 19:00</dd></div><div><dt data-t="v2">Thursday</dt><dd dir="ltr">10:00 – 14:00</dd></div><div><dt data-t="v3">Workshop</dt><dd data-t="v4">Mostaganem, behind the tram stop with the blue shutter</dd></div><div><dt data-t="v5">Delivery</dt><dd data-t="v6">All 58 wilayas, 600 DZD, two to four days</dd></div></dl>
+  <p class="foot"><span data-t="c1">Concept website by Abdenour Ralmia. Khatwa is an invented shop.</span> <span data-t="c2">Photos: Adobe Stock.</span></p></div></section>
+</main>
+<script type="module" src="shop.js"></script>
+</body>
+</html>
