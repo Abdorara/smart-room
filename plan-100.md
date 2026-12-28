@@ -22,7 +22,7 @@ He sent a picture of a post by an Algerian agency that explains why a client doe
 | does not know us from the others | Three things stay the same in every piece: "Website N of 100" on top with the small AR mark beside it (`tools/film/ar-logo-white.svg` or `-blue.svg`), the keyword in a yellow pill (`#ffd45c`, dark letters), and the sentence of the offer. Everything else changes. |
 | does not like it | The rules of taste: real photo or realistic 3D, one thing huge, finished. |
 | does not listen | The second post of every number speaks to the OWNER of such a shop: one thing that sends his customers away, and the repair, shown with the website of that number. The picture or movement of the table stays, the line changes: see the list below. |
-| does not understand what we sell | Every caption ends with the same offer, word for word: "Want one for your shop? I build websites in three languages, with orders on WhatsApp, made for the phone. Send me a message with what you sell." No price until Abdou gives one, no promised results. |
+| does not understand what we sell | Every caption ends with the same offer, word for word: "Want one for your shop? I build websites in three languages, with orders on WhatsApp, made for the phone. Send me a message with what you sell." **Never the price of our websites** (Abdou, 28 December 2026, 19:12): not in a picture, a video, a caption, a comment, a story, the bio or the portfolio page, and no "from", "starting at" or "cheap". He agrees on it with each client in private messages. When somebody asks the price in a comment, the reply invites him to write in private. No promised results. Prices of the products inside a demo shop stay. |
 | does not trust | No invented reviews, clients or numbers, ever. Until the first real client the proof is the website itself: "try it, it works". When a real client is happy, Abdou asks for one sentence and it goes out with the name only if the client agrees. |
 | does not come back | Abdou answers every comment and message on the same day: always give him the reply ready to copy, with one question about THEIR business. A vote or a question gets its answer in the story of the next day. |
 
@@ -42,7 +42,7 @@ Lines for the owner, for the second post (on the piece from the first frame; a b
 
 | N | Published line (Darija) | In English | What is shown |
 |---|---|---|---|
-| 6 | تكتب «الثمن في الخاص»؟ راهم يروحو | "Price? Send us a message." And they leave. | The plan and its price build up plate by plate |
+| 6 | قاعتك معمرة حديد، وصفحتك فارغة | Your gym is full of iron. Your page is empty. | Every plate that goes on the bar puts one thing on the page: hours, coach, plan, button |
 | 7 | تبيع ريحة، وصورتك توري غير علبة | You sell a smell. Your photo shows a box. | The mist, the light and the colour in place of the box |
 | 8 | حتى واحد ما يقرا «أحسن جودة»، وري واش كان قبل | Nobody reads "best quality". Show the before. | Half dirty, half clean, one wipe |
 | 9 | خبزك يخرج على 7، شكون يعرف؟ | Your bread is ready at 7. Who knows? | The oven, the hour and the button to keep a loaf |
@@ -53,9 +53,11 @@ Lines for the owner, for the second post (on the piece from the first frame; a b
 | 15 | حتى واحد ما يشري ناموسية من تصويرة ناموسية | Nobody buys a mattress from a photo of a mattress. | It opens layer by layer |
 | 16 | معمرة في أوت، وفي نوفمبر؟ | Full in August. And in November? | The same room in the other season |
 | 17 | من أي دوار؟ في أي شهر؟ من بعد الثمن | Which village? Which month? Then the price. | The label tells it |
-| 18 | «على حساب» ماشي ثمن | "It depends" is not a price. | A tap on the part, a price |
+| 18 | كل يوم يسقسوك: «تخدم هاد التليفون؟» | Every day they ask: do you fix this phone? | A tap on the part, and the answer is there: the model, the part, how long it takes |
 | 19 | ديما يسقسو على القياس، حطو هو الأول | They always ask the size. Put it first. | The carpet with its measures in a room |
 | 21 to 98 | Ask: which question does this owner hear ten times a day? Answer it on the page. | | |
+
+No owner line may blame a shop for "price in private" or for not showing a price: we do the same with our own, and somebody would say so.
 
 The first piece of this kind is "Why does nobody buy here?" (28 December, tools/film/owner): a bad page turns into a good one in seven steps, with the same chair and the same price. It exists in English and in Darija. Number 48 (chairs) must use another chair.
 
