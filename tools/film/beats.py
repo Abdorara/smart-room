@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fuller tracks for Reels: drums, bass and plucks made here from scratch, chords and tunes from real samples (FluidR3 GM), the chords breathe with the kick.
   python3 beats.py house 12 out.wav --seed 3 --form AABCAD
-Styles: house, lofi, trap, italo, afro (afro house with a wooden log bass; its twelve layers can come in one by one, see khatwa/snd2.py). One letter of the form for each bar:
+Styles: house, lofi, trap, italo, oriental (maqsum drums, lute and dulcimer on a hijaz tune), afro (afro house with a wooden log bass; its twelve layers can come in one by one, see khatwa/snd2.py). One letter of the form for each bar:
   A everything   B break: only kick, deep bass and soft chords   C build-up: rolling claps, rising noise   D everything, with a fill that leads back to the first bar
 The track fills SECONDS exactly and loops without a gap (every tail runs over into the beginning)."""
 import sys, os, random, subprocess, tempfile, json, wave, numpy as np
@@ -185,6 +185,47 @@ def italo(bars, form, bpm, r, sec):
     ba = W('bass') * duck(sec, ks, .7, .16); ba = ba * .42 + eq(np.tanh(ba * 3), 'bandpass', [160, 1400]) * .28
     return W('kick') * .56 + ba + ch * 4.9 * g + W('pl') * 1.2 * g + W('clap') * .95 + W('top') * 1.15 + W('fx') * 1.1 + wet * .5 * g
 
+def doum(): t = tt(.42); f = 82 + 95 * np.exp(-t / .018); x = np.sin(TAU * np.cumsum(f) / SR) * np.exp(-t / .13) + .18 * flt(noise(.42), 'bandpass', [180, 900]) * np.exp(-t / .02); return np.tanh(x * 1.5)
+def tek(b=1.): t = tt(.16); return (flt(noise(.16), 'bandpass', [2300 * b, 7200 * b]) * np.exp(-t / .016) * 1.5 + .55 * np.sin(TAU * 1130 * b * t) * np.exp(-t / .020) + .35 * np.sin(TAU * 2480 * b * t) * np.exp(-t / .012))
+def riq(d=.09): t = tt(d * 3); return flt(sum(np.sin(TAU * f * t + i) for i, f in enumerate((6350, 7420, 8180, 9650, 11200))) / 5 + .5 * noise(len(t) / SR + 1e-9)[:len(t)], 'highpass', 5800) * np.exp(-t / d) * (1 + .5 * np.sin(TAU * 38 * t))
+def oriental(bars, form, bpm, r, sec):
+    """Wedding evening: maqsum on the darbuka, frame-drum jingles, hand claps, lute and dulcimer in unison on a hijaz tune, strings that answer."""
+    s = M.Song(bpm, 4); s.inst(0, 24, 112, 52, rev=35); s.inst(1, 15, 98, 78, rev=45); s.inst(2, 48, 92, 64, rev=65); s.inst(3, 25, 84, 34, rev=30); s.inst(4, 73, 84, 84, rev=75); m = Mix(sec); q = 60 / bpm; ks = []
+    K0 = r.choice([0, 0, -2, 2]); P = [(38, [62, 66, 69, 74]), (38, [62, 66, 69, 74]), (39, [63, 67, 70, 75]), (38, [62, 66, 69, 74]), (38, [62, 66, 69, 74]), (36, [60, 63, 67, 72]), (39, [63, 67, 70, 75]), (38, [62, 66, 69, 74])]
+    A = [(0, 74, .5), (.5, 75, .5), (1, 78, .75), (1.75, 79, .25), (2, 81, 1), (3, 79, .5), (3.5, 78, .5), (4, 79, .5), (4.5, 78, .25), (4.75, 79, .25), (5, 78, .5), (5.5, 75, .5), (6, 74, 1.25), (7.5, 72, .5)]
+    B = [(0, 81, .5), (.5, 82, .5), (1, 81, .5), (1.5, 79, .5), (2, 78, .75), (2.75, 79, .25), (3, 81, 1), (4, 82, .5), (4.5, 81, .5), (5, 79, .25), (5.25, 78, .25), (5.5, 75, .5), (6, 74, 1), (7, 69, .5), (7.5, 72, .5)]
+    C1 = [(0, 86, .5), (.5, 84, .5), (1, 82, .5), (1.5, 81, .5), (2, 82, .5), (2.5, 81, .25), (2.75, 79, .25), (3, 78, 1), (4, 81, .5), (4.5, 79, .5), (5, 78, .5), (5.5, 75, .5), (6, 78, .5), (6.5, 75, .5), (7, 74, 1)]
+    seq = r.choice([[A, B, C1], [A, C1, B], [B, A, C1]]); D0, T0, T1, C, S, K = doum(), tek(), tek(1.28), clap(.085, 950, 4800), shaker(), kick(130, 50, .035, .20)
+    for b in range(bars):
+        F = form[b]; t0 = b * 4; full = F in 'AD'
+        for h in (0, 1):
+            R, N = P[(b * 2 + h) % 8]; R += K0; N = [n + K0 for n in N]; t = t0 + h * 2
+            for o, v in ((.5, 84), (1.5, 92)) + (((.75, 58), (1.75, 62)) if full else ()): s.chord(3, t + o, .2, N[:3], v, .010)
+            s.chord(2, t, 1.95, [N[0], N[2]], 58)
+            for o, i, d in ((0, 0, .45), (.75, 0, .2), (1, 7, .4), (1.5, 12, .4)) if full else ((0, 0, 1.6),): m.add('bass', bass(R + i, d * q, 760, .95) if full else warm(R, d * q), (t + o) * q, .62)
+        for o, v in ((0, 1.), (2, .92)): m.add('dr', D0, (t0 + o) * q, v)
+        for o, v in ((.5, .85), (1.5, .95), (3, 1.)): m.add('dr', T0, (t0 + o) * q, v * .62, .12)
+        for o in (.75, 1.0, 1.25, 1.75, 2.5, 2.75, 3.25, 3.5, 3.75) if full else (.75, 1.25, 2.75, 3.75): m.add('dr', T1, (t0 + o) * q + r.uniform(0, .006), r.uniform(.14, .26) + (.12 if o in (2.75, 3.75) else 0), -.25)
+        for k in range(4):
+            if full or k % 2 == 0: m.add('kick', K, (t0 + k) * q, .85); ks.append((t0 + k) * q)
+            if k % 2: m.add('clap', C, (t0 + k) * q + .004, .55); m.add('clap', C[::1] * .5, (t0 + k) * q + .021, .5, .4)
+        for k in range(8): m.add('top', riq(.05 if k % 2 else .035), (t0 + k / 2) * q, .34 if k % 2 else .18, .3)
+        for k in range(16): m.add('top', S, (t0 + k / 4) * q, .16 if k % 2 else .08, -.35)
+        for o, n, d in seq[(b // 2) % 3]:
+            if int(o // 4) != b % 2: continue
+            n += K0; o2 = t0 + o % 4
+            s.n(0, o2, d * .95, n, 112); s.n(0, o2 + .015, d * .95, n - 12, 84)
+            if full and d >= .75: [s.n(1, o2 + i / 6, .16, n, 96 - 6 * (i % 2)) for i in range(int(d * 6))]
+            elif full: s.n(1, o2, d, n, 100)
+            m.add('pl', pluck(n, .35, 3000), o2 * q, .10, .2)
+            if (b // 2) % 3 != 0 and full: s.n(2, o2, d, n, 74); s.n(2, o2, d, n + 12, 58)
+        if b % 2: s.n(4, t0 + 2.02, 1.8, 81 + K0 if b % 4 == 1 else 86 + K0, 60)
+        if F in 'BD': [m.add('dr', T0, (t0 + 3 + k / 6) * q, .26 + .07 * k, .1) for k in range(6)]; m.add('fx', riser(1.5 * q), (t0 + 2.5) * q, .20)
+        if b == 0: m.add('fx', flt(noise(1.5), 'highpass', 4200) * np.exp(-tt(1.5) / .36), t0 * q, .16)
+    ch = gm(s, bpm, bars * 4, sec); ch = eq(ch, 'highpass', 150); g = duck(sec, ks, .38, .15); W = m.bus; wet = verb(W('clap') * .5 + W('pl') * .5 + W('dr') * .35 + ch * .3, 1.2)
+    ba = W('bass') * duck(sec, ks, .6, .14); ba = ba * .40 + eq(np.tanh(ba * 3), 'bandpass', [160, 1400]) * .26
+    return W('kick') * .40 + W('dr') * .95 + ba + ch * 5.0 * g + W('pl') * 1.2 * g + W('clap') * .85 + W('top') * 1.05 + W('fx') + wet * .55 * g
+
 def conga(f=210, dec=.16, slap=0.):
     t = tt(.45); x = np.sin(TAU * np.cumsum(f * (1 + .22 * np.exp(-t / .012))) / SR) * np.exp(-t / dec) + .35 * np.sin(TAU * f * 1.58 * t) * np.exp(-t / (dec * .4)); x[:int(.02 * SR)] += flt(noise(.02), 'bandpass', [900, 4200]) * np.exp(-tt(.02) / .004) * (.35 + slap); return x * .8
 def logdrum(m, d, bend=None): # the round wooden bass of amapiano: a knock, a note that falls into place, warm overtones
@@ -231,7 +272,7 @@ def afro(bars, form, bpm, r, sec, enter=None, stop=None):
     wet = verb(W('clap') * .5 + W('conga') * .35 + W('rim') * .5 + ch['marimba'] * 1.4 + ch['kalimba'] * 2., 1.3); m.parts = dict(kick=W('kick') * .60, bass=bs * .44 + eq(np.tanh(bs * 2.6), 'bandpass', [170, 1500]) * .30, top=W('shaker') * 1.1 + W('hat') + W('rim') * .9 + W('clap') * .95 + W('conga') * .60, tone=tone * g, wet=wet * .5)
     return sum(m.parts.values())
 
-BPM = dict(house=122, lofi=82, trap=140, italo=120, afro=112.5); FN = dict(house=house, lofi=lofi, trap=trap, italo=italo, afro=afro)
+BPM = dict(oriental=120, house=122, lofi=82, trap=140, italo=120, afro=112.5); FN = dict(oriental=oriental, house=house, lofi=lofi, trap=trap, italo=italo, afro=afro)
 def master(x, out):
     d = tempfile.mkdtemp(); x = x / np.abs(x).max() * .8; w = wave.open(d + '/r.wav', 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); y = np.concatenate([x, x, x]); w.writeframes((y * 32767).astype(np.int16).tobytes()); w.close(); sec = len(x) / SR
     pre = 'highpass=f=30,equalizer=f=60:t=q:w=1:g=1.2,equalizer=f=350:t=q:w=1.1:g=-1.8,equalizer=f=3400:t=q:w=1.2:g=1.4,treble=g=2:f=9500,acompressor=threshold=-18dB:ratio=2.2:attack=18:release=120:makeup=1.5'

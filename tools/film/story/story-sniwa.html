@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>@font-face{font-family:Rakkas;src:url(/sniwa/fonts/rakkas-latin.woff2)}@font-face{font-family:Zain;font-weight:800;src:url(/sniwa/fonts/zain-latin-800.woff2)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#e4a02a;color:#fff}canvas{position:absolute;inset:0;width:1080px;height:1920px}h1{position:absolute;left:0;right:0;top:252px;text-align:center;font:400 116px/.96 Rakkas;color:#fff}p{position:absolute;left:0;right:0;bottom:168px;text-align:center;font:800 38px/1.2 Zain;color:#fff}</style>
+<canvas id="gl"></canvas><h1>Whose name goes<br>on your box?</h1><p>Sniwa, website 5 of 100</p>
+<script type="module">
+import * as TH from 'three'; import { makeBox } from '/sniwa/box.js';
+const o={yaw:0,loose:6.2,fit:1.05,big:1},S={baklawa:{...o,yaw:.5,loose:.35,fit:1.06,mat:{clearcoat:.45,clearcoatRoughness:.22}},makroud:{...o,yaw:.62,loose:.2,fit:.94,mat:{clearcoat:.85,clearcoatRoughness:.12}},tcharek:{...o,fit:1.12,mat:{envMapIntensity:.8}},mkhabez:{...o,mat:{clearcoat:.7,clearcoatRoughness:.1}},dziriette:{...o,fit:1.02,mat:{clearcoat:.25,clearcoatRoughness:.25}},ghribia:{...o,fit:1.08,mat:{envMapIntensity:.85}}};
+await document.fonts.load('80px Rakkas'); await document.fonts.load('800 40px Zain'); const box=makeBox(TH,document.querySelector('#gl'),S,{still:1}); await Promise.all(Object.keys(S).map(k=>box.load(k)));
+const V={fov:24,lift:1.2,big:1.8,hand:[0,9,-60],word:[-1.2,-15.4,15.5,11],word2:[-1.2,-15.4,15.5,11],box:[0,0,3],lid:[3,34,-12],a:box.orbit([0,1,-3.6],54,-9,112),b:box.orbit([.5,1,-4.0],50,-13,112)}; box.size(1080,1920,1,V);
+const MIX=['baklawa','tcharek','mkhabez','makroud','dziriette','ghribia','mkhabez','baklawa','tcharek','ghribia','makroud','dziriette'];
+// seconds, name, colour of the table
+const N=[[0,'','#e4a02a'],[2,'Mama','#a8230e'],[3,'Papa','#0b5a5e'],[4,'Grandma','#6a2c86'],[5,'Teacher','#23318f'],[6,'Me','#8e1230'],[6.5,'Me, again','#97400f']];
+let i=-1; self.go=()=>{}; self.t=0; const step=1/60;
+const adv=()=>{self.t+=step;const t=self.t; if(i<N.length-1&&t>=N[i+1][0]-1e-6){i++;box.name(N[i][1],'Sniwa');box.word('For',N[i][2],[0,3]);} box.swing(.05*Math.sin(t*Math.PI/4)); box.tick(step);};
+self.start=()=>{ MIX.forEach((k,j)=>box.put(j,k,true)); box.name('','Sniwa'); box.word('For','#e4a02a',[0,3]); for(let k=0;k<120;k++)box.tick(step); box.close(); for(let k=0;k<30;k++)box.tick(step); self.t=-step; i=0; adv(); };
+self.frame=t=>{ while(self.t<t-1e-6)adv(); box.draw(); }; start(); self.ready2=1;
+</script>

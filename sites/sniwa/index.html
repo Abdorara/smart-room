@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sniwa, traditional sweets by the box</title>
+<meta name="description" content="Fill a box of twelve Algerian sweets piece by piece, watch it close itself, put a name in gold on the lid and order it on WhatsApp.">
+<meta property="og:title" content="Sniwa, traditional sweets by the box">
+<meta property="og:description" content="Fill a box of twelve Algerian sweets piece by piece, watch it close itself, put a name in gold on the lid and order it on WhatsApp.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/sniwa-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/sniwa">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8e1230">
+<link rel="preload" href="fonts/rakkas-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#sweets" data-t="skip">Skip the box</a>
+<main>
+<section id="top" aria-labelledby="h1">
+  <div id="pin">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="flat" hidden><b aria-hidden="true"></b><img id="big" alt="" aria-hidden="true"><div id="cells"></div></div>
+    <header>
+      <a class="logo" href="#top" data-t="logo">Sniwa</a>
+      <nav><a href="#sweets" data-t="n1">Sweets</a><a href="#guests" data-t="n2">Weddings</a><a href="#visit" data-t="n3">Find us</a></nav>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+    </header>
+    <div id="line"><h1 id="h1"><span data-t="h1a">Fill the box.</span> <span data-t="h1b">It closes itself.</span></h1><p data-t="how">Tap the sweet in the air, or just scroll.</p></div>
+    <button type="button" id="drop"></button>
+    <div id="pick" role="radiogroup" data-a="pick" aria-label="Sweet"></div>
+    <div id="slip">
+      <div class="fill"><div class="top"><p class="n"><b id="n">0</b><span id="of"></span></p><b id="price"></b></div><p id="what" aria-live="polite"></p><div class="do"><button type="button" class="go" id="auto" data-t="auto">Fill it for me</button><button type="button" id="back" data-t="back">Take one out</button></div></div>
+      <div class="done" hidden><label for="who" data-t="who">A name in gold on the lid</label><input id="who" maxlength="14" autocomplete="off" spellcheck="false"><p id="sum"></p><div class="do"><a class="go" id="go" target="_blank" rel="noopener"></a><button type="button" id="open" data-t="open">Open it again</button></div></div>
+    </div>
+  </div>
+</section>
+<section id="sweets"><h2 data-t="s0">Six sweets, made by hand every morning</h2><div id="tiles"></div></section>
+<section id="guests">
+  <div class="q"><h2 data-t="g0">How many guests?</h2><output id="gn" for="gr">120</output><input type="range" id="gr" min="20" max="400" step="10" value="120" data-a="g0" aria-label="How many guests?">
+    <div class="per"><span data-t="g1">Sweets for each guest</span><div role="group" data-a="g1" aria-label="Sweets for each guest"><button type="button" data-p="2">2</button><button type="button" data-p="3">3</button><button type="button" data-p="4">4</button></div></div>
+    <p id="gs" aria-live="polite"></p><a class="go" id="gw" target="_blank" rel="noopener" data-t="g2">Ask for the date on WhatsApp</a></div>
+  <canvas id="stack" aria-hidden="true"></canvas>
+</section>
+<section id="visit">
+  <h2 data-t="v0">Come early. By evening the tray is empty.</h2>
+  <dl><div><dt data-t="v1">Saturday to Thursday</dt><dd dir="ltr">09:00 – 19:00</dd></div><div><dt data-t="v2">Friday</dt><dd dir="ltr">15:00 – 20:00</dd></div><div><dt data-t="v3">Behind the old market</dt><dd data-t="v4">Delivery in town, 300 DZD</dd></div></dl>
+  <p class="foot"><span data-t="c1">Concept website by Abdenour Ralmia. Sniwa is an invented shop.</span> <span data-t="c2">Photo textures: Adobe Stock.</span></p>
+</section>
+</main>
+<script type="module" src="shop.js"></script>
+</body>
+</html>

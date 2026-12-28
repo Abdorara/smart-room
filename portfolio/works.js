@@ -1,6 +1,7 @@
 // Newest first. One entry for each website: the folder has the same name as id, and thumbs/ holds id-d.jpg (1200x750) and id-m.jpg (468x960).
 // bg and ink are the colours of the band, line says what a visitor can do on the site.
 self.WORKS = [
+  { id: 'sniwa', name: 'Sniwa', kind: 'Traditional sweets', line: 'Fill a box of twelve sweets piece by piece. It closes itself, ties its ribbon and prints your name in gold.', bg: '#e4a02a', ink: '#3b0410' },
   { id: 'khatwa', name: 'Khatwa', kind: 'Sneaker shop', line: 'Take the sneaker apart, tap any of its twelve parts and give it a colour. The whole shop takes that colour too.', bg: '#1430ff', ink: '#ffffff' },
   { id: 'asra', name: 'Asra', kind: 'Juice bar', line: 'Scroll to squeeze real fruit, mix five kinds of citrus and stop at the millilitre you want. Scroll back to drink.', bg: '#ffb8cf', ink: '#5b0c2c' },
   { id: 'sakna', name: 'Sakna', kind: 'Real estate agency', line: 'Lift the roof, take the floors apart and turn the sun around the house. Then book the visit.', bg: '#ffc46b', ink: '#3b1c00' },
