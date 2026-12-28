@@ -119,17 +119,18 @@ function makeFlat() { flat = true; flatEl.hidden = false; canvas.hidden = true; 
 /* ---------- frame ---------- */
 function place() {
   const w = topS.clientWidth, h = topS.clientHeight; if (w === W.w && Math.abs(h-W.h) < 2) return; W.w = w; W.h = h; phone = w < 900; const hud = $('#hud').offsetHeight, free = phone ? h-hud-60 : h-150;
-  if (shoe) { const wide = phone ? cl((w/free-.8)/1.2) : 1, a = phone ? Math.min(w*.92/3.05, free*.5/1.35) : Math.min((w-side)*.66/3.05, h*.60/1.35), e = phone ? Math.min(w*.93/3.08, free*.96/4.72) : Math.min((w-side)*.90/6.3, h*.765/3.95); shoe.size(w, h, still ? (typeof still === 'number' ? still : 1) : Math.min(devicePixelRatio||1, phone ? 2 : 1.75), { wide, a:a/100, e:e/100, x:midX()-w/2, y:phone ? h/2-60-free*.56 : h*.02, ye:phone ? h/2-60-free*.53 : h*.038 }); }
+  if (shoe) { const wide = phone ? cl((w/free-.8)/1.2) : 1, a = phone ? Math.min(w*.92/3.05, free*.5/1.35) : Math.min((w-side)*.66/3.05, h*.60/1.35), e = phone ? Math.min(w*.93/3.08, free*.96/4.72) : Math.min((w-side)*.90/6.3, h*.765/3.95); shoe.size(w, h, still ? (typeof still === 'number' ? still : 1) : beat ? beat.dpr : Math.min(devicePixelRatio||1, phone ? 2 : 1.75), { wide, a:a/100, e:e/100, x:midX()-w/2, y:phone ? h/2-60-free*.56 : h*.02, ye:phone ? h/2-60-free*.53 : h*.038 }); }
   if (lay[front]._) { const [a,b] = lay[front]._; setWord(lay[front], a, b); }
 }
 let first = 'en'; try { first = localStorage.getItem('khatwa-l') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs;
 if (still) root.classList.add('still');
-const ready = Promise.all([import('three').catch(() => null), import('./sneaker.js').catch(() => null), document.fonts.load('900 100px Shoulders'), document.fonts.load('800 100px Changa','خطوة').catch(() => 0), document.fonts.load('500 16px Archivo')]).then(async ([TH,M]) => {
-  place(); setLang(first); W.w = 0; if (TH && M) try { shoe = await M.makeSneaker(TH, canvas, { still, phone:innerWidth < 900 }); } catch (e) { console.warn('no 3D here', e); shoe = null; }
+let light = null, beat = null; const ready = Promise.all([import('three').catch(() => null), import('./sneaker.js').catch(() => null), document.fonts.load('900 100px Shoulders'), document.fonts.load('800 100px Changa','خطوة').catch(() => 0), document.fonts.load('500 16px Archivo')]).then(async ([TH,M]) => {
+  light = await import('./light.js').catch(() => null); if (light && light.phone) beat = light.pace(d => shoe && shoe.dpr(d));
+  place(); setLang(first); W.w = 0; if (TH && M) try { shoe = await M.makeSneaker(TH, canvas, { still, phone:innerWidth < 900, light:still ? null : light }); } catch (e) { console.warn('no 3D here', e); shoe = null; }
   if (!shoe) makeFlat(); else { PARTS.forEach(p => shoe.paint(p, C[dress[p]].c, null, true)); shoe.name(name); shoe.S.bob = calm ? 0 : 1; }
   place(); world('mark', 'chalk', 0, 0, true); say(); topS.classList.add('on'); if (shoe) { shoe.step(1/60); shoe.draw(); }
   if (still) return; if (shoe && calm) { for (const k in shoe.P) shoe.P[k].x = shoe.P[k].g = 0; } if (shoe && scrollY < 200) setTimeout(() => { if (!touched) setOpen(true); }, calm ? 200 : 700);
-  let last = 0, odd = 0; const loop = t => { const dt = Math.min(.05, (t-last)/1000 || .016); last = t; if (scrollY < W.h) { runFlood(dt); if (shoe) { if (odd++ % 3 === 0) hover(); const n = Math.ceil(dt/.012); for (let i = 0; i < n; i++) shoe.step(calm ? dt*3/n : dt/n); shoe.draw(); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+  let last = 0, odd = 0; const loop = t => { const dt = Math.min(.05, (t-last)/1000 || .016); last = t; if (scrollY < W.h) { runFlood(dt); if (shoe) { if (odd++ % 3 === 0) hover(); const n = Math.ceil(dt/.012); for (let i = 0; i < n; i++) shoe.step(calm ? dt*3/n : dt/n); if (!beat || beat.draw(t, drag ? 2 : shoe.live)) shoe.draw(); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop);
 });
 const mid = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('mid', e.isIntersecting && innerWidth < 900)), { rootMargin:'-46% 0px -46% 0px' }); $$('#rail article').forEach(a => mid.observe(a));
 addEventListener('resize', () => { if (topS.clientWidth !== W.w || Math.abs(topS.clientHeight-W.h) > 90) place(); });

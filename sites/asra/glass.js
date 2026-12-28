@@ -2,7 +2,7 @@
 export function makeGlass(THREE, canvas, F, opt) {
   const R = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, preserveDrawingBuffer:!!opt.still, powerPreference:'high-performance' });
   R.toneMapping = THREE.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.autoClear = false;
-  const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
+  const { phone:touch, shadows, plain } = opt.light || {}, scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
   const cam = new THREE.PerspectiveCamera(24, 1, .1, 200), V3 = THREE.Vector3;
   const cl = (x,a=0,b=1) => Math.min(b, Math.max(a, x)), ss = (x,a=0,b=1) => { x = cl((x-a)/(b-a)); return x*x*(3-2*x); }, lerp = (a,b,t) => a + (b-a)*t;
   const rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255);
@@ -14,7 +14,7 @@ export function makeGlass(THREE, canvas, F, opt) {
     const box = (w,h,x,y,z,i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({ color:new THREE.Color(i,i,i), side:THREE.DoubleSide })); m.position.set(x,y,z); m.lookAt(0,0,0); e.add(m); };
     box(5,4,-5,6,4,9); box(1.6,7,7,2,2,5); box(9,3,0,8,-4,3); box(8,3,0,-6,3,.35); box(2,2,-1,2,9,2.2);
     const p = new THREE.PMREMGenerator(R); scene.environment = p.fromScene(e, .02).texture; scene.environmentIntensity = .8; p.dispose(); }
-  const sun = new THREE.DirectionalLight('#fff6ea', 1.62); sun.position.set(-3.4,5.6,6.6); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias = -.0012; sun.shadow.normalBias = .03; sun.shadow.radius = 5; scene.add(sun, sun.target);
+  const sun = new THREE.DirectionalLight('#fff6ea', 1.62); sun.position.set(-3.4,5.6,6.6); sun.castShadow = true; sun.shadow.mapSize.set(1024,1024); sun.shadow.bias = -.0012; sun.shadow.normalBias = .03; sun.shadow.radius = 5; scene.add(sun, sun.target); if (touch) shadows(THREE, R, sun, 768);
 
   /* ---------- pictures ---------- */
   const TL = new THREE.TextureLoader(), load = (u, srgb) => { const t = TL.load(u, () => { dirty = true; }); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
@@ -209,7 +209,8 @@ vec3 dfm(vec3 p){ float r=length(p.xy), a=atan(p.y,p.x); vec3 q=p;
     paintDye();
     // what the surface mirrors: the same scene upside down
     topM.visible = wallM.visible = shade.visible = false; root.scale.y = -1; root.position.y = 2*yL; root.updateMatrixWorld(true); R.setRenderTarget(mir); R.setClearColor(new THREE.Color().setRGB(bg[0],bg[1],bg[2],THREE.SRGBColorSpace),1); R.clear(); const sh = R.shadowMap.enabled; R.shadowMap.autoUpdate = false; R.render(scene,cam);
-    root.scale.y = 1; root.position.y = 0; root.updateMatrixWorld(true); topM.visible = wallM.visible = shade.visible = true; R.setRenderTarget(null); R.setClearColor(0,0); R.clear(); R.shadowMap.autoUpdate = true; R.render(scene,cam); dirty = false;
+    root.scale.y = 1; root.position.y = 0; root.updateMatrixWorld(true); topM.visible = wallM.visible = shade.visible = true; R.setRenderTarget(null); R.setClearColor(0,0); R.clear(); if (touch) { if (turn++%2 === 0) R.shadowMap.needsUpdate = true; } else R.shadowMap.autoUpdate = true; R.render(scene,cam); dirty = false;
   }
-  return { R, g, size, step, draw, word, drown, words, kill, syOf, scr, ready:first => Promise.all([loaded(first+'.webp'), loaded(first+'-b.webp'), loaded('peel.webp'), loaded('blush.webp')]), warm:ids => ids.forEach(grab), tilt(x,y) { tiltY = x; tiltX = y; }, get bg() { return bg; }, get deep() { return deep; }, get flow() { return flow; }, get level() { return lvl; }, get drops() { return drops.length; } };
+  let turn = 0; if (touch) plain(scene);
+  return { dpr(d) { R.setPixelRatio(d); R.setSize(g.W, g.H, false); LU.uRes.value.set(g.W*d, g.H*d); }, R, g, size, step, draw, word, drown, words, kill, syOf, scr, ready:first => Promise.all([loaded(first+'.webp'), loaded(first+'-b.webp'), loaded('peel.webp'), loaded('blush.webp')]), warm:ids => ids.forEach(grab), tilt(x,y) { tiltY = x; tiltX = y; }, get bg() { return bg; }, get deep() { return deep; }, get flow() { return flow; }, get level() { return lvl; }, get drops() { return drops.length; } };
 }

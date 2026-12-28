@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { phone as touch, pace, shadows, plain, upload } from './light.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a)*t, sst = (a, b, x) => { x = cl((x - a)/(b - a)); return x*x*(3 - 2*x); }, rad = Math.PI/180;
 
@@ -44,7 +45,7 @@ let flat = null; const goFlat = () => { if (flat) return; R = null; flat = new I
 if (!R) goFlat(); else { R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.NeutralToneMapping; R.setClearColor(0, 0); }
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(22, 1, 1, 200);
 const env = !R ? null : new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
-const sun = new THREE.DirectionalLight('#fff', 3); sun.castShadow = true; sun.shadow.mapSize.setScalar(small && !still ? 2048 : 4096); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035; sun.shadow.radius = 1.4; scene.add(sun, sun.target);
+const sun = new THREE.DirectionalLight('#fff', 3); sun.castShadow = true; sun.shadow.mapSize.setScalar(small && !still ? 2048 : 4096); sun.shadow.bias = -.0004; sun.shadow.normalBias = .035; sun.shadow.radius = 1.4; scene.add(sun, sun.target); const shade = touch && R ? shadows(THREE, R, sun, 1536) : null;
 const layer = {}; for (const k of ['base','ground','first','roof']) { layer[k] = new THREE.Group(); scene.add(layer[k]); }
 const U = {}; for (const k in layer) U[k] = { uLm:{ value:null }, uTex:{ value:null }, uIn:{ value:1 }, uSky:{ value:new THREE.Color() }, uLamp:{ value:new THREE.Color() }, uGlow:{ value:0 }, uOff:{ value:0 }, uSunB:{ value:new THREE.Color() } };
 const SCALE = [1.96,1.6,1.2,1.0,1.3,1.7,1.4,2.2];
@@ -92,9 +93,10 @@ function open(id, quick) { sel = id; const o = OPEN[id]; sp.first.to = o[0]; sp.
 function setHour(h) { hour = cl(h, 6, 22); sp.hour.to = hour; $('#hr').value = hour; $('#hr').setAttribute('aria-valuetext', tm(hour)); idle = 0; if (calm) sp.hour.x = hour; }
 const tm = h => { const m = Math.round(h*60/5)*5; return `${Math.floor(m/60)}:${String(m%60).padStart(2, '0')}`; };
 function size() {
-  for (const k in tagEls) tagEls[k]._w = 0; const t = $('#top'); W = t.clientWidth; H = t.clientHeight; phone = W < 900; const d = still ? (typeof still === 'number' ? still : 1) : Math.min(devicePixelRatio || 1, phone ? 2 : 1.75);
+  for (const k in tagEls) tagEls[k]._w = 0; const t = $('#top'); W = t.clientWidth; H = t.clientHeight; phone = W < 900; const d = still ? (typeof still === 'number' ? still : 1) : beat ? beat.dpr : Math.min(devicePixelRatio || 1, phone ? 2 : 1.75);
   if (R) { R.setPixelRatio(d); R.setSize(W, H, false); } const fs = phone ? W*.248 : Math.min(W*.247, H*.47); const c = $('#clock'); c.style.fontSize = fs + 'px'; c.style.top = (phone ? H*.13 : H*.115) + 'px';
 }
+const beat = touch && R ? pace(d => { R.setPixelRatio(d); R.setSize(W, H, false); }) : null, going = () => drag || calmT < 1 || Object.values(sp).some(s => Math.abs(s.v) > .004 || Math.abs(s.to - s.x) > .002) ? 2 : 0;
 function step(dt) {
   clock += dt; idle += dt; spring(sp.first, 34, 10.5, dt); spring(sp.roof, 34, 10.5, dt); spring(sp.pitch, 30, 11, dt); spring(sp.near, 30, 11, dt); spring(sp.hour, 130, 21, dt); calmT = cl(calmT + ((drag || self.saknaTurn) ? -dt*7 : dt*(Math.abs(sp.yaw.v) > 9 ? -7 : 4))); if (!drag) spring(sp.yaw, 26, 9, dt); sp.first.x = Math.max(-.0, sp.first.x); sp.roof.x = Math.max(sp.first.x, sp.roof.x);
 }
@@ -113,9 +115,9 @@ function paint() {
   glassM.emissiveIntensity = .55*nightK; glassM.opacity = mix(.17, .26, nightK);
   const cy = 2; if (moon > 0) v3.set(-.62, .82, .55).normalize(); else v3.set(s.x, Math.max(s.y, .05), s.z).normalize(); sun.target.position.set(0, cy, 0); sun.position.copy(sun.target.position).addScaledVector(v3, 60); const q = 15.5, sc = sun.shadow.camera; if (Math.abs(sc.right - q) > .01) { sc.left = sc.bottom = -q; sc.right = sc.top = q; sc.near = 20; sc.far = 110; sc.updateProjectionMatrix(); }
   // camera
-  const yaw = (sp.yaw.x + (still ? 0 : Math.sin(clock*.25)*1.2*sst(2, 6, idle)))*rad, pit = sp.pitch.x*rad, tall = (phone ? .4 : 1.6) + r*(phone ? .43 : .47), asp = W/H, fit = phone ? Math.max(27/Math.min(asp*1.02, 1), W < 600 ? 57 : 49) : 60*Math.max(1, 1.5/asp); const dist = (phone ? fit*1.75 : fit*1.24)*(1 + r*.018)/sp.near.x;
+  const yaw = (sp.yaw.x + (still || touch ? 0 : Math.sin(clock*.25)*1.2*sst(2, 6, idle)))*rad, pit = sp.pitch.x*rad, tall = (phone ? .4 : 1.6) + r*(phone ? .43 : .47), asp = W/H, fit = phone ? Math.max(27/Math.min(asp*1.02, 1), W < 600 ? 57 : 49) : 60*Math.max(1, 1.5/asp); const dist = (phone ? fit*1.75 : fit*1.24)*(1 + r*.018)/sp.near.x;
   cam.aspect = asp; cam.fov = 22; cam.position.set(Math.sin(yaw)*Math.cos(pit)*dist, tall + Math.sin(pit)*dist, Math.cos(yaw)*Math.cos(pit)*dist); cam.lookAt(0, tall, 0); cam.setViewOffset(W, H, phone ? 0 : W*(lang === 'ar' ? .045 : -.012), phone ? H*(.03 + .045*cl(r/8)) : H*.035, W, H); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-  R.render(scene, cam); clockText(h); tags(f, r);
+  if (shade) shade.look(scene, 1, sun.position.x*3+sun.position.y*5+sun.position.z*7); R.render(scene, cam); clockText(h); tags(f, r);
 }
 const cs = $$('#clock span'); let shown = '';
 function clockText(h) { const t = tm(h).padStart(5, ' '); if (t !== shown) { shown = t; [0,1,3,4].forEach((k, i) => cs[i].textContent = t[k] === ' ' ? '' : t[k]); $('#clock').style.marginInlineStart = t[0] === ' ' ? '-.42em' : '0'; $('#clock').style.transform = ''; } }
@@ -165,7 +167,7 @@ let first = 'en'; try { first = localStorage.getItem('sakna') || 'en'; } catch {
 setLang(first); size(); setHour(17.3);
 const ready = Promise.all([R ? load().catch(e => { console.warn(e); goFlat(); }) : 0, document.fonts.load('800 100px Unb').catch(() => 0)]).then(() => {
   size(); paint(); let last = 0, busy = true; if (!still && !calm) { sp.yaw.x = -62; sp.hour.x = 14.5; }
-  const loop = t => { const dt = Math.min(.05, (t - last)/1000 || .016); last = t; if (scrollY < H) { for (let i = 0, n = Math.ceil(dt/.009); i < n; i++) step(dt/n); paint(); } requestAnimationFrame(loop); };
+  const loop = t => { const dt = Math.min(.05, (t - last)/1000 || .016); last = t; if (scrollY < H) { for (let i = 0, n = Math.ceil(dt/.009); i < n; i++) step(dt/n); if (!beat || beat.draw(t, going())) paint(); } requestAnimationFrame(loop); };
   if (!still) requestAnimationFrame(loop);
   addEventListener('resize', () => { const t = $('#top'); if (t.clientWidth !== W || Math.abs(t.clientHeight - H) > 90) { size(); paint(); } });
 });

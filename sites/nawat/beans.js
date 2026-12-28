@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { phone as touch, pace, lean } from './light.js';
 const $ = i => document.getElementById(i), clamp = T.MathUtils.clamp, lerp = T.MathUtils.lerp, root = document.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)');
 
 // A coffee bean: a flattened dome, a flat side and an S-shaped crease with rolled lips.
@@ -33,10 +34,11 @@ function studio(gl) {
 
 const canvas = $('gl'); let gl; try { gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true }); } catch { canvas.remove(); }
 if (gl) {
+  if (touch) lean(T);
   gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; gl.setClearColor(0, 0);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60), D = 12; cam.position.z = D; scene.environment = studio(gl);
   const bump = skin(), phone = innerWidth < 760, mat = o => {
-    const m = new T.MeshPhysicalMaterial({ vertexColors: true, bumpMap: bump, bumpScale: 1.6, roughness: .42, clearcoat: .2, clearcoatRoughness: .3, ...o });
+    const m = new T.MeshPhysicalMaterial({ vertexColors: true, bumpMap: bump, bumpScale: 1.6, roughness: .42, clearcoat: touch ? 0 : .2, clearcoatRoughness: .3, ...o });
     // the crease sits in its own shadow
     m.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float shade; varying float vShade;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvShade = shade;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vShade;').replace('#include <opaque_fragment>', 'outgoingLight *= pow(vShade, 1.5);\n#include <opaque_fragment>'); };
     return m;
@@ -69,7 +71,7 @@ if (gl) {
     const r = spinEl.getBoundingClientRect(), seen = r.bottom > -H * .4 && r.top < H * 1.4; big.visible = seen;
     if (seen) {
       deg = calm.matches ? self.roast.deg / 100 : lerp(deg, self.roast.deg / 100, 1 - Math.exp(-dt * 7)); let i = 0; while (i < RAMP.length - 2 && deg > RAMP[i + 1][0]) i++; const a = RAMP[i], b = RAMP[i + 1], f = clamp((deg - a[0]) / (b[0] - a[0]), 0, 1), k = 1 - Math.exp(-dt * 8);
-      big.material.color.lerpColors(a[1], b[1], f); big.material.roughness = lerp(a[2], b[2], f); big.material.clearcoat = lerp(a[3], b[3], f); bg.lerpColors(a[4], b[4], f);
+      big.material.color.lerpColors(a[1], b[1], f); big.material.roughness = lerp(a[2], b[2], f); if (!touch) big.material.clearcoat = lerp(a[3], b[3], f); bg.lerpColors(a[4], b[4], f);
       root.style.setProperty('--rb', '#' + bg.getHexString()); self.roastDark = bg.r * .3 + bg.g * .59 + bg.b * .11 < .17; root.style.setProperty('--ri', self.roastDark ? '#fff' : '#1d0f0a');
       yaw = lerp(yaw, yawTo, k); tilt = lerp(tilt, tiltTo, k);
       const u = half * D * 2 / H, s = Math.min(r.height * 1.5, W * (W < H ? .56 : .72)) * u / 2 * lerp(.88, 1.06, deg); big.scale.setScalar(s);
@@ -77,8 +79,10 @@ if (gl) {
     }
     gl.render(scene, cam); return (hero && !calm.matches) || (seen && !calm.matches);
   }
-  function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; if (render(now, dt) && !document.hidden) requestAnimationFrame(frame); else running = false; }
+  const beat = touch ? pace(d => { gl.setPixelRatio(d); gl.setSize(W, H, false); }) : null; let lastY = -1, busy = 0, owed = 0;
+  function frame(now) { const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; owed += dt; const y = self.softY ?? scrollY; if (y !== lastY || px !== null || Math.abs(yawTo - yaw) > .004 || Math.abs(deg - self.roast.deg/100) > .003) { lastY = y; busy = now; }
+    if (beat && !beat.draw(now, now - busy < 250 ? 2 : 1)) { requestAnimationFrame(frame); return; } const k = Math.min(.06, owed); owed = 0; if (render(now, beat ? k : dt) && !document.hidden) requestAnimationFrame(frame); else running = false; }
   function wake() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } } self.wakeBeans = wake;
-  function size() { W = innerWidth; H = innerHeight; gl.setPixelRatio(Math.min(devicePixelRatio, W < 760 ? 1.7 : 1.8)); gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); self.placeBeans(); wake(); }
-  let lw = 0; addEventListener('resize', () => { if (innerWidth !== lw || Math.abs(innerHeight - H) > 120) { lw = innerWidth; size(); } }); document.addEventListener('visibilitychange', () => document.hidden || wake()); lw = innerWidth; size();
+  function size() { W = innerWidth; H = touch ? canvas.clientHeight : innerHeight; gl.setPixelRatio(beat ? beat.dpr : Math.min(devicePixelRatio, W < 760 ? 1.7 : 1.8)); gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); self.placeBeans(); wake(); }
+  let lw = 0; addEventListener('resize', () => { if (innerWidth !== lw || !touch && Math.abs(innerHeight - H) > 120) { lw = innerWidth; size(); } }); document.addEventListener('visibilitychange', () => document.hidden || wake()); lw = innerWidth; size();
 }

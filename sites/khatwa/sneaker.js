@@ -19,7 +19,7 @@ const OPEN = {
 const WHEN = { outsole:0, midsole:.05, insole:.09, collar:.13, vamp:.17, quarter:.20, tongue:.24, sideL:.28, sideR:.28, toe:.33, heel:.36, eyestay:.40, laces:.46 };
 const cl = (x,a=0,b=1) => Math.min(b, Math.max(a, x)), mix = (a,b,k) => a+(b-a)*k;
 export async function makeSneaker(THREE, canvas, opt = {}) {
-  const still = opt.still, base = opt.base || '';
+  const still = opt.still, base = opt.base || '', { phone, shadows } = opt.light || {};
   const R = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance', preserveDrawingBuffer:!!still });
   R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.setClearColor(0,0);
   const [head, bin, leather, mesh, braid] = await Promise.all([fetch(base+'sneaker.json').then(r => r.json()), fetch(base+'sneaker.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }), ...['leather','mesh','braid'].map(n => new THREE.TextureLoader().loadAsync(base+n+'.webp'))]);
@@ -30,7 +30,7 @@ export async function makeSneaker(THREE, canvas, opt = {}) {
     s.background = new THREE.Color(.46,.47,.50); box(9,6,-5,8,4,4.2); box(3,9,9,2,3,2.6); box(10,3,0,5,-9,2.2); box(14,14,0,-9,0,.34); const g = new THREE.PMREMGenerator(R); scene.environment = g.fromScene(s,.04).texture; g.dispose(); }
   scene.environmentIntensity = .50;
   const key = new THREE.DirectionalLight('#fffaf2', 2.35), hemi = new THREE.HemisphereLight('#ffffff', '#1430ff', .62), rim = new THREE.DirectionalLight('#ffffff', .7); key.position.set(-4.2,7.5,6); rim.position.set(6,3,-5); scene.add(key, key.target, hemi, rim);
-  key.castShadow = true; const px = opt.phone ? 1024 : 2048; key.shadow.mapSize.set(px,px); key.shadow.bias = -.0006; key.shadow.normalBias = .018; key.shadow.radius = 4; Object.assign(key.shadow.camera, { left:-3, right:3, top:3, bottom:-3, near:1, far:20 }); key.shadow.camera.updateProjectionMatrix();
+  key.castShadow = true; const px = opt.phone ? 1024 : 2048; key.shadow.mapSize.set(px,px); key.shadow.bias = -.0006; key.shadow.normalBias = .018; key.shadow.radius = 4; Object.assign(key.shadow.camera, { left:-3, right:3, top:3, bottom:-3, near:1, far:20 }); key.shadow.camera.updateProjectionMatrix(); const shade = phone ? shadows(THREE, R, key, 1024) : null;
   // ---- materials: the grain is laid on from three sides, the new colour spreads from the point that was touched
   const U = { open:{ value:0 } }, colour = {}, mats = {};
   for (const p of PARTS) colour[p] = { a:{ value:new THREE.Color('#f4f4f1') }, b:{ value:new THREE.Color('#f4f4f1') }, o:{ value:new THREE.Vector3() }, f:{ value:9 }, hex:'#f4f4f1' };
@@ -80,7 +80,7 @@ export async function makeSneaker(THREE, canvas, opt = {}) {
     open(v) { S.goal = v ? 1 : 0; S.dir = S.t; S.clock = 0; }, focus(p) { S.pick = p; }, over(p) { S.hover = p; }, turn(d) { S.vyaw = d; }, spin(a) { S.spin = a; },
     ground(h) { hg.set(h); },
     paint(p, hex, from, fast) { const c = colour[p]; c.a.value.set(c.hex); c.b.value.set(hex); c.hex = hex; if (from) c.o.value.copy(from); else for (const k in P) if (P[k].id === p) c.o.value.copy(P[k].c); c.f.value = fast ? 9 : 0; if (!fast) S.floods.push(p); if (p === 'tongue') { print.label = hex; redraw(); } if (p === 'insole') { print.insole = hex; redraw(); } },
-    name(t) { print.name = t; redraw(); }, redraw,
+    name(t) { print.name = t; redraw(); S.poke = S.t; }, redraw() { redraw(); S.poke = S.t; },
     step(dt) {
       S.clock += dt; S.t += dt; if (S.spin) { const d = S.spin*(1-Math.exp(-dt*5)); S.yaw += d; S.spin -= d; if (Math.abs(S.spin) < .001) S.spin = 0; } S.yaw += S.vyaw*dt; S.vyaw *= Math.exp(-dt*3.2);
       S.px += (S.tx-S.px)*(1-Math.exp(-dt*7)); S.py += (S.ty-S.py)*(1-Math.exp(-dt*7)); let sum = 0, n = 0;
@@ -96,7 +96,10 @@ export async function makeSneaker(THREE, canvas, opt = {}) {
         const nr = S.pick === q.id ? 1-.42*q.l : push; q.o.position.set(m(0)*nr, m(1)*nr+f, m(2)*nr).addScaledVector(v4, q.l*1.5); const sc = 1+q.l*.05; v3.copy(q.c).multiplyScalar(1-sc); q.o.scale.setScalar(sc); q.o.position.add(v3); const y = Math.sin(S.t*.9+q.ph)*.035*x*S.bob; q.o.rotation.set(m(3)+y, m(4)+y*.6, m(5)-y*.5); v3.copy(q.c); v4b.copy(q.c).applyEuler(q.o.rotation); q.o.position.add(v3.sub(v4b)); }
       key.shadow.intensity = 1-.58*o; blob.material.opacity = cl(1-o*2.4)*.85; key.target.position.copy(tilt.position); key.position.set(-4.2,7.5,6).multiplyScalar(Math.max(1,z)).add(tilt.position); const r = 3.1*z; const c = key.shadow.camera; if (Math.abs(c.right-r) > .02) { c.left = c.bottom = -r; c.right = c.top = r; c.far = 30*Math.max(1,z); c.updateProjectionMatrix(); }
     },
-    draw() { api.pose(); R.render(scene, cam); },
+    draw() { api.pose(); if (shade) shade.look(scene, api.live > 1 ? 1 : 3); R.render(scene, cam); },
+    dpr(d) { R.setPixelRatio(d); R.setSize(S.W, S.H, false); },
+    // 2 the shoe moves, 1 its parts only breathe, 0 it stands
+    get live() { return S.clock < 2.4 || S.t-(S.poke ?? -9) < .4 || S.spin || Math.abs(S.vyaw) > .02 || S.floods.length || Math.abs(S.vhop) > .002 || Math.abs(S.tx-S.px)+Math.abs(S.ty-S.py) > .004 || Object.values(P).some(q => Math.abs(q.vl) > .02 || Math.abs(q.vx) > .02) ? 2 : S.goal && S.bob ? 1 : 0; },
     // which part is under a point (pixels), looking a little around it for fingers
     at(x, y, slack = 0) {
       api.pose(); if (!idT) { idT = new THREE.WebGLRenderTarget(17,17); idM = {}; PARTS.forEach((p,i) => idM[p] = new THREE.MeshBasicMaterial({ color:new THREE.Color().setRGB((i+1)/255,0,0,THREE.LinearSRGBColorSpace), toneMapped:false })); }

@@ -1,0 +1,13 @@
+# python3 prof.py root site [scroll] : which draws cost the most in one picture
+import asyncio,sys; sys.path.insert(0,'/home/claude/work')
+from shot import *
+ROOT,S=sys.argv[1:3]; Y=int(sys.argv[3]) if len(sys.argv)>3 else 0
+JS='''(()=>{const GC=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){const g=GC.call(this,t,o);if(!g||g.__w||!/webgl/.test(t))return g;g.__w=1;const q=new Uint8Array(4),names=new Map(),src=new Map();let fb=null,prog=null;const ss=g.shaderSource.bind(g);g.shaderSource=(s,c)=>{src.set(s,c);ss(s,c)};const at=g.attachShader.bind(g);g.attachShader=(p,s)=>{const c=src.get(s)||'';const m=c.match(/SHADER_NAME (.*)/);if(/gl_FragColor|pc_fragColor|out/.test(c))names.set(p,(m?m[1]:'raw')+' '+['USE_CLEARCOAT','USE_ENVMAP','USE_SHADOWMAP','USE_NORMALMAP','USE_BUMPMAP','ALPHATEST','USE_TRANSMISSION','DOUBLE_SIDED'].filter(k=>new RegExp('#define '+k).test(c)).join(',').replace(/USE_/g,'').toLowerCase());at(p,s)};const up=g.useProgram.bind(g);g.useProgram=p=>{prog=p;up(p)};const bf=g.bindFramebuffer.bind(g);g.bindFramebuffer=(a,b)=>{fb=b;bf(a,b)};
+self.__log=null;for(const n of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const f=g[n]&&g[n].bind(g);if(!f)continue;g[n]=(...a)=>{if(!self.__log)return f(...a);if(!fb)g.readPixels(0,0,1,1,6408,5121,q);else g.finish();const t=performance.now();f(...a);if(!fb)g.readPixels(0,0,1,1,6408,5121,q);else g.finish();__log.push([names.get(prog)||'?',fb?'off':'screen',performance.now()-t,(n.includes('Elements')?a[1]:a[2])/3*(n.includes('Inst')?a[a.length-1]:1)])}}return g}})()'''
+async def main():
+    port=8850; serve(ROOT,port)
+    async with async_playwright() as p:
+        b=await p.chromium.launch(args=ARGS); c=await b.new_context(viewport=dict(width=390,height=844),device_scale_factor=3,has_touch=True,is_mobile=True); await cdn(c); g=await c.new_page(); g.on('pageerror',lambda e:print('ERR',e)); await g.add_init_script(JS); await g.goto(f'http://127.0.0.1:{port}/{S}/index.html#en'); await g.wait_for_timeout(8000)
+        if Y: await g.evaluate(f'scrollTo(0,{Y})'); await g.wait_for_timeout(2500)
+        L=await g.evaluate('''async()=>{for(let k=0;k<3;k++){self.__log=[];await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));scrollBy(0,1);if(__log.length)break}await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const l=__log;self.__log=null;const m={};for(const [n,w,t,k] of l){const o=m[w+' '+n]??={n:0,ms:0,tri:0};o.n++;o.ms+=t;o.tri+=k}return Object.entries(m).sort((a,b)=>b[1].ms-a[1].ms).slice(0,9)}'''); print(S,Y); [print('   ',round(v['ms']),'ms',v['n'],'draws',round(v['tri']/1000),'k',k) for k,v in L]; await b.close()
+asyncio.run(main())

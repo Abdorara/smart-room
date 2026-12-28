@@ -11,6 +11,10 @@ Abdou asked for this plan on 27 December 2026. He sent three Instagram pieces th
 - Every number has two posts. The first is the website Reel in the form named in the table. The second is the piece in the column "Second post": an image or a carousel for odd numbers, a Reel for even numbers.
 - After publishing, change the state in the table here (`published`, with the date and the folder of the website) and in the sheet.
 
+## Light on a phone (added on 28 December 2026, Abdou asked for it)
+
+He opens the websites on his phone, and they lagged there. Before a new website goes out it follows `tools/phone/README.md`: `light.js` in its folder, smaller pictures for the phone, and `tools/phone/measure.py` without an error. This is as important as the movement itself.
+
 ## Every piece has to bring clients (added on 28 December 2026 at 18:20, Abdou asked for it)
 
 He sent a picture of a post by an Algerian agency that explains why a client does not buy, and asked that all videos be built on it from now on. In our own words, a piece has to answer eight questions. This section comes before the older text here and in the tasks when they differ. Never copy that post, its list or its layout.

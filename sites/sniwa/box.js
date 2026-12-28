@@ -1,4 +1,5 @@
 // The table, the sugar letters, the box and the sweets. Everything moves with tick(seconds), nothing moves by itself.
+import { phone, shadows, plain, upload } from './light.js';
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x-a)/(b-a)); return x*x*(3-2*x); }, mix = (a, b, t) => a+(b-a)*t;
 const outBack = (x, k = 1.5) => 1+(k+1)*Math.pow(x-1, 3)+k*Math.pow(x-1, 2), inOut = x => x < .5 ? 4*x*x*x : 1-Math.pow(-2*x+2, 3)/2;
 const seeded = s => () => (s = (s*16807)%2147483647)/2147483647;
@@ -6,12 +7,12 @@ const seeded = s => () => (s = (s*16807)%2147483647)/2147483647;
 export function makeBox(T, canvas, S, { still = false, fontA = 'Rakkas', max = 8192 } = {}) {
   const gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!still });
   gl.toneMapping = T.NeutralToneMapping; gl.toneMappingExposure = 1.02; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap;
-  const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 5, 400), aniso = Math.min(8, gl.capabilities.getMaxAnisotropy());
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, 5, 400), aniso = Math.min(phone ? 2 : 8, gl.capabilities.getMaxAnisotropy());
   // ---------- light: a small studio for the reflections, one lamp for the shadows
   { const e = new T.Scene(), add = (w, h, x, y, z, c, k) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); };
     e.add(new T.Mesh(new T.SphereGeometry(60, 24, 16), new T.MeshBasicMaterial({ color: '#8a7264', side: T.BackSide }))); add(26, 18, -18, 28, -16, '#fff3df', 7.5); add(60, 13, 6, 17, -34, '#ffe9cc', 3.1); add(6, 30, 32, 14, 4, '#ffe2c0', 4.2); add(34, 6, 0, 12, 32, '#fff', 2.4); add(18, 14, 10, 34, 10, '#fff', 1.9); add(70, 70, 0, -20, 0, '#4a322a', 1);
     const p = new T.PMREMGenerator(gl); scene.environment = p.fromScene(e, .02).texture; scene.environmentIntensity = .72; p.dispose(); }
-  const sun = new T.DirectionalLight('#fff0d8', 3.1); sun.position.set(-20, 56, -15); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0004; sun.shadow.normalBias = .09; scene.add(sun, sun.target);
+  const sun = new T.DirectionalLight('#fff0d8', 3.1); sun.position.set(-20, 56, -15); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0004; sun.shadow.normalBias = .09; scene.add(sun, sun.target); const shade = phone ? shadows(T, gl, sun, 1024) : null;
   // ---------- noise
   const NZ = (() => { const n = 256, d = new Uint8Array(n*n*4), r = seeded(77), oct = (k) => { const g = Array.from({ length: k*k }, r); return (x, y) => { const u = x/n*k, v = y/n*k, i = u|0, j = v|0, f = u-i, h = v-j, a = f*f*(3-2*f), b = h*h*(3-2*h), q = (p, s) => g[(s%k)*k+p%k]; return mix(mix(q(i, j), q(i+1, j), a), mix(q(i, j+1), q(i+1, j+1), a), b); }; }, o = [4, 8, 16, 32].map(oct), p = [64, 128].map(oct);
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const i = (y*n+x)*4; d[i] = 255*cl((o[0](x, y)*.5+o[1](x, y)*.27+o[2](x, y)*.15+o[3](x, y)*.08-.5)*1.7+.5); d[i+1] = 255*(p[0](x, y)*.45+p[1](x, y)*.55); d[i+2] = 255*r(); d[i+3] = 255; }
@@ -19,7 +20,7 @@ export function makeBox(T, canvas, S, { still = false, fontA = 'Rakkas', max = 8
   // ---------- the table with letters of icing sugar
   const black = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); black.needsUpdate = true;
   const U = { uA: { value: new T.Color() }, uB: { value: new T.Color() }, uF: { value: 200 }, uC: { value: new T.Vector2() }, t0: { value: black }, t1: { value: black }, r0: { value: new T.Vector4(0, 0, 1, 1) }, r1: { value: new T.Vector4(0, 0, 1, 1) }, a0: { value: 0 }, a1: { value: 0 }, w0: { value: 0 }, uN: { value: NZ } };
-  const table = new T.Mesh(new T.PlaneGeometry(300, 300).rotateX(-Math.PI/2), new T.MeshStandardMaterial({ roughness: .94, metalness: 0, envMapIntensity: .62 })); table.receiveShadow = true; scene.add(table);
+  const table = new T.Mesh(new T.PlaneGeometry(300, 300).rotateX(-Math.PI/2), phone ? new T.MeshLambertMaterial() : new T.MeshStandardMaterial({ roughness: .94, metalness: 0, envMapIntensity: .62 })); table.receiveShadow = true; scene.add(table);
   table.material.onBeforeCompile = s => { Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWP=(modelMatrix*vec4(position,1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
@@ -28,26 +29,28 @@ export function makeBox(T, canvas, S, { still = false, fontA = 'Rakkas', max = 8
       float sugar(sampler2D t,vec2 u,float a,float g,float gg,out float hh){ vec4 m=texture2D(t,u); if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)m=vec4(0.); float c=smoothstep(-.10,.16,m.r*1.32*a-(.12+.88*g)); float far=smoothstep(0.,.05,m.g*.20*a-(1.-gg)); hh=c*(.55+.45*smoothstep(.35,1.,m.r)); return max(c,far*.9); }
       vec3 bump(vec3 p,vec3 n,vec2 d){vec3 sx=dFdx(p),sy=dFdy(p),a=cross(sy,n),b=cross(n,sx);float e=dot(sx,a);vec3 g=sign(e)*(d.x*a+d.y*b);return normalize(abs(e)*n-g);}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-      vec2 q=vWP.xz; float lo=texture2D(uN,q*.0131).r, g1=texture2D(uN,q*.047).g, g2=texture2D(uN,q*.021+.37).g, b1=texture2D(uN,q*.052+.11).b; float g=g1*.62+g2*.38;
+      vec2 q=vWP.xz; float lo=texture2D(uN,q*.0131).r, g=.5, h0=0.,h1=0.,s0=0.,s1=0.;
       vec3 base=mix(uB,uA,smoothstep(uF-2.5,uF+2.5,length(q-uC)+(lo-.5)*16.)); base*=.955+.09*texture2D(uN,q*.11).g;
-      vec2 wv=vec2(lo-.35,texture2D(uN,q*.017+.5).r-.62); float h0,h1; float s0=sugar(t0,at(q-vec2(9.,-5.)*w0*w0-wv*26.*w0,r0),a0,g,b1,h0), s1=sugar(t1,at(q,r1),a1,g,b1,h1);
+      vec2 n1=abs(at(q,r1)-.5); bool near=a1>.002&&max(n1.x,n1.y)<.5; if(a0>.002||near){ float b1=texture2D(uN,q*.052+.11).b; g=texture2D(uN,q*.047).g*.62+texture2D(uN,q*.021+.37).g*.38;
+        if(a0>.002){vec2 wv=vec2(lo-.35,texture2D(uN,q*.017+.5).r-.62); s0=sugar(t0,at(q-vec2(9.,-5.)*w0*w0-wv*26.*w0,r0),a0,g,b1,h0);} if(near)s1=sugar(t1,at(q,r1),a1,g,b1,h1); }
       sgC=max(s0,s1); sgH=max(h0,h1)*(.42+.34*lo+.16*g); diffuseColor.rgb=mix(base,vec3(.955,.925,.885)*(.93+.10*g),sgC);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness,.96,sgC);')
-      .replace('#include <normal_fragment_maps>', 'normal=bump(-vViewPosition,normal,vec2(dFdx(sgH),dFdy(sgH))*.62);'); };
+      .replace('#include <normal_fragment_maps>', 'normal=bump(-vViewPosition,normal,vec2(dFdx(sgH),dFdy(sgH))*.62);').replace('#include <aomap_fragment>', phone ? '#include <aomap_fragment>\nreflectedLight.indirectDiffuse += diffuseColor.rgb*vec3(.74,.70,.66)+.0125;' : '#include <aomap_fragment>'); };
   // ---------- materials
   const foil = new T.MeshPhysicalMaterial({ color: '#ffc861', metalness: 1, roughness: .34, side: T.DoubleSide }), card = new T.MeshPhysicalMaterial({ color: '#5a0716', roughness: .42, clearcoat: .35, clearcoatRoughness: .35, sheen: .2 }), felt = new T.MeshStandardMaterial({ color: '#2e030b', roughness: .95 });
   const satin = new T.MeshPhysicalMaterial({ color: '#f2b23a', metalness: .22, roughness: .40, sheen: .8, sheenRoughness: .4, sheenColor: '#ffe6b0', side: T.DoubleSide });
+  if (phone) foil.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', 'iblIrradiance += vec3(1.75,1.35,1.05);')); };
   // ---------- sweets
   const kinds = {}, tl = new T.TextureLoader(), base = new URL('.', import.meta.url);
   const pic = (u, s) => new Promise((ok, no) => tl.load(new URL(u, base).href, t => { t.anisotropy = aniso; if (s) t.colorSpace = T.SRGBColorSpace; ok(t); }, undefined, no));
   function load(k) {
     return kinds[k] ??= (async () => {
-      const [b, map, rel] = await Promise.all([fetch(new URL(k+'.bin', base)).then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }), pic(k+'.webp', 1), pic(k+'-n.webp')]); const [nv, ni] = new Uint32Array(b, 0, 2); let o = 8;
+      const [b, map, rel] = await Promise.all([fetch(new URL(k+'.bin', base)).then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }), pic(k+(phone ? '-p' : '')+'.webp', 1), pic(k+(phone ? '-pn' : '-n')+'.webp')]); const [nv, ni] = new Uint32Array(b, 0, 2); let o = 8;
       const P = new Int16Array(b, o, nv*3); o += nv*6; const u16 = new Uint16Array(b.slice(o, o+nv*4)); o += nv*4; const I = new Uint16Array(b.slice(o, o+ni*2)); o += ni*2; const N = new Int8Array(b, o, nv*3), n4 = new Int8Array(nv*4), p = new Float32Array(nv*3); for (let i = 0; i < nv; i++) { n4[i*4] = N[i*3]; n4[i*4+1] = N[i*3+1]; n4[i*4+2] = N[i*3+2]; } for (let i = 0; i < nv*3; i++) p[i] = P[i]/32767*4;
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('normal', new T.BufferAttribute(n4, 4, true)); g.setAttribute('uv', new T.BufferAttribute(u16, 2, true)); g.setIndex(new T.BufferAttribute(I, 1)); g.computeBoundingSphere();
       const c = S[k].mat || {}, m = new T.MeshPhysicalMaterial({ map, normalMap: rel, roughness: 1, envMapIntensity: 1.3, ...c });
       m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=roughness*texture2D(normalMap,vNormalMapUv).b;').replace('#include <normal_fragment_maps>', 'vec2 nq=texture2D(normalMap,vNormalMapUv).xy*2.-1.; vec3 mapN=vec3(nq,sqrt(max(.04,1.-dot(nq,nq)))); normal=normalize(tbn*mapN);'); };
-      m.customProgramCacheKey = () => 'sweet'; return kinds[k].v = { g, m };
+      m.customProgramCacheKey = () => 'sweet'; if (phone) { plain(new T.Mesh(g, m)); upload(gl, [map, rel]); } return kinds[k].v = { g, m };
     })();
   }
   const sweet = k => { const { g, m } = kinds[k].v, o = new T.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
@@ -84,13 +87,13 @@ export function makeBox(T, canvas, S, { still = false, fontA = 'Rakkas', max = 8
     box.add(M(ring(BW, BD, WALL, BH, .5, 0), card), M(ring(BW+.02, BD+.02, WALL+.02, .05, .5, BH), foil, false)); const fl = M(new T.PlaneGeometry(BW-.2, BD-.2).rotateX(-Math.PI/2).translate(0, .14, 0), felt, false); box.add(fl);
     cups = new T.InstancedMesh(cupG, foil, cols*rows); cups.castShadow = cups.receiveShadow = true; box.add(cups); spot = []; for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) spot.push([(c-(cols-1)/2)*CELL, (r-(rows-1)/2)*CELL]); shake.length = 0; spot.forEach((_, i) => { shake[i] = 0; cup(i); });
     const LW = BW+.55, LD = BD+.55, y0 = -LH+.2; lid.add(M(ring(LW, LD, .24, LH-.2, .62, y0), card)); lid.add(M(new T.ExtrudeGeometry(rr(LW-.16, LD-.16, .55), { depth: .16, bevelSize: .08, bevelThickness: .08, bevelSegments: 3, curveSegments: 6 }).rotateX(-Math.PI/2).translate(0, .08, 0), card)); lid.add(M(ring(LW+.03, LD+.03, .05, .10, .62, y0), foil, false));
-    const k = 1024/Math.max(LW, LD)*(still || max >= 8192 ? 1.5 : 1); lidC = document.createElement('canvas'); mrC = document.createElement('canvas'); lidC.width = mrC.width = Math.round(LW*k); lidC.height = mrC.height = Math.round(LD*k); lidX = lidC.getContext('2d'); mrX = mrC.getContext('2d'); lidT?.dispose(); mrT?.dispose(); lidT = new T.CanvasTexture(lidC); lidT.colorSpace = T.SRGBColorSpace; mrT = new T.CanvasTexture(mrC); lidT.anisotropy = mrT.anisotropy = aniso;
+    const k = 1024/Math.max(LW, LD)*(phone ? 1 : 1.5); lidC = document.createElement('canvas'); mrC = document.createElement('canvas'); lidC.width = mrC.width = Math.round(LW*k); lidC.height = mrC.height = Math.round(LD*k); lidX = lidC.getContext('2d'); mrX = mrC.getContext('2d'); lidT?.dispose(); mrT?.dispose(); lidT = new T.CanvasTexture(lidC); lidT.colorSpace = T.SRGBColorSpace; mrT = new T.CanvasTexture(mrC); lidT.anisotropy = mrT.anisotropy = aniso;
     const g = new T.ShapeGeometry(rr(LW-.2, LD-.2, .5), 6), P = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < P.count; i++) uv.setXY(i, P.getX(i)/LW+.5, P.getY(i)/LD+.5); g.rotateX(-Math.PI/2).translate(0, .325, 0); const top = M(g, new T.MeshPhysicalMaterial({ map: lidT, metalnessMap: mrT, roughnessMap: mrT, bumpMap: mrT, bumpScale: 1.6, metalness: 1, roughness: 1, clearcoat: .22, clearcoatRoughness: .3 }), false); lid.add(top); print();
     // ribbon
     rib = new T.Group(); lid.add(rib); const wide = BW > BD, X = wide ? -LW*.29 : -LW*.24, Z = LD*.19, w = 2.0, top0 = .36, X2 = LW/2+.05, Z2 = LD/2+.05, dn = -LH-.75, path = (a, dir) => { const L = [[-a, dn], [-a, top0-.25], [-a+.25, top0], [a-.25, top0], [a, top0-.25], [a, dn]], q = L.map((p, i) => i ? Math.hypot(p[0]-L[i-1][0], p[1]-L[i-1][1]) : 0), s = q.reduce((r, v) => [...r, (r.at(-1) || 0)+v], []); return (t, o) => { let d = t*s.at(-1), i = 1; while (i < L.length-1 && d > s[i]) i++; const f = cl((d-s[i-1])/(q[i] || 1)), x = mix(L[i-1][0], L[i][0], f), y = mix(L[i-1][1], L[i][1], f); dir ? o.set(X, y, -x) : o.set(x, y, Z); }; };
     const b1 = strip(90), b2 = strip(90); lay(b1, path(X2, 0), (t, s) => s.set(0, 0, 1), () => w, () => .012); lay(b2, path(Z2, 1), (t, s) => s.set(1, 0, 0), () => w, () => .012); b2.translate(0, .012, 0); const m1 = M(b1, satin), m2 = M(b2, satin); rib.add(m1, m2);
     const bow = new T.Group(); bow.position.set(X, top0+.05, Z); rib.add(bow); const lp = [0, 1].map(() => M(strip(64), satin)), tails = [0, 1].map(() => M(strip(40), satin)), knot = M(new T.SphereGeometry(1, 24, 16), satin); knot.scale.set(.78, .52, .92); knot.position.y = .5; bow.add(...lp, ...tails, knot);
-    rib.userData = { m1, m2, bow, lp, tails, knot, last: -1 }; ribbon(0, true);
+    rib.userData = { m1, m2, bow, lp, tails, knot, last: -1 }; ribbon(0, true); if (phone) plain(root);
   }
   function ribbon(t, force) { // 0 nothing, .55 both bands lie, 1 the bow is open
     const r = rib.userData; if (!force && Math.abs(t-r.last) < 1e-4) return; r.last = t; rib.visible = t > .001; const n1 = r.m1.geometry.index.count, a = ss(0, .38, t), b = ss(.18, .56, t), o = t < .5 ? 0 : outBack(cl((t-.5)/.5), 1.2); r.m1.geometry.setDrawRange(0, Math.floor(a*90)*36); r.m2.geometry.setDrawRange(0, Math.floor(b*90)*36); r.bow.visible = o > .01; if (!r.bow.visible) return; r.knot.scale.set(.78*cl(o*2), .52*cl(o*2), .92*cl(o*2));
@@ -104,15 +107,16 @@ export function makeBox(T, canvas, S, { still = false, fontA = 'Rakkas', max = 8
   const flow = (d, dt) => { const p = d.g.attributes.position.array, a = d.g.attributes.a.array; d.list = d.list.filter(q => (q.t += dt) < q.l); for (let i = 0; i < d.n; i++) { const q = d.list[i]; if (!q) { a[i] = 0; p[i*3+1] = -99; continue; } if (q.t > 0) { q.vy -= q.g ?? 26*dt; q.x += q.vx*dt; q.y += q.vy*dt; q.z += q.vz*dt; } if (q.y < .05) { q.y = .05; q.vy *= -.1; q.vx *= .7; q.vz *= .7; } p[i*3] = q.x; p[i*3+1] = q.t > 0 ? q.y : -99; p[i*3+2] = q.z; a[i] = (q.b || .9)*(1-ss(.6, 1, q.t/q.l)); } d.g.attributes.position.needsUpdate = d.g.attributes.a.needsUpdate = true; };
   // ---------- words of sugar
   const words = { old: null, now: null, tO: 9, tN: 9 }; let rect = [0, -13, 46, 14];
-  function writeWord(txt) {
-    const w = 2048, c = document.createElement('canvas'), x = c.getContext('2d'), F = `${fontA}`; let z = 600; x.font = `${z}px ${F}`; let m = x.measureText(txt), tw = m.actualBoundingBoxLeft+m.actualBoundingBoxRight, th = m.actualBoundingBoxAscent+m.actualBoundingBoxDescent; const pad = 110, k = (w-2*pad)/tw; z *= k; th *= k; c.width = w; c.height = Math.round(th+2*pad); x.fillStyle = '#000'; x.fillRect(0, 0, w, c.height); x.font = `${z}px ${F}`; m = x.measureText(txt); const px = pad+m.actualBoundingBoxLeft, py = pad+m.actualBoundingBoxAscent; x.globalCompositeOperation = 'lighter';
-    x.shadowOffsetX = 9000; x.shadowColor = '#f00'; x.shadowBlur = 16; x.fillStyle = '#000'; x.fillText(txt, px-9000, py); x.shadowColor = '#0f0'; x.shadowBlur = 130; x.fillText(txt, px-9000, py); const t = new T.CanvasTexture(c); t.anisotropy = aniso; t.wrapS = t.wrapT = T.ClampToEdgeWrapping;
+  const kept = {}; function writeWord(txt) { return kept[txt] ??= makeWord(txt); }
+  function makeWord(txt) {
+    const w = phone ? 1024 : 2048, k2 = w/2048, c = document.createElement('canvas'), x = c.getContext('2d'), F = `${fontA}`; let z = 600; x.font = `${z}px ${F}`; let m = x.measureText(txt), tw = m.actualBoundingBoxLeft+m.actualBoundingBoxRight, th = m.actualBoundingBoxAscent+m.actualBoundingBoxDescent; const pad = 110*k2, k = (w-2*pad)/tw; z *= k; th *= k; c.width = w; c.height = Math.round(th+2*pad); x.fillStyle = '#000'; x.fillRect(0, 0, w, c.height); x.font = `${z}px ${F}`; m = x.measureText(txt); const px = pad+m.actualBoundingBoxLeft, py = pad+m.actualBoundingBoxAscent; x.globalCompositeOperation = 'lighter';
+    x.shadowOffsetX = 9000; x.shadowColor = '#f00'; x.shadowBlur = 16*k2; x.fillStyle = '#000'; x.fillText(txt, px-9000, py); x.shadowColor = '#0f0'; x.shadowBlur = 130*k2; x.fillText(txt, px-9000, py); const t = new T.CanvasTexture(c); t.anisotropy = aniso; t.wrapS = t.wrapT = T.ClampToEdgeWrapping;
     // where grains may fall
     const s = document.createElement('canvas'); s.width = 160; s.height = Math.max(8, Math.round(160*c.height/w)); const sx = s.getContext('2d', { willReadFrequently: true }); sx.drawImage(c, 0, 0, s.width, s.height); const d = sx.getImageData(0, 0, s.width, s.height).data, spots = []; for (let i = 0; i < d.length; i += 4) if (d[i] > 120) spots.push([(i/4%s.width+.5)/s.width-.5, (Math.floor(i/4/s.width)+.5)/s.height-.5]); return { t, r: c.height/w, spots };
   }
   function place(w) { const [x, z, W, H] = rect; let ww = W, hh = W*w.r*view.lift; if (hh > H) { ww *= H/hh; hh = H; } return new T.Vector4(x, z, ww, hh); }
   function word(txt, col, at, slot = 1) { rect = slot > 1 ? view.word2 : view.word; words.slot = slot;
-    const same = words.now && words.now.txt === txt; if (!same) { words.old?.t.dispose(); words.old = words.now; words.tO = 0; if (words.old) { U.t0.value = words.old.t; U.r0.value.copy(U.r1.value); words.from = U.a1.value; } const n = writeWord(txt); n.txt = txt; words.now = n; U.t1.value = n.t; U.r1.value.copy(place(n)); words.tN = still === 'cut' ? 9 : 0; U.a1.value = 0;
+    const same = words.now && words.now.txt === txt; if (!same) { words.old = words.now; words.tO = 0; if (words.old) { U.t0.value = words.old.t; U.r0.value.copy(U.r1.value); words.from = U.a1.value; } const n = { ...writeWord(txt), txt }; words.now = n; U.t1.value = n.t; U.r1.value.copy(place(n)); words.tN = still === 'cut' ? 9 : 0; U.a1.value = 0;
       if (n.spots.length) for (let i = 0; i < 420; i++) { const s = n.spots[rnd()*n.spots.length|0], v = U.r1.value; rain.list.push({ x: v.x+s[0]*v.z+rnd()*.4, y: 9+rnd()*7, z: v.y+s[1]*v.w+rnd()*.4, vx: 0, vy: -14-rnd()*9, vz: 0, t: -rnd()*.75, l: .85, b: .85 }); } while (rain.list.length > rain.n) rain.list.shift(); }
     if (col) { const c = new T.Color(col); if (!U.uB.value.equals(c) || !flood.on) { U.uA.value.copy(flood.on ? U.uB.value : c); U.uB.value.copy(c); U.uC.value.set(...(at || [0, 0])); flood.t = flood.on ? 0 : 9; flood.on = true; } }
   }
@@ -142,7 +146,7 @@ export function makeBox(T, canvas, S, { still = false, fontA = 'Rakkas', max = 8
   const LIDT = 1, RIBT = 1.05;
   function lidPose() { const u = cl(shut), top = BH+.02+.0; const e = u < 1 ? 1-Math.pow(1-u, 2.2) : 1, air = ss(.62, 1, u); lid.visible = u > .004; lid.position.set(mix(view.lid[0], 0, ss(0, .75, e)), mix(view.lid[1], top+1.4*(1-air), ss(0, .7, u))-(0), mix(view.lid[2], 0, ss(0, .75, e))); lid.rotation.set(mix(-.55, 0, ss(.05, .72, e)), mix(.5, 0, ss(0, .7, e)), mix(.30, 0, ss(.05, .72, e))); ribbon(cl(shut-1)); }
   // ---------- view
-  const view = { p: false, lift: 1.3, big: 2.1, hand: [0, 10, -8], lid: [-6, 40, -10], a: null, b: null }, look = new T.Vector3(), eye = new T.Vector3(); let W = 1, H = 1, tiltX = 0, tiltY = 0, tx = 0, ty = 0, time = 0, swing = 0;
+  const view = { p: false, lift: 1.3, big: 2.1, hand: [0, 10, -8], lid: [-6, 40, -10], a: null, b: null }, look = new T.Vector3(), eye = new T.Vector3(); let poke = -9, W = 1, H = 1, tiltX = 0, tiltY = 0, tx = 0, ty = 0, time = 0, swing = 0;
   const orbit = (t, el, az, d) => ({ t: new T.Vector3(...t), el: el*Math.PI/180, az: az*Math.PI/180, d });
   function size(w, h, dpr, o) {
     W = w; H = h; const p = w/h < .8, first = !box; if (first || p !== view.p) { view.p = p; const keep = cell.map(c => c && c.k); cell.forEach(c => c && root.remove(c.mesh)); cell.length = 0; build(p); keep.forEach((k, i) => k && put(i, k, true)); } Object.assign(view, o); gl.setPixelRatio(dpr); gl.setSize(w, h, false); cam.aspect = w/h; cam.fov = view.fov; cam.updateProjectionMatrix(); root.position.set(...view.box); rect = words.slot > 1 ? view.word2 : view.word; if (words.now) U.r1.value.copy(place(words.now)); [puff, rain].forEach(d => d.m.uniforms.px.value = h*dpr/Math.tan(cam.fov*Math.PI/360)*.5);
@@ -159,8 +163,10 @@ export function makeBox(T, canvas, S, { still = false, fontA = 'Rakkas', max = 8
     const u = inOut(cl(shut/1.75)), A = view.a, B = view.b, el = mix(A.el, B.el, u)-tiltY*.05, az = mix(A.az, B.az, u)+tiltX*.09+swing, d = mix(A.d, B.d, u); look.lerpVectors(A.t, B.t, u); eye.set(Math.sin(az)*Math.cos(el), Math.sin(el), Math.cos(az)*Math.cos(el)).multiplyScalar(d).add(look); cam.position.copy(eye); cam.position.y -= kick*.22*Math.sin(time*60); cam.lookAt(look); sun.target.position.set(view.box[0]*.5, 0, view.box[2]*.5); sun.position.set(-20, 56, -15);
   }
   const ray = new T.Raycaster(), pl = new T.Plane(new T.Vector3(0, 1, 0), -2.2);
-  const api = { load, size, tick, draw: () => gl.render(scene, cam), word, hold, put, take, orbit, view, print, get n() { return cols*rows; }, get cols() { return cols; }, get shut() { return shut; }, cell, gl, cam, scene, U,
-    close() { shutTo = 2; }, open() { shutTo = 0; }, snap(v) { shut = shutTo = v; }, name(t, s) { if (t === forWhom && s === shop) return; forWhom = t; shop = s; if (box) print(); }, tilt(x, y) { tx = x; ty = y; }, swing(v) { swing = v; },
+  const api = { ahead(list) { const q = list.filter(w => !kept[w]), go = () => { const w = q.shift(); if (!w) return; gl.initTexture(writeWord(w).t); setTimeout(go, 120); }; setTimeout(go, 300); }, dpr(d) { gl.setPixelRatio(d); gl.setSize(W, H, false); [puff, rain].forEach(o => o.m.uniforms.px.value = H*d/Math.tan(cam.fov*Math.PI/360)*.5); },
+    // 2 something moves, 1 only the sweet in the air turns, 0 nothing
+    get live() { return shut !== shutTo || time-poke < .4 || words.tN < 1.3 || flood.t < 1.25 || handT < .5 || puff.list.length || rain.list.length || gone.length || Math.abs(tx-tiltX)+Math.abs(ty-tiltY) > .004 || cell.some(o => o && o.t < 1.35) || shake.some(v => v > .01) ? 2 : hand.visible ? 1 : 0; }, load, size, tick, draw() { if (shade) shade.look(scene, api.live > 1 ? 1 : 2, shake.reduce((a, v) => a+v, 0)); gl.render(scene, cam); }, word, hold, put, take, orbit, view, print, get n() { return cols*rows; }, get cols() { return cols; }, get shut() { return shut; }, cell, gl, cam, scene, U,
+    close() { shutTo = 2; }, open() { shutTo = 0; }, snap(v) { shut = shutTo = v; }, name(t, s) { if (t === forWhom && s === shop) return; forWhom = t; shop = s; poke = time; if (box) print(); }, tilt(x, y) { tx = x; ty = y; }, swing(v) { swing = v; },
     at(x, y) { ray.setFromCamera(new T.Vector2(x/W*2-1, 1-y/H*2), cam); const p = ray.ray.intersectPlane(pl, new T.Vector3()); if (!p) return -1; root.worldToLocal(p); const c = Math.floor(p.x/CELL+cols/2), r = Math.floor(p.z/CELL+rows/2); return c < 0 || r < 0 || c >= cols || r >= rows ? -1 : r*cols+c; },
     screen(v) { const p = new T.Vector3(...v).project(cam); return [(p.x+1)/2*W, (1-p.y)/2*H]; }, warm() { gl.compile(scene, cam); }, lid: () => [lidC, mrC], handAt() { return hand.position.toArray(); } };
   return api;

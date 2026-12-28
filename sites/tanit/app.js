@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { phone, pace, lean } from './light.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
@@ -42,16 +43,17 @@ function studio() {
 const soft = (draw, w = 256, h = 256) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; };
 
 async function start() {
+  if (phone) lean(T);
   gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.02; gl.setClearColor(0, 0);
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1, .05, 80), car = new T.Group(), spin = new T.Group();
   scene.environment = studio(); spin.add(car); scene.add(spin);
   const rim = new T.DirectionalLight('#cfe0ff', 0); rim.position.set(-4, 5, -7); scene.add(rim);
   const lampIn = new T.PointLight('#fff1e2', 0, 4, 1.4); lampIn.position.set(.1, 1.06, .62); spin.add(lampIn);
 
-  const size = 4163240, loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const size = phone ? 2710680 : 4163240, loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   let gltf;
   try {
-    const r = (await fetch(new URL('./car-model.js', import.meta.url))).body.getReader(), parts = []; let got = 0;
+    const r = (await fetch(new URL(phone ? './car-phone.js' : './car-model.js', import.meta.url))).body.getReader(), parts = []; let got = 0;
     for (;;) { const { done, value } = await r.read(); if (done) break; parts.push(value); got += value.length; load.style.setProperty('--p', Math.min(100, got / size * 100)); }
     const text = await new Blob(parts).text(), bytes = Uint8Array.from(atob(text.slice(text.indexOf('"') + 1, text.lastIndexOf('"'))), c => c.charCodeAt(0));
     gltf = await loader.parseAsync(bytes.buffer, '');
@@ -61,7 +63,7 @@ async function start() {
 
   // Materials
   const mats = {}; model.traverse(o => { if (o.isMesh) { mats[o.material.name] = o.material; o.material.envMapIntensity = 1; } });
-  const glass = new T.MeshPhysicalMaterial({ color: '#0a0c0e', metalness: 0, roughness: .02, transparent: true, opacity: .42, clearcoat: 1, side: T.DoubleSide, depthWrite: false });
+  const glass = new T.MeshPhysicalMaterial({ color: '#0a0c0e', metalness: 0, roughness: .02, transparent: true, opacity: .42, clearcoat: 1, side: T.DoubleSide, depthWrite: false }); if (phone) glass.clearcoat = 0;
   const paint = mats['Paint 1 Carmine']; paint.clearcoat = 1; paint.clearcoatRoughness = .03; paint.normalScale.setScalar(.1);
   for (const n of ['Rim1', 'Rim2', 'Brake', 'Mirror', 'Hardware']) if (mats[n]) mats[n].emissiveIntensity = 0;
   if (mats.Brakelight) mats.Brakelight.emissive.set('#ff1408');
@@ -122,20 +124,22 @@ async function start() {
   for (const n of ['pointerup', 'pointercancel']) drag.addEventListener(n, () => px = null);
 
   // Scroll position to key position
-  let stops = [];
+  // the address bar of a phone comes and goes: the picture keeps the full height
+  const high = () => phone ? canvas.clientHeight : innerHeight, beat = phone ? pace(d => { gl.setPixelRatio(d); gl.setSize(innerWidth, high(), false); }) : null;
+  let stops = [], was = '';
   const measure = () => {
-    const w = innerWidth, h = innerHeight; gl.setPixelRatio(Math.min(devicePixelRatio, w < 700 ? 1.6 : 1.8)); gl.setSize(w, h, false); cam.aspect = w / h;
+    const w = innerWidth, h = high(), k = w+'x'+h; if (k !== was) { was = k; gl.setPixelRatio(beat ? beat.dpr : Math.min(devicePixelRatio, w < 700 ? 1.6 : 1.8)); gl.setSize(w, h, false); } cam.aspect = w / h;
     stops = [...document.querySelectorAll('[data-k]')].map(s => s.offsetTop); wake();
   };
   const at = y => { let i = 0; while (i < stops.length - 2 && y >= stops[i + 1]) i++; const a = stops[i], b = stops[i + 1]; return i + clamp((y - a) / (b - a || 1), 0, 1); };
 
   const P = new T.Vector3(), L = new T.Vector3(), G = new T.Color(), q = new T.Quaternion(), ax = new T.Vector3(1, 0, 0), az = new T.Vector3(0, 0, 1), q2 = new T.Quaternion();
-  let pos = 0, last = performance.now(), idle = 0, t0 = null, running = false, wheelA = 0;
+  let acc = 0, pos = 0, last = performance.now(), idle = 0, t0 = null, running = false, wheelA = 0;
   function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now;
     const to = at(scrollY), k = calm.matches ? 1 : 1 - Math.exp(-dt * 5.2);
     const move = Math.abs(to - pos) + Math.abs(yawTo - yaw); pos = Math.abs(to - pos) < 1e-4 ? to : lerp(pos, to, k); yaw = lerp(yaw, yawTo, calm.matches ? 1 : 1 - Math.exp(-dt * 9));
-    render(pos, now, dt);
+    acc += dt; const go = !beat || beat.draw(now, idle < 2 ? 2 : 0); if (go) { render(pos, now, acc); acc = 0; }
     const wheelOn = Math.abs(pos - 3) < .6 && !calm.matches, intro = t0 && now - t0 < 3200;
     const paintMoving = Math.abs(paint.color.r - want.c.r) + Math.abs(paint.color.g - want.c.g) + Math.abs(paint.color.b - want.c.b) > .002;
     idle = move > 1e-3 || wheelOn || intro || paintMoving ? 0 : idle + 1;
@@ -150,7 +154,7 @@ async function start() {
     P.sub(L).multiplyScalar(tall ? lerp(lerp(1, lerp(a.w || 1, b.w || 1, f) / cam.aspect, .85), 1, near) : 1).add(L);
     cam.fov = lerp(a.f, b.f, f) + (tall ? 16 * near : 0); cam.position.copy(P); cam.lookAt(L);
     const sx = tall ? .045 * (1 - near) : lerp(a.x, b.x, f) * clamp((cam.aspect - 1) / .6, 0, 1), sy = tall ? lerp(a.y, b.y, f) : 0;
-    cam.setViewOffset(innerWidth, innerHeight, -sx * innerWidth, sy * innerHeight, innerWidth, innerHeight); cam.updateProjectionMatrix();
+    const wW = innerWidth, wH = high(); cam.setViewOffset(wW, wH, -sx * wW, sy * wH, wW, wH); cam.updateProjectionMatrix();
     G.lerpColors(a.g, b.g, f); ground.value.copy(G).convertLinearToSRGB(); const css = '#' + G.getHexString(); root.style.setProperty('--ground', css);
     const lum = G.r * .3 + G.g * .59 + G.b * .11; root.style.setProperty('--ink', lum > .28 ? '#101418' : '#fff');
     const e = lerp(a.e, b.e, f), h = lerp(a.h, b.h, f), d = lerp(a.d, b.d, f);

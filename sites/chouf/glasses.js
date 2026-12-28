@@ -2,9 +2,10 @@
 import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FRAMES } from './frames.js';
+import { phone, pace, plain, lean } from './light.js';
 const cv = document.getElementById('gl'), hero = document.getElementById('hero'), stage = document.getElementById('stage'), section = document.getElementById('frames'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: !!self.still }); R.toneMapping = THREE.NoToneMapping; R.autoClear = false;
-const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 1, 400), DIST = 60, SEEN = 2 * DIST * Math.tan(12 * Math.PI / 180); cam.position.z = DIST; cam.updateMatrixWorld();
+if (phone) lean(THREE); const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 1, 400), DIST = 60, SEEN = 2 * DIST * Math.tan(12 * Math.PI / 180); cam.position.z = DIST; cam.updateMatrixWorld();
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k;
 
 // studio light for the polished frames
@@ -80,7 +81,8 @@ for (const n of ['pointerup', 'pointercancel']) hero.addEventListener(n, () => g
 let px = null; stage.addEventListener('pointerdown', e => { px = e.clientX; try { stage.setPointerCapture(e.pointerId); } catch {} }); stage.addEventListener('pointermove', e => { if (px === null) return; g.vs = (e.clientX - px) * .011; g.spin += g.vs; px = e.clientX; }); for (const n of ['pointerup', 'pointercancel']) stage.addEventListener(n, () => px = null);
 addEventListener('scroll', () => { if (g.wearTo && scrollY > H * .25) dispatchEvent(new Event('takeoff')); wake(); }, { passive: true });
 
-function size() { W = document.documentElement.clientWidth; H = innerHeight; const d = self.still ? self.still : Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(d); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); U.res.value.set(W, H); U.dpr.value = d; U.heroH.value = hero.offsetHeight; photo(); wake(); }
+const beat = phone ? pace(d => { R.setPixelRatio(d); R.setSize(W, H, false); U.dpr.value = d; }) : null; let was = '', busy = 0;
+function size() { W = document.documentElement.clientWidth; H = phone ? cv.clientHeight : innerHeight; const d = self.still ? self.still : beat ? beat.dpr : Math.min(devicePixelRatio || 1, 2); if (was !== W+'x'+H+d) { was = W+'x'+H+d; R.setPixelRatio(d); R.setSize(W, H, false); } cam.aspect = W / H; cam.updateProjectionMatrix(); U.res.value.set(W, H); U.dpr.value = d; U.heroH.value = hero.offsetHeight; photo(); wake(); }
 const v3 = new THREE.Vector3();
 function step(dt) { t += dt; const ease = 1 - Math.exp(-dt * 7);
   if (g.free && !calm) { g.tx = .5 + .2 * Math.sin(t * .62) * (W < 700 ? .5 : 1); g.ty = (W < 700 ? .4 : .42) + .13 * Math.sin(t * .93 + .6); }
@@ -93,8 +95,8 @@ function place() { const y = scrollY, r = stage.getBoundingClientRect(), k = smo
   body.rotation.set(mix(.05 + (g.ty - g.y) * .9, .16, k) * (1 - w), mix(clamp(g.vx * .55, -.5, .5) + .08 * Math.sin(t * .8), Math.sin(g.spin) * .72 + pop * 1.1, k) * (1 - w), mix(-.05 + clamp(g.vx * -.12, -.16, .16), -.02, k) * (1 - w));
   U.scroll.value = y; U.clear.value = smooth((g.wear - .86) / .14); L.solid.value = 1 - smooth((k - .55) / .35); L.dark.value = g.dark * mix(.86, 1, k); L.glint.value = body.rotation.y * .55 + body.rotation.x * .3; U.sh.value.set(r.left + r.width / 2, r.top + r.height * .93, sw * .5, .24 * k);
   world.updateMatrixWorld(true); now.children.forEach(c => { if (!c.userData.mid) return; v3.copy(c.userData.mid).applyMatrix4(c.matrixWorld).project(cam); c.material.uniforms.mid.value.set((v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H); }); }
-function paint() { place(); R.clear(); R.render(scene, cam); }
-let last = 0; function loop(ts) { ticking = false; seen = section.getBoundingClientRect().bottom > 0 && !document.hidden; if (!seen) return; const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; step(dt); paint(); wake(); }
+if (phone) plain(scene); function paint() { place(); R.clear(); R.render(scene, cam); }
+let last = 0; function loop(ts) { ticking = false; seen = section.getBoundingClientRect().bottom > 0 && !document.hidden; if (!seen) return; const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; step(dt); if (scrollY !== loop.y || g.touch || px !== null || pop > .02 || Math.abs(g.wearTo - g.wear) > .001) { loop.y = scrollY; busy = ts; } if (!beat || beat.draw(ts, ts - busy < 500 ? 2 : 1)) paint(); wake(); }
 function wake() { if (self.still || ticking) return; ticking = true; requestAnimationFrame(loop); }
 document.addEventListener('visibilitychange', wake); new ResizeObserver(size).observe(document.body); addEventListener('resize', size); size(); dispatchEvent(new Event('ask'));
 if (self.still) self.chouf = { g, U, THREE, quiet() { pop = 0; }, step, paint, size, set(o) { Object.assign(g, o); }, get img() { return U.soft.value.image; }, get sharp() { return U.sharp.value.image; } };

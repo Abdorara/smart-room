@@ -1,3 +1,4 @@
+import { phone as hand_, pace } from './light.js';
 // Sniwa. The page scroll is the number of pieces in the box; a tap moves the scroll by one piece.
 const S = {
   baklawa: { price: 90, wall: '#8e1230', yaw: .5, loose: .35, fit: 1.06, big: 1, mid: 1, tip: .42, a: ['almond','gluten','milk'], en: ['Baklawa','Thin leaves, almonds and honey, one whole almond on top.'], fr: ['Baklawa','Feuilles fines, amandes et miel, une amande entière dessus.'], ar: ['بقلاوة','أوراق رقيقة، لوز وعسل، وحبة لوز كاملة فوقها.'], mat: { clearcoat: .45, clearcoatRoughness: .22 } },
@@ -35,7 +36,7 @@ function guests() {
 guests.p = 3;
 function setLang(l) {
   lang = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; const t = T[l]; $$('[data-t]').forEach(e => { const v = t[e.dataset.t] ?? T.en[e.dataset.t]; if (typeof v === 'string') e.textContent = v; }); $$('[data-a]').forEach(e => e.setAttribute('aria-label', t[e.dataset.a])); $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l)); $('#who').placeholder = t.ph;
-  $$('#pick button').forEach(b => { b.setAttribute('aria-label', S[b.dataset.k][l][0]); b.querySelector('span').textContent = S[b.dataset.k][l][0]; }); tiles(); say(); guests(); if (booted) { layout(); paintWall(true); stamp(); } try { localStorage.setItem('sniwa', l); } catch {}
+  $$('#pick button').forEach(b => { b.setAttribute('aria-label', S[b.dataset.k][l][0]); b.querySelector('span').textContent = S[b.dataset.k][l][0]; }); tiles(); say(); guests(); box?.ahead([...KS.map(k => S[k][l][0]), t.logo]); if (booted) { layout(); paintWall(true); stamp(); } try { localStorage.setItem('sniwa', l); } catch {}
 }
 
 // ---------- the wall: colour and sugar letters follow the sweet in the air
@@ -67,7 +68,7 @@ function layout() {
   W = pin.clientWidth; H = pin.clientHeight; phone = W/H < .8; STEP = Math.round(H*.20); top.style.height = `${H+STEP*N+Math.round(H*.95)}px`; if (!box) return; const o = box.orbit, r = W/H, rtl = lang === 'ar';
   let v; if (phone) { const z = Math.max(1, .462/r)*(r > .5 ? .86+.14*Math.min(1, .5/r) : 1); v = { fov: 24, lift: 1.22, big: 1.72, hand: [0, 8, -6.9], word: [0, -14.0, 20.6, 10.5], box: [0, 0, 3.7], lid: [2, 46, -14], word2: [4.2, -14.2, 18.5, 9], a: o([0, 0, 1.4], 58, 0, 108*z), b: o([-.9, 0, 10.8], 50, -20, 131*z) }; }
   else { const z = Math.max(1, 1.62/r), m = rtl ? -1 : 1; v = { fov: 24, lift: 1.36, big: 2.45, hand: [0, 9, -8.2], word: [0, -14.4, 61, 20], box: [0, 0, 8.4], lid: [-4, 46, -10], word2: [4.5*m, -13.2, 50, 17], a: o([(z-1)*7*m, 0, -1.0], 53, 0, 84*z), b: o([5.0*m, 0, 8.6], 41, -24, 80*z) }; }
-  box.size(W, H, still ? (typeof still === 'number' ? still : 1) : Math.max(.8, Math.min(devicePixelRatio || 1, phone ? 2 : 1.75)*fine), v);
+  box.size(W, H, still ? (typeof still === 'number' ? still : 1) : beat ? beat.dpr : Math.max(.8, Math.min(devicePixelRatio || 1, phone ? 2 : 1.75)*fine), v);
 }
 
 // ---------- wedding boxes: a pile that grows
@@ -89,10 +90,10 @@ $('#drop').onclick = e => { auto = 0; const r = pin.getBoundingClientRect(), i =
 if (!still) addEventListener('pointermove', e => { if (box && e.pointerType === 'mouse') box.tilt(e.clientX/W-.5, e.clientY/H-.5); }, { passive: true });
 
 // ---------- start
-let last = 0, on = true, slow = 0; function loop(t) { const raw = t-last, dt = Math.min(.05, raw/1000 || 0); last = t;
+const beat = hand_ ? pace(d => box && box.dpr(d)) : null; let last = 0, on = true, slow = 0; function loop(t) { const raw = t-last, dt = Math.min(.05, raw/1000 || 0); last = t;
   // a slow device gets fewer points, not fewer pictures a second
-  if (on && box && raw < 500) { slow = raw > 27 ? slow+1 : Math.max(0, slow-2); if (slow > 40 && fine > .5) { fine *= .8; slow = 0; layout(); } }
-  if (on) { roll(); step(dt); if (box) { box.tick(calm ? Math.min(dt, .05) : dt); box.draw(); } } if (Math.abs(pileN-pileT) > .001 || drawPile.go) { drawPile.go = Math.abs(pileN-pileT) > .001 ? 24 : Math.max(0, (drawPile.go || 0)-1); const d = pileT-pileN; pileN = Math.abs(d) < .04 ? pileT : pileN+Math.sign(d)*Math.min(Math.abs(d), Math.max(5, Math.abs(d)*4)*dt); drawPile(); } requestAnimationFrame(loop); }
+  if (on && box && !beat && raw < 500) { slow = raw > 27 ? slow+1 : Math.max(0, slow-2); if (slow > 40 && fine > .5) { fine *= .8; slow = 0; layout(); } }
+  if (on) { roll(); step(dt); if (box) { box.tick(calm ? Math.min(dt, .05) : dt); if (!beat || beat.draw(t, box.live)) box.draw(); } } if (Math.abs(pileN-pileT) > .001 || drawPile.go) { drawPile.go = Math.abs(pileN-pileT) > .001 ? 24 : Math.max(0, (drawPile.go || 0)-1); const d = pileT-pileN; pileN = Math.abs(d) < .04 ? pileT : pileN+Math.sign(d)*Math.min(Math.abs(d), Math.max(5, Math.abs(d)*4)*dt); drawPile(); } requestAnimationFrame(loop); }
 let first = 'en'; try { first = localStorage.getItem('sniwa') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs; pile.m = null;
 const go = (async () => {
   setLang(first); fetch(new URL('box.json', import.meta.url)).then(r => r.json()).then(m => { pile.m = m; const i = new Image(); i.onload = () => { img = i; drawPile(); }; i.src = 'box.webp'; }).catch(() => {});
@@ -100,7 +101,7 @@ const go = (async () => {
   try { const TH = await import('three'), G = await import('./box.js'); box = G.makeBox(TH, $('#gl'), S, { still }); await box.load('baklawa'); ready.baklawa = 1; } catch (e) { console.warn('no 3D here', e); box = null; }
   if (!box) { flat = true; $('#gl').hidden = true; $('#flat').hidden = false; pin.classList.add('no3d'); }
   layout(); booted = true; if (!still) roll(); const deep = want; if (deep > 1 && box) { await Promise.all(KS.map(k => box.load(k).then(() => ready[k] = 1))); while (cur < deep) put(nextKind(), true); if (cur === N) box.snap(2); } else if (deep && flat) while (cur < deep) put(nextKind(), true); cells(); hand(); say(); stamp(); paintWall(true); if (box) { box.tick(0); box.draw(); } pin.classList.add('ready');
-  if (box && deep <= 1) { const rest = Promise.all(MIX.slice(1, 6).map(k => box.load(k).then(() => { ready[k] = 1; hand(); }))); if (still) await rest; }
+  box?.ahead([...KS.map(k => S[k][lang][0]), T[lang].logo]); if (box && deep <= 1) { const rest = Promise.all(MIX.slice(1, 6).map(k => box.load(k).then(() => { ready[k] = 1; hand(); }))); if (still) await rest; }
   addEventListener('resize', () => { if (pin.clientWidth !== W || Math.abs(pin.clientHeight-H) > 90) { const w = want; layout(); jump(w); wall = ''; paintWall(true); } drawPile(); }); new IntersectionObserver(e => on = e[0].isIntersecting || still).observe(top); if (!still) requestAnimationFrame(loop);
 })();
 self.sniwa = { ready: go, get box() { return box; }, get cur() { return cur; }, get want() { return want; }, kinds, S, choose, add, set: n => { want = n; }, whom: s => { whom = s; $('#who').value = s; stamp(); say(); }, tick: dt => { step(dt); box?.tick(dt); }, paint: () => box?.draw(), pile: n => { pileN = pileT = n; drawPile(); }, auto: () => $('#auto').click() };

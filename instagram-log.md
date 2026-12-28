@@ -13,6 +13,7 @@ On 27 December 2026 he said: work and publish directly, do not wait for him. He 
 - The first music samples were not to his taste: he wants real, pleasant, lively music in mixed styles (26 December).
 - The videos must bring clients, not only look good: he sent a post by an Algerian agency about why a client does not buy (nobody sees you, nobody stops, nobody understands the offer, nobody trusts you, nobody comes back) and asked that the next videos be built on that. How we do it: the section "Every piece has to bring clients" in plan-100.md (28 December).
 - Never publish the price of our websites, not even "from". He agrees on it in private messages (28 December, 19:12).
+- The websites lag on the phone and are smooth on the computer: a website has to suit the phone first and never lag there. How: tools/phone/README.md, for every new site before it goes out (28 December, evening).
 
 # Lessons from the numbers
 

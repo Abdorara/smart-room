@@ -131,15 +131,16 @@ function roll() { // the halves roll along their row as the page moves
 const flatEl = $('#flat'); let flatG = null;
 function size() {
   const w = pin.clientWidth, hh = pin.clientHeight; if (w === W && Math.abs(hh-H) < 2) return; W = w; H = hh; phone = W < 900; const keepRaw = raw; px = H*(phone ? .0040 : .0044); topS.style.height = H + TOP*px + 'px';
-  flatG = { L0:phone ? .705 : .845, L1:phone ? .40 : .46 }; if (glass) { glass.size(W, H, still ? (typeof still === 'number' ? still : 1) : Math.min(devicePixelRatio||1, phone ? 1.75 : 1.6), still ? .5 : .4); rename('cut'); }
+  flatG = { L0:phone ? .705 : .845, L1:phone ? .40 : .46 }; if (glass) { glass.size(W, H, still ? (typeof still === 'number' ? still : 1) : beat ? beat.dpr : Math.min(devicePixelRatio||1, phone ? 1.75 : 1.6), still ? .5 : beat ? .28 : .4); rename('cut'); }
   marks.forEach(i => i.style.top = (flatG.L0+(flatG.L1-flatG.L0)*i.dataset.m/1000)*H+'px'); if (keepRaw) goRaw(keepRaw); roll();
 }
 let first = 'en'; try { first = localStorage.getItem('asra') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs;
-const ready = Promise.all([import('three').catch(() => null), import('./glass.js').catch(() => null), document.fonts.load('100px Gasoek'), document.fonts.load('900 100px Alexandria','عصر').catch(() => 0)]).then(async ([TH,G]) => {
-  if (TH && G) try { glass = G.makeGlass(TH, canvas, F, { still }); await glass.ready('orange'); } catch (e) { console.warn('no 3D here', e); glass = null; }
+let light = null, beat = null; const ready = Promise.all([import('three').catch(() => null), import('./glass.js').catch(() => null), document.fonts.load('100px Gasoek'), document.fonts.load('900 100px Alexandria','عصر').catch(() => 0)]).then(async ([TH,G]) => {
+  light = await import('./light.js').catch(() => null); if (light && light.phone) beat = light.pace(d => glass && glass.dpr(d));
+  if (TH && G) try { glass = G.makeGlass(TH, canvas, F, { still, light:still ? null : light }); await glass.ready('orange'); } catch (e) { console.warn('no 3D here', e); glass = null; }
   if (!glass) { flat = true; flatEl.hidden = false; canvas.hidden = true; }
   history.scrollRestoration = 'manual'; W = 0; size(); setLang(first); if (T[hs] || !hs) scrollTo(0,0); read(); for (let i = 0; i < 60; i++) step(1/60, i === 59); paint(); pin.classList.add('on'); if (glass) setTimeout(() => glass.warm(IDS), 60);
-  let last = 0; const loop = t => { const dt = Math.min(.05, (t-last)/1000 || .016); last = t; if (scrollY < topS.offsetTop+topS.offsetHeight) { const n = Math.ceil(dt/.0095); for (let i = 0; i < n; i++) step(dt/n, i === n-1); paint(); } requestAnimationFrame(loop); };
+  let last = 0, owed = 0, seenRaw = -1, busy = 0; const loop = t => { const dt = Math.min(.05, (t-last)/1000 || .016); last = t; if (scrollY < topS.offsetTop+topS.offsetHeight) { if (beat && glass) { owed = Math.min(.05, owed+dt); if (raw !== seenRaw || hold || auto || swap || press > .01 || glass.flow > .02) { seenRaw = raw; busy = t; } if (beat.draw(t, t-busy < 700 ? 2 : 1)) { const n = Math.ceil(owed/.017); for (let i = 0; i < n; i++) step(owed/n, i === n-1); owed = 0; paint(); } } else { const n = Math.ceil(dt/.0095); for (let i = 0; i < n; i++) step(dt/n, i === n-1); paint(); } } requestAnimationFrame(loop); };
   if (!still) requestAnimationFrame(loop); addEventListener('scroll', roll, { passive:true }); addEventListener('resize', () => { if (pin.clientWidth !== W || Math.abs(pin.clientHeight-H) > 90) { size(); paint(); } roll(); });
 });
 self.asra = { ready, pick, pour, paint, F, tick(dt) { const n = Math.ceil(dt/.0085); for (let i = 0; i < n; i++) step(dt/n, i === n-1); }, to(ml) { goRaw(rawFor(ml)); }, raw(m) { goRaw(m); }, rawFor, look, blend, press(v) { hold = v; }, setLang, reset() { segs = [layer('orange',0,0,curKey+1)]; vis = 0; peak = 0; goRaw(0); read(); }, state:() => ({ raw, vis, segs:segs.map(s => ({ ...s })), q:curQ, parts:parts(), crate, flat, drops:glass && glass.drops }), get glass() { return glass; } };

@@ -84,3 +84,5 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:10px 40px;margin:36px 0 90px;
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:400px){.buy .go{font-size:15px;padding:15px 15px 13px}.sizes button{padding:12px 12px 10px}.sizes b{font-size:17px}}
+/* on a phone the row of flavours turns sideways, so the page can still be moved up and down from there */
+@media(pointer:coarse) and (max-width:899px){#wheel,#wheel button{touch-action:pan-y}#wheel img{filter:none}}

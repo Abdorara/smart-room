@@ -1,4 +1,5 @@
 import { stage } from './pizza.js';
+import { phone, pace } from './light.js';
 const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)], still = !!self.still, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // ---------- words ----------
 const W = {
@@ -18,8 +19,8 @@ const top = $('#top');
 // ---------- 3D ----------
 const S = stage($('#gl'), { still }), A = S.pizza({ photo: 'diavola', elev: 47, dist: 3.7 }), B = S.pizza({ flavours: [0, 1, 2, 3].map(() => half.R).concat([0, 1, 2, 3].map(() => half.L)), elev: 56, dist: 4.4 });
 B.keep = true;
-let vw = 0, vh = 0;
-function place() { const w = document.documentElement.clientWidth, h = innerHeight; if (w !== vw || Math.abs(h - vh) > 0) { vw = w; vh = h; S.size(w, h, still ? (self.dpr || 1) : Math.min(devicePixelRatio, w < 820 ? 2 : 1.75)); measure(); }
+let vw = 0, vh = 0; const beat = phone ? pace(d => { S.R.setPixelRatio(d); S.R.setSize(vw, vh, false); }) : null;
+function place() { const w = document.documentElement.clientWidth, h = phone ? $('#gl').clientHeight : innerHeight; if (w !== vw || Math.abs(h - vh) > 0) { vw = w; vh = h; S.size(w, h, still ? (self.dpr || 1) : beat ? beat.dpr : Math.min(devicePixelRatio, w < 820 ? 2 : 1.75)); measure(); }
   for (const [p, q] of [[A, '#s1'], [B, '#s2']]) { const r = $(q).getBoundingClientRect(); p.cx = r.left + r.width / 2; p.cy = r.top + r.height / 2; p.w = q === '#s2' ? Math.min(r.width * .98, r.height * 1.1) : r.width * .94; const half = p.w * .75; p.visible = p.cy > -half && p.cy < h + half; } }
 // the first word stretches with the cheese
 const st = $('#st');
@@ -80,5 +81,5 @@ speak(lang); document.fonts.ready.then(measure);
 
 // ---------- run ----------
 let last = 0, ok = false; S.ready().then(() => { ok = true; place(); tick(1 / 60); document.body.classList.add('ready'); setTimeout(() => KEYS.forEach(S.tex), 600); });
-if (!still) { const loop = t => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (!ok || document.hidden) return; place(); const busy = A.visible || B.visible; const now = scrollY + '/' + vw + '/' + vh + lang; if (busy) { if (now !== S.at || !S.was || auto || refill > 0 || Math.abs(sk) + Math.abs(sv) > .002 || !(A.still && B.still)) S.awake = 8; if (S.awake-- > 0) tick(dt); S.at = now; } else if (S.was) { S.R.setRenderTarget(null); S.R.clear(); if (A.slices.some(s => s.state !== 'rest')) A.fresh(); } S.was = busy; }; requestAnimationFrame(loop); }
+if (!still) { const loop = t => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (!ok || document.hidden) return; place(); const busy = A.visible || B.visible; const now = scrollY + '/' + vw + '/' + vh + lang; if (busy) { if (now !== S.at || !S.was || auto || refill > 0 || Math.abs(sk) + Math.abs(sv) > .002 || !(A.still && B.still)) S.awake = 8; if (beat) { const go = S.awake-- > 0; if (go) S.owed = Math.min(.05, (S.owed || 0)+dt); if (beat.draw(t, go ? 2 : 0)) { tick(S.owed || .001); S.owed = 0; } } else if (S.awake-- > 0) tick(dt); S.at = now; } else if (S.was) { S.R.setRenderTarget(null); S.R.clear(); if (A.slices.some(s => s.state !== 'rest')) A.fresh(); } S.was = busy; }; requestAnimationFrame(loop); }
 self.tira = { A, B, S, tick, speak, pullOne, cart, get ok() { return ok; } };
