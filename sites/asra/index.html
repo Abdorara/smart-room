@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asra, citrus juice by the millilitre</title>
+<meta name="description" content="Scroll to squeeze real fruit until the glass holds what you want, mix five kinds of citrus, then order it on WhatsApp.">
+<meta property="og:title" content="Asra, citrus juice by the millilitre">
+<meta property="og:description" content="Scroll to squeeze real fruit until the glass holds what you want, mix five kinds of citrus, then order it on WhatsApp.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/asra-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/asra">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffb8cf">
+<link rel="preload" href="fonts/gasoek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="orange.webp" as="image" type="image/webp">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#fruit" data-t="skip">Skip the glass</a>
+<main>
+<section id="top" aria-labelledby="h1">
+  <div id="pin">
+<header role="banner">
+  <a class="logo" href="#top" data-t="logo">Asra</a>
+  <nav><a href="#fruit" data-t="n1">Fruit</a><a href="#bottles" data-t="n2">Bottles</a><a href="#visit" data-t="n3">Find us</a></nav>
+  <a class="crate" href="#order"><span data-t="crate">Crate</span> <b id="count">0</b></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+</header>
+    <h1 id="h1" class="vh" data-t="h1">Asra, citrus juice by the millilitre</h1>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="flat" aria-hidden="true" hidden><b></b><img alt=""><i></i></div>
+    <div id="marks" aria-hidden="true"></div>
+    <button type="button" id="press" data-a="press" aria-label="Hold to squeeze"></button>
+    <div id="pick" role="radiogroup" data-a="pick" aria-label="Fruit"></div>
+    <div id="slip">
+      <p id="say" aria-live="polite"></p>
+      <div class="big"><b id="ml">0</b><span data-t="ml">ml</span></div>
+      <p id="what"></p>
+      <b id="price"></b>
+      <div class="sizes" role="group" data-a="size" aria-label="Amount"><button type="button" data-ml="250">250</button><button type="button" data-ml="500">500</button><button type="button" data-ml="1000">1 L</button></div>
+      <div class="do"><a class="go" id="go" target="_blank" rel="noopener"></a><button type="button" id="keep"></button></div>
+    </div>
+  </div>
+</section>
+<section id="fruit"><h2 data-t="f0">Five fruits. Nothing else goes in the glass.</h2><div id="rows"></div></section>
+<section id="bottles"><h2 data-t="b0">Already bottled this morning</h2><p class="lead" data-t="b1">Half a litre in glass, with the fruit on the label. 100 DZD of the price is a deposit: bring the bottle back and it is yours again.</p><div id="shelf"></div></section>
+<section id="order">
+  <figure><img src="basket.jpg" width="1300" height="1647" loading="lazy" data-alt="basket" alt="A hand picking an orange out of a basket full of oranges"></figure>
+  <div class="list"><h2 data-t="o0">Your crate</h2><div id="items" aria-live="polite"></div><div class="sum"><span data-t="o1">Total</span><b id="total"></b></div><a class="go" id="go2" target="_blank" rel="noopener"></a><p data-t="o2">Pressed when you order. Drink it the same day, or keep it two days in the fridge.</p></div>
+</section>
+<section id="visit">
+  <h2 data-t="v0">Next to the fruit market, where the crates come in</h2>
+  <dl><div><dt data-t="v1">Saturday to Thursday</dt><dd dir="ltr">08:30 – 21:00</dd></div><div><dt data-t="v2">Friday</dt><dd dir="ltr">15:00 – 22:00</dd></div><div><dt data-t="v3">Delivery</dt><dd data-t="v4">In town, 200 DZD, within the hour</dd></div></dl>
+  <p class="foot"><span data-t="c1">Concept website by Abdenour Ralmia. Asra is an invented shop.</span> <span data-t="c2">Photos: Adobe Stock.</span></p>
+</section>
+</main>
+<script type="module" src="shop.js"></script>
+</body>
+</html>
