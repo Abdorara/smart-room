@@ -4,8 +4,9 @@ Abdou asked for this plan on 27 December 2026. He sent three Instagram pieces th
 
 ## How the work is shared
 
-- Two websites and four posts a day, from 27 December 2026. At that pace number 100 comes on 14 February 2027.
-- The task of 05:35 takes the lowest odd number whose state is not `published`, the task of 08:13 the lowest even one. A number is never skipped: if one is not good enough today, it is made tomorrow and everything moves by a day. One excellent website is worth more than two ordinary ones.
+- Three websites and six posts a day (and three stories), from 28 December 2026: Abdou asked for three a day on that day. At that pace number 100 comes on 29 January 2027.
+- Three tasks: 05:35 takes the lowest odd number whose state is not `published`, 08:13 the lowest even one, 13:39 the lowest number of all that is still free. The afternoon task writes `in progress` in the state before it begins, and empties it again if it cannot finish. A number is never skipped: if one is not good enough today, it is made tomorrow. One excellent website is worth more than two ordinary ones.
+- On Sunday look at the numbers: if six posts a day bring fewer views for each one than four did, say so and propose two websites a day again.
 - Every number has two posts. The first is the website Reel in the form named in the table. The second is the piece in the column "Second post": an image or a carousel for odd numbers, a Reel for even numbers.
 - After publishing, change the state in the table here (`published`, with the date and the folder of the website) and in the sheet.
 
@@ -57,99 +58,99 @@ All forms: 1080x1920, 10 to 14 seconds, first frame in the middle of the stronge
 | 2 | 2026-12-27 | وكالة عقارية | Sakna | الدار تتفتح طابق بطابق، والشمس تدور على حساب الساعة | Open the roof before you book the visit. | KEYS | Dark laptop | شنو كاين لداخل: قفل تاع باب، والمفتاح يدور فيه | Reel | رملي، أزرق سماوي | funk | published 2026-12-27, sites/sakna. Reel https://www.instagram.com/reel/DhdXdquqa4S/, story the same day, second Reel (lock) https://www.instagram.com/reel/Dhdekh-TBZm/ |
 | 3 | 2026-12-28 | عصير طبيعي | Asra | الفاكهة تتقسم وتتعصر، والكاس يتعمر بقد ما تسكرولي، وكي تطلع تشرب | Scroll to squeeze. | JUICE | Twin | ليكيت القرعة في 3 نكهات، صورة وحدة قوية | Image | برتقالي، أحمر، أخضر | italian (italo) | published 2026-12-28, sites/asra. Reel https://www.instagram.com/reel/Dheymf7yTqm/, story the same day, second post (labels) https://www.instagram.com/p/Dhe5qviik25/ |
 | 4 | 2026-12-28 | سبادر | Khatwa | السبادرية تتفكك، وكل قطعة تبدل لونها وحدها | Build the sneaker before you buy it. | KICKS | Out of the screen | السبادرية تطيح من الفوق وتتركب قطعة قطعة على الإيقاع | Reel | أبيض، أزرق كهربائي | lofi |  |
-| 5 | 2026-12-29 | حلويات تقليدية | Sniwa | الصينية تتعمر حبة بحبة، والعلبة تتغلق وحدها | Fill the box. It closes itself. | SWEETS | Dark laptop | زوج علب، A ولا B؟ الناس يختارو | Image | عنابي، ذهبي | oriental |  |
+| 5 | 2026-12-28 | حلويات تقليدية | Sniwa | الصينية تتعمر حبة بحبة، والعلبة تتغلق وحدها | Fill the box. It closes itself. | SWEETS | Dark laptop | زوج علب، A ولا B؟ الناس يختارو | Image | عنابي، ذهبي | oriental | in progress 2026-12-28, chat |
 | 6 | 2026-12-29 | قاعة رياضة | Hdida | كل ديسك تزيدو على الباره يبدل الاشتراك والثمن | Add a plate. Your plan changes. | LIFT | Twin | باره تتعمر ديسك بديسك، حلقة ما تحبسش | Reel | أسود، أصفر | trap |  |
-| 7 | 2026-12-30 | عطور | Layl Abyad | الرذاذ يخرج من القرعة ويكتب اسم الريحة | You can't smell a website. So we did this. | SCENT | Builds itself | بوستر: القرعة تحت شمس العشية وظلها ملون | Image | بنفسجي غامق، عنبر | french |  |
-| 8 | 2026-12-30 | غسيل السيارات | Lamaa | تمسح الغبرة على الطوموبيل بالمؤشر | Clean the car with your cursor. | SHINE | Dark laptop | قبل وبعد: لافتة قديمة تتبدل بمسحة وحدة | Reel | أزرق، فضي | funk |  |
-| 9 | 2026-12-31 | مخبزة | Khobza | الخبزة تتقطع، وكل شريحة تخبي حاجة من المنيو | Cut the bread. Find the menu. | BREAD | Twin | كيس الخبز بالورق، بتصميم كامل | Image | قمحي، أحمر آجري | french |  |
-| 10 | 2026-12-31 | دراجات | Dawra | العجلة تدور، والكادر والطريق يتبدلو معاها | Spin the wheel. Change the bike. | RIDE | Phone close | 10 من 100: عشر مواقع في ريل واحد، شكون الأحسن؟ | Reel | أخضر، برتقالي فاقع | house |  |
-| 11 | 2027-01-01 | ساعات يد | Dqiqa | الساعة تتفتح والدروج يدورو على وقتك تاع بصح | This watch shows your real time. | TIME | Twin | كيفاه تخدم الساعة، في 5 صور للحفظ | Image | أخضر زمردي، نحاسي | lofi |  |
-| 12 | 2027-01-01 | برغر | Tabqa | كل طبقة تطيح فوق ختها وتزيد في الثمن | Drop a layer. Pay for what you stack. | STACK | Dark laptop | البرغر يتبنى في 6 ثواني على الإيقاع | Reel | أحمر، أصفر خردل | funk |  |
-| 13 | 2027-01-02 | حلاق رجالي | Mqass | الكرسي يدور، وكل دورة توريك حلاقة وثمنها | Spin the chair. Pick the cut. | CHAIR | Twin | لوحة الأسعار مكتوبة على مرايا | Image | أخضر قرعة، كروم | lofi |  |
-| 14 | 2027-01-02 | شوكولاطة | Kakawa | اللوح يتكسر وين تكليكي، والكراميل يسيل | Break it. Go on. | SNAP | Out of the screen | صوت تكسار اللوح من قريب، حلقة ما تحبسش | Reel | بني غامق، وردي | french |  |
-| 15 | 2027-01-03 | ناموسيات | Ghafwa | تضغط على الناموسية وتشوف الطبقات كيفاه تهزك | Press the mattress. See how it holds you. | SLEEP | Dark laptop | الناموسية مفتوحة طبقة بطبقة، صورة وحدة | Image | أزرق ليلي، أبيض | lofi |  |
-| 16 | 2027-01-03 | دار ضيافة في الصحراء | Erg Blue | السكرول يبدل النهار لليل، والنجوم يطلعو | Scroll until the stars come out. | DUNES | Twin | ماكيت الدار يتضوى غرفة بغرفة | Reel | رملي، كحلي | rai |  |
-| 17 | 2027-01-04 | زيت الزيتون | Zebboudja | القطرة تطيح وتعمر القرعة، وكل جني ولونو | Every harvest has its own green. | OLIVE | Builds itself | القرعة وليكيتها على حجر فالشمس | Image | أخضر زيتوني، ليموني | oriental |  |
-| 18 | 2027-01-04 | تصليح التليفونات | Sellek | التليفون يتفكك، تكليكي على القطعة المكسورة يطلع الثمن | Tap the broken part. Get the price. | FIX | Dark laptop | شنو كاين لداخل: كاميرا تاع تليفون | Reel | سماوي، أسود | trap |  |
-| 19 | 2027-01-05 | زرابي | Khoyout | الزربية تتفرش قدامك في صالون تاع بصح | Unroll it in your living room first. | CARPET | Twin | نفس الزربية في 3 ديار، شكون الأحسن؟ | Image | أحمر رماني، نيلي | rai |  |
-| 20 | 2027-01-05 | توصيل | Tariqi | الكاميون يمشي على خريطة 3D حتى لباب الدار | Follow the parcel, not the number. | PARCEL | Phone close | 20 من 100: كل موقع بثانية، على الإيقاع | Reel | أصفر، بنفسجي | funk |  |
-| 21 | 2027-01-06 | مجوهرات | Louiza | تحرك الضو، والحجرة ترد عليك | Move the light. The stone answers. | RING | Twin | العلبة تتفتح على ضو واحد، صورة من قريب | Image | كحلي، ذهب وردي | french |  |
-| 22 | 2027-01-06 | لباس نادي كرة | FC Rimal | تكتب اسمك ورقمك، والقميص يدور بيهم | Type your name. Wear the shirt. | SHIRT | Dark laptop | القميص يرفرف وألوانو يتبدلو | Reel | أخضر، أبيض، أحمر | trap |  |
-| 23 | 2027-01-07 | أتاي | Berrad | البراد يصب من الفوق والكيسان يتعمرو | Pour from higher. That's the rule. | TEA | Twin | علب الأتاي مصففة كيما لوحة ألوان | Image | أخضر نعناعي، نحاسي | oriental |  |
-| 24 | 2027-01-07 | كراء السيارات | Kriya | الطوموبيل تتبدل وهي ماشية، والطريق ما تحبسش | Swap the car without stopping. | DRIVE | Out of the screen | الضو يتمشى على الطوموبيل في الظلام | Reel | برتقالي غروب، أسود | house |  |
-| 25 | 2027-01-08 | كتب | Waraqa | الحانوت يتفتح كيما كتاب، وكل صفحة رف | Open the shop like a book. | PAGES | Dark laptop | 25 من 100: خمسة وعشرين موقع في صورة وحدة | Image | كريمي، أحمر قاني | french |  |
-| 26 | 2027-01-08 | مشاوي | Jamra | الجمر يتشعل وين تقرب المؤشر | Blow on the coals. | GRILL | Twin | جمر من قريب بالصوت، حلقة ما تحبسش | Reel | أسود، برتقالي ناري | rai |  |
-| 27 | 2027-01-09 | نباتات الدار | Nebta | النبتة تكبر مع السكرول | Scroll slowly. It's growing. | GREEN | Builds itself | بطاقة سقي لخمس نباتات، للحفظ | Image | أخضر، تراكوتا | lofi |  |
-| 28 | 2027-01-09 | لمبات وإنارة | Dwiya | تشعل اللمبة، والغرفة كامل تتبدل | Turn it on. Watch the room change. | LIGHT | Dark laptop | شنو كاين لداخل: لمبة LED | Reel | أصفر دافي، أزرق | house |  |
-| 29 | 2027-01-10 | خياطة وبدلات | Khayt | تبدل القماش والبدلة تبقى تتحرك | Change the fabric, not the suit. | FABRIC | Twin | دفتر الأقمشة مفتوح، تصميم كامل | Image | رمادي، نبيتي | italian |  |
-| 30 | 2027-01-10 | مطعم حوت | Mersa | الماء يطلع في الشاشة وحوت اليوم يدخل للمنيو | Today's catch swims into the menu. | CATCH | Phone close | 30 من 100: تصفيات، موقع ضد موقع | Reel | تركوازي، مرجاني | rai |  |
-| 31 | 2027-01-11 | طبيب أسنان | Dhahka | تورّي السنة، والموقع يشرحلك المواعيد | Point at the tooth. Book the right visit. | SMILE | Twin | زر الحجز: غلطة وحدة تتصلح، قبل وبعد | Image | أبيض، نعناعي | house |  |
-| 32 | 2027-01-11 | ألعاب خشب | Khachba | المكعبات يطيحو وتبني بيهم اسمك | Write your name in wooden blocks. | BLOCKS | Dark laptop | مكعبات يطيحو ويتركبو وحدهم | Reel | أحمر، أصفر، أزرق | funk |  |
-| 33 | 2027-01-12 | عسل | Chahda | العسل يسيل من الفوق ويعمر الحروف | Watch the name fill with honey. | HONEY | Twin | قرعة العسل بليكيت، والضو يعدي منها | Image | عنبري، أسود | oriental |  |
-| 34 | 2027-01-12 | مسبح | Ghatsa | المؤشر يدير موجات، والأسعار تحت الماء | Touch the water. | DIVE | Out of the screen | الضو يرقص على قاع المسبح، حلقة | Reel | تركوازي، أصفر | house |  |
-| 35 | 2027-01-13 | مصور أعراس | Lamha | الصور يطيحو ويتحمضو قدامك | The photo develops while you wait. | PHOTO | Dark laptop | ألبوم مفتوح، غلاف وصفحات | Image | أسود، وردي فاتح | french |  |
-| 36 | 2027-01-13 | موتوات | Barq Moto | الموتور يتفتح والبيسطون يخدم مع الصوت | Open the engine. Hear it run. | ENGINE | Twin | شنو كاين لداخل: بيسطون يخدم بالبطيء | Reel | أحمر، كروم | trap |  |
-| 37 | 2027-01-14 | ڨاطو الأعراس | Tabaqat | تزيد طابق، وتختار الزواق | Add a floor to the cake. | CAKE | Builds itself | ڨاطو أبيض ولا ملون؟ الناس يختارو | Image | أبيض، وردي، ذهبي | french |  |
-| 38 | 2027-01-14 | مكبرات الصوت | Sada | تعلي الصوت والصفحة كامل تتحرك | Turn it up. The page moves. | BASS | Dark laptop | شنو كاين لداخل: سبيكر، والممبران يضرب | Reel | أسود، بنفسجي نيون | house |  |
-| 39 | 2027-01-15 | كوزينات | Kousina | تبدل الخشب والرخام والأبواب يتفتحو | Try the kitchen before the carpenter comes. | KITCHEN | Twin | كوزينة وحدة بثلث ألوان | Image | أخضر غامق، رخام | italian |  |
-| 40 | 2027-01-15 | وكالة سفر | Jnah | تحل ستار الطيارة وتشوف وين رايح | Lift the blind. Choose the city. | WINDOW | Phone close | 40 من 100: طيارة تعدي على أربعين موقع | Reel | سماوي، برتقالي | funk |  |
-| 41 | 2027-01-16 | قهوة باردة | Thalja | الثلج يطيح في الكاس والحليب يتخلط | Drop the ice. Watch it swirl. | ICED | Twin | المنيو محطوط على طاولة، تصميم كامل | Image | بني، أزرق فاتح | lofi |  |
-| 42 | 2027-01-16 | كاميرات | Adassa | كل صفحة تتحل كيما فتحة العدسة | Every page opens like a lens. | LENS | Dark laptop | شنو كاين لداخل: عدسة تاع كاميرا | Reel | أسود، أحمر | trap |  |
-| 43 | 2027-01-17 | لباس الذراري | Boutchou | الحوايج على حبل، والريح يحركهم، تجبد وحدة | Pull it off the line. | PEGS | Twin | بطاقة القياسات، بسيطة وللحفظ | Image | سماوي، أصفر، وردي | funk |  |
-| 44 | 2027-01-17 | كهربائي ديار | Tayar | دار مقطوعة، تكليكي على الغرفة اللي فيها المشكل | Click the room with the problem. | SPARK | Out of the screen | شنو كاين لداخل: ديجونكتور | Reel | أصفر، كحلي | trap |  |
-| 45 | 2027-01-18 | توابل | Attar | تخلط التوابل بالغرام واللون يتبدل | Mix your own. Grams and all. | SPICE | Dark laptop | التوابل من الفوق، كيما لوحة ألوان | Image | كركمي، أحمر، بني | oriental |  |
-| 46 | 2027-01-18 | طاقة شمسية | Chams Dar | تحرك الشمس والعداد يحسب | Move the sun. Read the meter. | SOLAR | Twin | شنو كاين لداخل: لوحة شمسية طبقة بطبقة | Reel | أزرق، أصفر شمس | house |  |
-| 47 | 2027-01-19 | مكياج | Kohla | اللون يتمسح على الشاشة كيما الروج | Swipe the colour. Literally. | SWATCH | Builds itself | مسحات روج حقيقية، صورة قوية | Image | فوشيا، أحمر، كحلي | french |  |
-| 48 | 2027-01-19 | كراسي وأثاث | Korsi | تفك الكرسي وتعاود تركبو على ذوقك | Take the chair apart. Rebuild it your way. | SEAT | Dark laptop | كرسي يتركب وحدو في لقطة وحدة | Reel | برتقالي محروق، خشب | lofi |  |
-| 49 | 2027-01-20 | مدرسة لغات | Kelma | تقرب من الكلمة تتبدل لغتها | Touch a word. It changes language. | WORDS | Twin | كلمات من 3 لغات في بوستر واحد | Image | أصفر، أزرق، أحمر | french |  |
-| 50 | 2027-01-20 | مهندس معماري | Mimar | الماكيت يتبنى طابق بطابق مع السكرول | Scroll and it builds itself. | BUILD | Phone close | 50 من 100: نص الطريق، جدار فيه 50 موقع | Reel | إسمنتي، أحمر | lofi |  |
-| 51 | 2027-01-21 | خضرة للدار | Haoucha | تعمر الصندوق، ويجيك نهار الجمعة | Pack the crate. We bring it Friday. | CRATE | Twin | الصندوق من الفوق، مرتب بالألوان | Image | أخضر، بنفسجي باذنجاني | rai |  |
-| 52 | 2027-01-21 | طائرات درون | Tayara | الدرون يطير مع المؤشر داخل الحانوت | Fly the drone through the shop. | DRONE | Dark laptop | شنو كاين لداخل: موتور تاع درون | Reel | رمادي، أخضر فسفوري | trap |  |
-| 53 | 2027-01-22 | فخار | Qolla | الطين يدور وتشكلو بالمؤشر | Shape the bowl with your mouse. | CLAY | Twin | طبسي فخار وظلو، بوستر ساكت | Image | تراكوتا، أزرق باهت | oriental |  |
-| 54 | 2027-01-22 | نادي ملاكمة | Dharba | كل ضربة على الكيس توريك حصة | Hit the bag. Book the round. | PUNCH | Out of the screen | الكيس يتهز على الإيقاع، حلقة | Reel | أحمر دموي، أسود | trap |  |
-| 55 | 2027-01-23 | ستائر | Sitar | تجبد الستار والضو يدخل للبيت | Pull the curtain. | CURTAIN | Dark laptop | القماش من قريب، 4 ألوان | Image | كتاني، أصفر شمس | french |  |
-| 56 | 2027-01-23 | ڨازوز | Gazouz | تخض القرعة والفقاقيع تعمر الشاشة | Shake it. We dare you. | FIZZ | Twin | الكانات يدورو والماء يترش عليهم | Reel | أحمر، أخضر ليموني، برتقالي | funk |  |
-| 57 | 2027-01-24 | لوازم القطط | Qattous | ترمي كرة الصوف وهي تحل الرفوف | Throw the ball. The shop opens. | PAWS | Builds itself | كيس الماكلة بتصميم كامل | Image | برتقالي، بنفسجي فاتح | lofi |  |
-| 58 | 2027-01-24 | صباغة الديار | Sebbagh | تصبغ الحيط وتشوف اللون في ضو النهار والليل | Paint the wall before you buy the tin. | PAINT | Dark laptop | الصباغة تسيل من الفوق، حلقة | Reel | كل نهار لون | house |  |
-| 59 | 2027-01-25 | نجار | Louh | تقطع اللوح بالقياس تاعك والثمن يتبدل | Cut it to your size. | WOOD | Twin | أنواع الخشب بالاسم، للحفظ | Image | خشبي، أخضر | italian |  |
-| 60 | 2027-01-25 | سينما | Chacha | الضو يطفى، وتختار الكرسي في القاعة | The lights go down. Choose your seat. | CINEMA | Phone close | 60 من 100: إعلان فيلم للمواقع | Reel | أحمر مخملي، أسود | house |  |
-| 61 | 2027-01-26 | مطعم كسكسي | Gasaa | الڨصعة تدور وتطلب واش راك تشوف | Turn the plate. Order what you see. | PLATE | Twin | منيو مطوي على طاولة | Image | أصفر، تراكوتا | rai |  |
-| 62 | 2027-01-26 | تخييم | Kheyma | الخيمة تتركب بسكرول والليل ينزل | Pitch the tent with one scroll. | CAMP | Dark laptop | الخيمة تتضوى من الداخل فالليل | Reel | أخضر غابة، برتقالي | lofi |  |
-| 63 | 2027-01-27 | حرير وشالات | Harir | المؤشر هو الريح، والقماش يطير | You are the wind. Move. | SILK | Twin | ألوان الحرير، صورة من قريب | Image | زمردي، فوشيا | oriental |  |
-| 64 | 2027-01-27 | آلات موسيقية | Watar | تضرب الأوتار وتسمعهم بصح | Play the shop. | STRINGS | Out of the screen | شنو كاين لداخل: عود، ومنين يخرج الصوت | Reel | خشبي، أحمر غامق | rai |  |
-| 65 | 2027-01-28 | صابون تقليدي | Raghwa | تحك الصابونة وهي ترغي | Rub the soap. It foams. | SOAP | Dark laptop | تغليف بالورق، تصميم كامل | Image | زيتوني، أبيض | french |  |
-| 66 | 2027-01-28 | روبوتيك | Robotna | ذراع روبوت يمدلك الكاتالوڨ | The robot hands you the menu. | ROBOT | Twin | شنو كاين لداخل: سيرفو موتور | Reel | أبيض، برتقالي | trap |  |
-| 67 | 2027-01-29 | جبن | Jbina | تقطع قطعة والميزان يحسب الثمن | Cut a slice. The scale does the maths. | CHEESE | Builds itself | لوح الجبن من الفوق | Image | أصفر، أزرق | italian |  |
-| 68 | 2027-01-29 | صبابط كلاسيك | Sabbat | تلمع الصباط حتى يبان فيه الحانوت | Polish it until you see the shop. | POLISH | Dark laptop | قبل وبعد: صباط قديم يرجع جديد | Reel | بني كونياك، أخضر غامق | funk |  |
-| 69 | 2027-01-30 | مكتب محامي | Haqq | تحط سؤالك على الميزان وتاخذ موعد | Put your question on the scale. | SCALE | Twin | بطاقة أعمال على رخام | Image | كحلي، نحاسي | lofi |  |
-| 70 | 2027-01-30 | كيران وسفر | Mahatta | لوحة المواعيد تتقلب كيما المحطات القديمة | The board flips. Your seat is booked. | BOARD | Phone close | 70 من 100: لوحة تقلب أسماء المواقع | Reel | أسود، أصفر | funk |  |
-| 71 | 2027-01-31 | صالة ألعاب | Lobby 31 | كل زر في الكيبورد يحجزلك بلاصة | Press a key. Take a seat. | PLAY | Twin | الأسعار مكتوبة على زرار الكيبورد | Image | بنفسجي نيون، سماوي | trap |  |
-| 72 | 2027-01-31 | شحن السيارات الكهربائية | Chahna | الكابل يتبع المؤشر ويتبرونشى | Plug in the page. | PLUG | Dark laptop | شنو كاين لداخل: شارجور | Reel | أخضر كهربائي، أبيض | house |  |
-| 73 | 2027-02-01 | روضة أطفال | Fracha | ورقة تتطوى وتولي فراشة | Fold the paper. Meet the school. | FOLD | Twin | برنامج السمانة، ورقة مطوية | Image | أصفر، وردي، سماوي | funk |  |
-| 74 | 2027-02-01 | فريب | Bala | تسرح العلاقة من بيسة لبيسة | One of each. Slide the rack. | VINTAGE | Out of the screen | العلاقة تدور على الإيقاع | Reel | جينز، أحمر | house |  |
-| 75 | 2027-02-02 | مطبعة | Tabaa | الصفحة تتطبع لون بلون | Print the page, one colour at a time. | PRINT | Dark laptop | 75 من 100: 75 بطاقة في صورة وحدة | Image | سماوي، ماجنتا، أصفر | italian |  |
-| 76 | 2027-02-02 | كليماتيزور | Barda | تنقص الحرارة والشاشة تتجمد | Turn it down. The page freezes. | COLD | Twin | شنو كاين لداخل: كليماتيزور، والغاز يدور | Reel | أزرق جليدي، أبيض | trap |  |
-| 77 | 2027-02-03 | نحاس | Nhass | تقرب الضو والنقش يبان | Bring the lamp closer. | COPPER | Builds itself | صينية نحاس، صورة من الفوق | Image | نحاسي، أخضر غامق | oriental |  |
-| 78 | 2027-02-03 | تنس وبادل | Volley 46 | الكرة تضرب في الأزرار وتحل الصفحات | Serve. The page answers. | SERVE | Dark laptop | الكرة تنقز على الإيقاع، حلقة | Reel | أصفر كرة، أزرق | funk |  |
-| 79 | 2027-02-04 | تمور | Arjoun | تهز العرجون والتمر يطيح في العلبة | Shake the branch. | DATES | Twin | علبة التمر مفتوحة، تصميم كامل | Image | بني عسلي، أخضر نخيل | rai |  |
-| 80 | 2027-02-04 | ستوديو بودكاست | Mikro | تهدر والموجة تتحرك بصوتك | Say something. The site listens. | MIC | Phone close | 80 من 100: كل موقع بصوتو | Reel | أحمر، رمادي | lofi |  |
-| 81 | 2027-02-05 | قرطاسية | Stilo | الستيلو يكتب طلبك بخط اليد | The pen writes your order. | INK | Twin | الأدوات مرتبة من الفوق بالألوان | Image | أزرق حبر، أصفر | french |  |
-| 82 | 2027-02-05 | مصنع موتورات | Moharik | الموتور يتفتح والحقل المغناطيسي يبان يدور | Open the motor. Follow the field. | MOTOR | Dark laptop | شنو كاين لداخل: موتور كهربائي كامل | Reel | نحاسي، أزرق | trap |  |
-| 83 | 2027-02-06 | ماكارون | Loza | تبني برج وما تخليهش يطيح | Stack them. Don't let it fall. | MACARON | Twin | زوج علب، A ولا B؟ | Image | وردي، فستقي، ليلكي | french |  |
-| 84 | 2027-02-06 | كارتينڨ | Virage | تدير دورة بالسكرول والوقت يتحسب | Scroll a lap. Beat the time. | LAP | Out of the screen | خوذة تتبدل ألوانها في الدوران | Reel | أحمر، أبيض، أسود | funk |  |
-| 85 | 2027-02-07 | معرض فني | Riwaq 9 | تمشي في رواق وتقرب للأعمال | Walk in. Get as close as you like. | GALLERY | Dark laptop | بوستر المعرض معلق في الزنقة | Image | أبيض، أزرق كلاين | lofi |  |
-| 86 | 2027-02-07 | لوازم الكوزينة | Miqla | تقلب المقلة والوصفة تتقلب معاها | Flip it. | FLIP | Twin | بان كيك ينقلب في الهوا، حلقة | Reel | أحمر، كروم | italian |  |
-| 87 | 2027-02-08 | زريعة وفلاحة | Zriaa | تزرع حبة وتشوف الموسم في سكرول واحد | One seed. One scroll. One season. | SEED | Builds itself | أكياس الزريعة، 4 تصاميم مع بعض | Image | أخضر، بني ترابي | rai |  |
-| 88 | 2027-02-08 | مسرح وتذاكر | Rideau | الستار يتحل والتذكرة تتقطع في يدك | Tear your ticket. | TICKET | Dark laptop | التذكرة تتقطع بالصوت، من قريب | Reel | أحمر، ذهبي | french |  |
-| 89 | 2027-02-09 | أوتيل | Satah | تضغط على الطابق والمصعد يطلع بيك | Press a floor. | FLOOR | Twin | مفتاح الغرفة وبطاقتو | Image | أخضر زجاجي، نحاسي | house |  |
-| 90 | 2027-02-09 | أغلفة التليفون | Ghlaf | التليفون يطيح وينقز بلا ما ينكسر | Drop it. It bounces. | CASE | Phone close | 90 من 100: عشرة باقيين، الناس يتوقعو | Reel | ليلكي، برتقالي | trap |  |
-| 91 | 2027-02-10 | كوسميتيك طبيعي | Qatra | قطرة تتكبر وتشوف واش فيها | Look inside one drop. | DROP | Twin | ورقة المكونات، واضحة وللحفظ | Image | أخضر فاتح، كهرماني | french |  |
-| 92 | 2027-02-10 | غسيل الحوايج | Sabbana | الطنبور يدور والحوايج يخرجو نقيين | Start the machine. | WASH | Dark laptop | شنو كاين لداخل: ماكينة غسيل | Reel | أزرق، أبيض، أصفر | funk |  |
-| 93 | 2027-02-11 | ورق الجدران | Hayt | ترول الورق على الحيط من الفوق للتحت | Roll it down the wall. | ROLL | Twin | نفس البيت بأربع أوراق | Image | أخضر، وردي، كحلي | italian |  |
-| 94 | 2027-02-11 | كراء القفاطن | Fostan | القفطان يدور والطرز يلمع | Turn once. See every stitch. | DRESS | Out of the screen | القماش يطيح بالبطيء، من قريب | Reel | زمردي، ذهبي | oriental |  |
-| 95 | 2027-02-12 | حليب وياغورت | Hlib | الحليب يترش وياخذ شكل كل حاجة | Pour it. It becomes the menu. | MILK | Dark laptop | قرع زجاج مصففين، صورة وحدة | Image | أبيض، أزرق، توت | italian |  |
-| 96 | 2027-02-12 | تعليم السياقة | Dirksyon | تدور الفولان والطريق يدور معاك | Take the wheel for ten seconds. | WHEEL | Twin | شنو كاين لداخل: الديريكسيون كيفاه تدور الروايد | Reel | أحمر، أبيض | rai |  |
-| 97 | 2027-02-13 | مكسرات | Qerqaa | المكسرات يطيحو في الكيس وتحبسهم بالغرام | Stop it at 500 grams. | NUTS | Builds itself | الكيس بتصميم كامل | Image | بني، أخضر فستقي | oriental |  |
-| 98 | 2027-02-13 | محافظ جلد | Jeld | الخيط يمشي على الجلد ويكتب حروفك | Stitch your initials. | LEATHER | Dark laptop | المحفظة تتفتح وتتغلق، حلقة | Reel | كونياك، كريمي | italian |  |
-| 99 | 2027-02-14 | الحانوت اللي يختاروه الناس | يختاروه الناس | أكثر تعليق عندو لايكات هو اللي يتخدم | You chose this one. | NEXT | Twin | التعليقات اللي وصلت، والفكرة اللي ربحت، بلا أسماء | Image | على حساب الحانوت | funk |  |
-| 100 | 2027-02-14 | الزنقة: المية حانوت | Street 100 | زنقة 3D فيها كامل الحوانيت، وكل باب يدخلك لموقعو | 100 shops that don't exist. One street. | STREET | Phone close | 100 من 100: نمشيو في الزنقة من الباب الأول للأخير | Reel | كامل الألوان | house |  |
+| 7 | 2026-12-29 | عطور | Layl Abyad | الرذاذ يخرج من القرعة ويكتب اسم الريحة | You can't smell a website. So we did this. | SCENT | Builds itself | بوستر: القرعة تحت شمس العشية وظلها ملون | Image | بنفسجي غامق، عنبر | french |  |
+| 8 | 2026-12-29 | غسيل السيارات | Lamaa | تمسح الغبرة على الطوموبيل بالمؤشر | Clean the car with your cursor. | SHINE | Dark laptop | قبل وبعد: لافتة قديمة تتبدل بمسحة وحدة | Reel | أزرق، فضي | funk |  |
+| 9 | 2026-12-30 | مخبزة | Khobza | الخبزة تتقطع، وكل شريحة تخبي حاجة من المنيو | Cut the bread. Find the menu. | BREAD | Twin | كيس الخبز بالورق، بتصميم كامل | Image | قمحي، أحمر آجري | french |  |
+| 10 | 2026-12-30 | دراجات | Dawra | العجلة تدور، والكادر والطريق يتبدلو معاها | Spin the wheel. Change the bike. | RIDE | Phone close | 10 من 100: عشر مواقع في ريل واحد، شكون الأحسن؟ | Reel | أخضر، برتقالي فاقع | house |  |
+| 11 | 2026-12-30 | ساعات يد | Dqiqa | الساعة تتفتح والدروج يدورو على وقتك تاع بصح | This watch shows your real time. | TIME | Twin | كيفاه تخدم الساعة، في 5 صور للحفظ | Image | أخضر زمردي، نحاسي | lofi |  |
+| 12 | 2026-12-31 | برغر | Tabqa | كل طبقة تطيح فوق ختها وتزيد في الثمن | Drop a layer. Pay for what you stack. | STACK | Dark laptop | البرغر يتبنى في 6 ثواني على الإيقاع | Reel | أحمر، أصفر خردل | funk |  |
+| 13 | 2026-12-31 | حلاق رجالي | Mqass | الكرسي يدور، وكل دورة توريك حلاقة وثمنها | Spin the chair. Pick the cut. | CHAIR | Twin | لوحة الأسعار مكتوبة على مرايا | Image | أخضر قرعة، كروم | lofi |  |
+| 14 | 2026-12-31 | شوكولاطة | Kakawa | اللوح يتكسر وين تكليكي، والكراميل يسيل | Break it. Go on. | SNAP | Out of the screen | صوت تكسار اللوح من قريب، حلقة ما تحبسش | Reel | بني غامق، وردي | french |  |
+| 15 | 2027-01-01 | ناموسيات | Ghafwa | تضغط على الناموسية وتشوف الطبقات كيفاه تهزك | Press the mattress. See how it holds you. | SLEEP | Dark laptop | الناموسية مفتوحة طبقة بطبقة، صورة وحدة | Image | أزرق ليلي، أبيض | lofi |  |
+| 16 | 2027-01-01 | دار ضيافة في الصحراء | Erg Blue | السكرول يبدل النهار لليل، والنجوم يطلعو | Scroll until the stars come out. | DUNES | Twin | ماكيت الدار يتضوى غرفة بغرفة | Reel | رملي، كحلي | rai |  |
+| 17 | 2027-01-01 | زيت الزيتون | Zebboudja | القطرة تطيح وتعمر القرعة، وكل جني ولونو | Every harvest has its own green. | OLIVE | Builds itself | القرعة وليكيتها على حجر فالشمس | Image | أخضر زيتوني، ليموني | oriental |  |
+| 18 | 2027-01-02 | تصليح التليفونات | Sellek | التليفون يتفكك، تكليكي على القطعة المكسورة يطلع الثمن | Tap the broken part. Get the price. | FIX | Dark laptop | شنو كاين لداخل: كاميرا تاع تليفون | Reel | سماوي، أسود | trap |  |
+| 19 | 2027-01-02 | زرابي | Khoyout | الزربية تتفرش قدامك في صالون تاع بصح | Unroll it in your living room first. | CARPET | Twin | نفس الزربية في 3 ديار، شكون الأحسن؟ | Image | أحمر رماني، نيلي | rai |  |
+| 20 | 2027-01-02 | توصيل | Tariqi | الكاميون يمشي على خريطة 3D حتى لباب الدار | Follow the parcel, not the number. | PARCEL | Phone close | 20 من 100: كل موقع بثانية، على الإيقاع | Reel | أصفر، بنفسجي | funk |  |
+| 21 | 2027-01-03 | مجوهرات | Louiza | تحرك الضو، والحجرة ترد عليك | Move the light. The stone answers. | RING | Twin | العلبة تتفتح على ضو واحد، صورة من قريب | Image | كحلي، ذهب وردي | french |  |
+| 22 | 2027-01-03 | لباس نادي كرة | FC Rimal | تكتب اسمك ورقمك، والقميص يدور بيهم | Type your name. Wear the shirt. | SHIRT | Dark laptop | القميص يرفرف وألوانو يتبدلو | Reel | أخضر، أبيض، أحمر | trap |  |
+| 23 | 2027-01-03 | أتاي | Berrad | البراد يصب من الفوق والكيسان يتعمرو | Pour from higher. That's the rule. | TEA | Twin | علب الأتاي مصففة كيما لوحة ألوان | Image | أخضر نعناعي، نحاسي | oriental |  |
+| 24 | 2027-01-04 | كراء السيارات | Kriya | الطوموبيل تتبدل وهي ماشية، والطريق ما تحبسش | Swap the car without stopping. | DRIVE | Out of the screen | الضو يتمشى على الطوموبيل في الظلام | Reel | برتقالي غروب، أسود | house |  |
+| 25 | 2027-01-04 | كتب | Waraqa | الحانوت يتفتح كيما كتاب، وكل صفحة رف | Open the shop like a book. | PAGES | Dark laptop | 25 من 100: خمسة وعشرين موقع في صورة وحدة | Image | كريمي، أحمر قاني | french |  |
+| 26 | 2027-01-04 | مشاوي | Jamra | الجمر يتشعل وين تقرب المؤشر | Blow on the coals. | GRILL | Twin | جمر من قريب بالصوت، حلقة ما تحبسش | Reel | أسود، برتقالي ناري | rai |  |
+| 27 | 2027-01-05 | نباتات الدار | Nebta | النبتة تكبر مع السكرول | Scroll slowly. It's growing. | GREEN | Builds itself | بطاقة سقي لخمس نباتات، للحفظ | Image | أخضر، تراكوتا | lofi |  |
+| 28 | 2027-01-05 | لمبات وإنارة | Dwiya | تشعل اللمبة، والغرفة كامل تتبدل | Turn it on. Watch the room change. | LIGHT | Dark laptop | شنو كاين لداخل: لمبة LED | Reel | أصفر دافي، أزرق | house |  |
+| 29 | 2027-01-05 | خياطة وبدلات | Khayt | تبدل القماش والبدلة تبقى تتحرك | Change the fabric, not the suit. | FABRIC | Twin | دفتر الأقمشة مفتوح، تصميم كامل | Image | رمادي، نبيتي | italian |  |
+| 30 | 2027-01-06 | مطعم حوت | Mersa | الماء يطلع في الشاشة وحوت اليوم يدخل للمنيو | Today's catch swims into the menu. | CATCH | Phone close | 30 من 100: تصفيات، موقع ضد موقع | Reel | تركوازي، مرجاني | rai |  |
+| 31 | 2027-01-06 | طبيب أسنان | Dhahka | تورّي السنة، والموقع يشرحلك المواعيد | Point at the tooth. Book the right visit. | SMILE | Twin | زر الحجز: غلطة وحدة تتصلح، قبل وبعد | Image | أبيض، نعناعي | house |  |
+| 32 | 2027-01-06 | ألعاب خشب | Khachba | المكعبات يطيحو وتبني بيهم اسمك | Write your name in wooden blocks. | BLOCKS | Dark laptop | مكعبات يطيحو ويتركبو وحدهم | Reel | أحمر، أصفر، أزرق | funk |  |
+| 33 | 2027-01-07 | عسل | Chahda | العسل يسيل من الفوق ويعمر الحروف | Watch the name fill with honey. | HONEY | Twin | قرعة العسل بليكيت، والضو يعدي منها | Image | عنبري، أسود | oriental |  |
+| 34 | 2027-01-07 | مسبح | Ghatsa | المؤشر يدير موجات، والأسعار تحت الماء | Touch the water. | DIVE | Out of the screen | الضو يرقص على قاع المسبح، حلقة | Reel | تركوازي، أصفر | house |  |
+| 35 | 2027-01-07 | مصور أعراس | Lamha | الصور يطيحو ويتحمضو قدامك | The photo develops while you wait. | PHOTO | Dark laptop | ألبوم مفتوح، غلاف وصفحات | Image | أسود، وردي فاتح | french |  |
+| 36 | 2027-01-08 | موتوات | Barq Moto | الموتور يتفتح والبيسطون يخدم مع الصوت | Open the engine. Hear it run. | ENGINE | Twin | شنو كاين لداخل: بيسطون يخدم بالبطيء | Reel | أحمر، كروم | trap |  |
+| 37 | 2027-01-08 | ڨاطو الأعراس | Tabaqat | تزيد طابق، وتختار الزواق | Add a floor to the cake. | CAKE | Builds itself | ڨاطو أبيض ولا ملون؟ الناس يختارو | Image | أبيض، وردي، ذهبي | french |  |
+| 38 | 2027-01-08 | مكبرات الصوت | Sada | تعلي الصوت والصفحة كامل تتحرك | Turn it up. The page moves. | BASS | Dark laptop | شنو كاين لداخل: سبيكر، والممبران يضرب | Reel | أسود، بنفسجي نيون | house |  |
+| 39 | 2027-01-09 | كوزينات | Kousina | تبدل الخشب والرخام والأبواب يتفتحو | Try the kitchen before the carpenter comes. | KITCHEN | Twin | كوزينة وحدة بثلث ألوان | Image | أخضر غامق، رخام | italian |  |
+| 40 | 2027-01-09 | وكالة سفر | Jnah | تحل ستار الطيارة وتشوف وين رايح | Lift the blind. Choose the city. | WINDOW | Phone close | 40 من 100: طيارة تعدي على أربعين موقع | Reel | سماوي، برتقالي | funk |  |
+| 41 | 2027-01-09 | قهوة باردة | Thalja | الثلج يطيح في الكاس والحليب يتخلط | Drop the ice. Watch it swirl. | ICED | Twin | المنيو محطوط على طاولة، تصميم كامل | Image | بني، أزرق فاتح | lofi |  |
+| 42 | 2027-01-10 | كاميرات | Adassa | كل صفحة تتحل كيما فتحة العدسة | Every page opens like a lens. | LENS | Dark laptop | شنو كاين لداخل: عدسة تاع كاميرا | Reel | أسود، أحمر | trap |  |
+| 43 | 2027-01-10 | لباس الذراري | Boutchou | الحوايج على حبل، والريح يحركهم، تجبد وحدة | Pull it off the line. | PEGS | Twin | بطاقة القياسات، بسيطة وللحفظ | Image | سماوي، أصفر، وردي | funk |  |
+| 44 | 2027-01-10 | كهربائي ديار | Tayar | دار مقطوعة، تكليكي على الغرفة اللي فيها المشكل | Click the room with the problem. | SPARK | Out of the screen | شنو كاين لداخل: ديجونكتور | Reel | أصفر، كحلي | trap |  |
+| 45 | 2027-01-11 | توابل | Attar | تخلط التوابل بالغرام واللون يتبدل | Mix your own. Grams and all. | SPICE | Dark laptop | التوابل من الفوق، كيما لوحة ألوان | Image | كركمي، أحمر، بني | oriental |  |
+| 46 | 2027-01-11 | طاقة شمسية | Chams Dar | تحرك الشمس والعداد يحسب | Move the sun. Read the meter. | SOLAR | Twin | شنو كاين لداخل: لوحة شمسية طبقة بطبقة | Reel | أزرق، أصفر شمس | house |  |
+| 47 | 2027-01-11 | مكياج | Kohla | اللون يتمسح على الشاشة كيما الروج | Swipe the colour. Literally. | SWATCH | Builds itself | مسحات روج حقيقية، صورة قوية | Image | فوشيا، أحمر، كحلي | french |  |
+| 48 | 2027-01-12 | كراسي وأثاث | Korsi | تفك الكرسي وتعاود تركبو على ذوقك | Take the chair apart. Rebuild it your way. | SEAT | Dark laptop | كرسي يتركب وحدو في لقطة وحدة | Reel | برتقالي محروق، خشب | lofi |  |
+| 49 | 2027-01-12 | مدرسة لغات | Kelma | تقرب من الكلمة تتبدل لغتها | Touch a word. It changes language. | WORDS | Twin | كلمات من 3 لغات في بوستر واحد | Image | أصفر، أزرق، أحمر | french |  |
+| 50 | 2027-01-12 | مهندس معماري | Mimar | الماكيت يتبنى طابق بطابق مع السكرول | Scroll and it builds itself. | BUILD | Phone close | 50 من 100: نص الطريق، جدار فيه 50 موقع | Reel | إسمنتي، أحمر | lofi |  |
+| 51 | 2027-01-13 | خضرة للدار | Haoucha | تعمر الصندوق، ويجيك نهار الجمعة | Pack the crate. We bring it Friday. | CRATE | Twin | الصندوق من الفوق، مرتب بالألوان | Image | أخضر، بنفسجي باذنجاني | rai |  |
+| 52 | 2027-01-13 | طائرات درون | Tayara | الدرون يطير مع المؤشر داخل الحانوت | Fly the drone through the shop. | DRONE | Dark laptop | شنو كاين لداخل: موتور تاع درون | Reel | رمادي، أخضر فسفوري | trap |  |
+| 53 | 2027-01-13 | فخار | Qolla | الطين يدور وتشكلو بالمؤشر | Shape the bowl with your mouse. | CLAY | Twin | طبسي فخار وظلو، بوستر ساكت | Image | تراكوتا، أزرق باهت | oriental |  |
+| 54 | 2027-01-14 | نادي ملاكمة | Dharba | كل ضربة على الكيس توريك حصة | Hit the bag. Book the round. | PUNCH | Out of the screen | الكيس يتهز على الإيقاع، حلقة | Reel | أحمر دموي، أسود | trap |  |
+| 55 | 2027-01-14 | ستائر | Sitar | تجبد الستار والضو يدخل للبيت | Pull the curtain. | CURTAIN | Dark laptop | القماش من قريب، 4 ألوان | Image | كتاني، أصفر شمس | french |  |
+| 56 | 2027-01-14 | ڨازوز | Gazouz | تخض القرعة والفقاقيع تعمر الشاشة | Shake it. We dare you. | FIZZ | Twin | الكانات يدورو والماء يترش عليهم | Reel | أحمر، أخضر ليموني، برتقالي | funk |  |
+| 57 | 2027-01-15 | لوازم القطط | Qattous | ترمي كرة الصوف وهي تحل الرفوف | Throw the ball. The shop opens. | PAWS | Builds itself | كيس الماكلة بتصميم كامل | Image | برتقالي، بنفسجي فاتح | lofi |  |
+| 58 | 2027-01-15 | صباغة الديار | Sebbagh | تصبغ الحيط وتشوف اللون في ضو النهار والليل | Paint the wall before you buy the tin. | PAINT | Dark laptop | الصباغة تسيل من الفوق، حلقة | Reel | كل نهار لون | house |  |
+| 59 | 2027-01-15 | نجار | Louh | تقطع اللوح بالقياس تاعك والثمن يتبدل | Cut it to your size. | WOOD | Twin | أنواع الخشب بالاسم، للحفظ | Image | خشبي، أخضر | italian |  |
+| 60 | 2027-01-16 | سينما | Chacha | الضو يطفى، وتختار الكرسي في القاعة | The lights go down. Choose your seat. | CINEMA | Phone close | 60 من 100: إعلان فيلم للمواقع | Reel | أحمر مخملي، أسود | house |  |
+| 61 | 2027-01-16 | مطعم كسكسي | Gasaa | الڨصعة تدور وتطلب واش راك تشوف | Turn the plate. Order what you see. | PLATE | Twin | منيو مطوي على طاولة | Image | أصفر، تراكوتا | rai |  |
+| 62 | 2027-01-16 | تخييم | Kheyma | الخيمة تتركب بسكرول والليل ينزل | Pitch the tent with one scroll. | CAMP | Dark laptop | الخيمة تتضوى من الداخل فالليل | Reel | أخضر غابة، برتقالي | lofi |  |
+| 63 | 2027-01-17 | حرير وشالات | Harir | المؤشر هو الريح، والقماش يطير | You are the wind. Move. | SILK | Twin | ألوان الحرير، صورة من قريب | Image | زمردي، فوشيا | oriental |  |
+| 64 | 2027-01-17 | آلات موسيقية | Watar | تضرب الأوتار وتسمعهم بصح | Play the shop. | STRINGS | Out of the screen | شنو كاين لداخل: عود، ومنين يخرج الصوت | Reel | خشبي، أحمر غامق | rai |  |
+| 65 | 2027-01-17 | صابون تقليدي | Raghwa | تحك الصابونة وهي ترغي | Rub the soap. It foams. | SOAP | Dark laptop | تغليف بالورق، تصميم كامل | Image | زيتوني، أبيض | french |  |
+| 66 | 2027-01-18 | روبوتيك | Robotna | ذراع روبوت يمدلك الكاتالوڨ | The robot hands you the menu. | ROBOT | Twin | شنو كاين لداخل: سيرفو موتور | Reel | أبيض، برتقالي | trap |  |
+| 67 | 2027-01-18 | جبن | Jbina | تقطع قطعة والميزان يحسب الثمن | Cut a slice. The scale does the maths. | CHEESE | Builds itself | لوح الجبن من الفوق | Image | أصفر، أزرق | italian |  |
+| 68 | 2027-01-18 | صبابط كلاسيك | Sabbat | تلمع الصباط حتى يبان فيه الحانوت | Polish it until you see the shop. | POLISH | Dark laptop | قبل وبعد: صباط قديم يرجع جديد | Reel | بني كونياك، أخضر غامق | funk |  |
+| 69 | 2027-01-19 | مكتب محامي | Haqq | تحط سؤالك على الميزان وتاخذ موعد | Put your question on the scale. | SCALE | Twin | بطاقة أعمال على رخام | Image | كحلي، نحاسي | lofi |  |
+| 70 | 2027-01-19 | كيران وسفر | Mahatta | لوحة المواعيد تتقلب كيما المحطات القديمة | The board flips. Your seat is booked. | BOARD | Phone close | 70 من 100: لوحة تقلب أسماء المواقع | Reel | أسود، أصفر | funk |  |
+| 71 | 2027-01-19 | صالة ألعاب | Lobby 31 | كل زر في الكيبورد يحجزلك بلاصة | Press a key. Take a seat. | PLAY | Twin | الأسعار مكتوبة على زرار الكيبورد | Image | بنفسجي نيون، سماوي | trap |  |
+| 72 | 2027-01-20 | شحن السيارات الكهربائية | Chahna | الكابل يتبع المؤشر ويتبرونشى | Plug in the page. | PLUG | Dark laptop | شنو كاين لداخل: شارجور | Reel | أخضر كهربائي، أبيض | house |  |
+| 73 | 2027-01-20 | روضة أطفال | Fracha | ورقة تتطوى وتولي فراشة | Fold the paper. Meet the school. | FOLD | Twin | برنامج السمانة، ورقة مطوية | Image | أصفر، وردي، سماوي | funk |  |
+| 74 | 2027-01-20 | فريب | Bala | تسرح العلاقة من بيسة لبيسة | One of each. Slide the rack. | VINTAGE | Out of the screen | العلاقة تدور على الإيقاع | Reel | جينز، أحمر | house |  |
+| 75 | 2027-01-21 | مطبعة | Tabaa | الصفحة تتطبع لون بلون | Print the page, one colour at a time. | PRINT | Dark laptop | 75 من 100: 75 بطاقة في صورة وحدة | Image | سماوي، ماجنتا، أصفر | italian |  |
+| 76 | 2027-01-21 | كليماتيزور | Barda | تنقص الحرارة والشاشة تتجمد | Turn it down. The page freezes. | COLD | Twin | شنو كاين لداخل: كليماتيزور، والغاز يدور | Reel | أزرق جليدي، أبيض | trap |  |
+| 77 | 2027-01-21 | نحاس | Nhass | تقرب الضو والنقش يبان | Bring the lamp closer. | COPPER | Builds itself | صينية نحاس، صورة من الفوق | Image | نحاسي، أخضر غامق | oriental |  |
+| 78 | 2027-01-22 | تنس وبادل | Volley 46 | الكرة تضرب في الأزرار وتحل الصفحات | Serve. The page answers. | SERVE | Dark laptop | الكرة تنقز على الإيقاع، حلقة | Reel | أصفر كرة، أزرق | funk |  |
+| 79 | 2027-01-22 | تمور | Arjoun | تهز العرجون والتمر يطيح في العلبة | Shake the branch. | DATES | Twin | علبة التمر مفتوحة، تصميم كامل | Image | بني عسلي، أخضر نخيل | rai |  |
+| 80 | 2027-01-22 | ستوديو بودكاست | Mikro | تهدر والموجة تتحرك بصوتك | Say something. The site listens. | MIC | Phone close | 80 من 100: كل موقع بصوتو | Reel | أحمر، رمادي | lofi |  |
+| 81 | 2027-01-23 | قرطاسية | Stilo | الستيلو يكتب طلبك بخط اليد | The pen writes your order. | INK | Twin | الأدوات مرتبة من الفوق بالألوان | Image | أزرق حبر، أصفر | french |  |
+| 82 | 2027-01-23 | مصنع موتورات | Moharik | الموتور يتفتح والحقل المغناطيسي يبان يدور | Open the motor. Follow the field. | MOTOR | Dark laptop | شنو كاين لداخل: موتور كهربائي كامل | Reel | نحاسي، أزرق | trap |  |
+| 83 | 2027-01-23 | ماكارون | Loza | تبني برج وما تخليهش يطيح | Stack them. Don't let it fall. | MACARON | Twin | زوج علب، A ولا B؟ | Image | وردي، فستقي، ليلكي | french |  |
+| 84 | 2027-01-24 | كارتينڨ | Virage | تدير دورة بالسكرول والوقت يتحسب | Scroll a lap. Beat the time. | LAP | Out of the screen | خوذة تتبدل ألوانها في الدوران | Reel | أحمر، أبيض، أسود | funk |  |
+| 85 | 2027-01-24 | معرض فني | Riwaq 9 | تمشي في رواق وتقرب للأعمال | Walk in. Get as close as you like. | GALLERY | Dark laptop | بوستر المعرض معلق في الزنقة | Image | أبيض، أزرق كلاين | lofi |  |
+| 86 | 2027-01-24 | لوازم الكوزينة | Miqla | تقلب المقلة والوصفة تتقلب معاها | Flip it. | FLIP | Twin | بان كيك ينقلب في الهوا، حلقة | Reel | أحمر، كروم | italian |  |
+| 87 | 2027-01-25 | زريعة وفلاحة | Zriaa | تزرع حبة وتشوف الموسم في سكرول واحد | One seed. One scroll. One season. | SEED | Builds itself | أكياس الزريعة، 4 تصاميم مع بعض | Image | أخضر، بني ترابي | rai |  |
+| 88 | 2027-01-25 | مسرح وتذاكر | Rideau | الستار يتحل والتذكرة تتقطع في يدك | Tear your ticket. | TICKET | Dark laptop | التذكرة تتقطع بالصوت، من قريب | Reel | أحمر، ذهبي | french |  |
+| 89 | 2027-01-25 | أوتيل | Satah | تضغط على الطابق والمصعد يطلع بيك | Press a floor. | FLOOR | Twin | مفتاح الغرفة وبطاقتو | Image | أخضر زجاجي، نحاسي | house |  |
+| 90 | 2027-01-26 | أغلفة التليفون | Ghlaf | التليفون يطيح وينقز بلا ما ينكسر | Drop it. It bounces. | CASE | Phone close | 90 من 100: عشرة باقيين، الناس يتوقعو | Reel | ليلكي، برتقالي | trap |  |
+| 91 | 2027-01-26 | كوسميتيك طبيعي | Qatra | قطرة تتكبر وتشوف واش فيها | Look inside one drop. | DROP | Twin | ورقة المكونات، واضحة وللحفظ | Image | أخضر فاتح، كهرماني | french |  |
+| 92 | 2027-01-26 | غسيل الحوايج | Sabbana | الطنبور يدور والحوايج يخرجو نقيين | Start the machine. | WASH | Dark laptop | شنو كاين لداخل: ماكينة غسيل | Reel | أزرق، أبيض، أصفر | funk |  |
+| 93 | 2027-01-27 | ورق الجدران | Hayt | ترول الورق على الحيط من الفوق للتحت | Roll it down the wall. | ROLL | Twin | نفس البيت بأربع أوراق | Image | أخضر، وردي، كحلي | italian |  |
+| 94 | 2027-01-27 | كراء القفاطن | Fostan | القفطان يدور والطرز يلمع | Turn once. See every stitch. | DRESS | Out of the screen | القماش يطيح بالبطيء، من قريب | Reel | زمردي، ذهبي | oriental |  |
+| 95 | 2027-01-27 | حليب وياغورت | Hlib | الحليب يترش وياخذ شكل كل حاجة | Pour it. It becomes the menu. | MILK | Dark laptop | قرع زجاج مصففين، صورة وحدة | Image | أبيض، أزرق، توت | italian |  |
+| 96 | 2027-01-28 | تعليم السياقة | Dirksyon | تدور الفولان والطريق يدور معاك | Take the wheel for ten seconds. | WHEEL | Twin | شنو كاين لداخل: الديريكسيون كيفاه تدور الروايد | Reel | أحمر، أبيض | rai |  |
+| 97 | 2027-01-28 | مكسرات | Qerqaa | المكسرات يطيحو في الكيس وتحبسهم بالغرام | Stop it at 500 grams. | NUTS | Builds itself | الكيس بتصميم كامل | Image | بني، أخضر فستقي | oriental |  |
+| 98 | 2027-01-28 | محافظ جلد | Jeld | الخيط يمشي على الجلد ويكتب حروفك | Stitch your initials. | LEATHER | Dark laptop | المحفظة تتفتح وتتغلق، حلقة | Reel | كونياك، كريمي | italian |  |
+| 99 | 2027-01-29 | الحانوت اللي يختاروه الناس | يختاروه الناس | أكثر تعليق عندو لايكات هو اللي يتخدم | You chose this one. | NEXT | Twin | التعليقات اللي وصلت، والفكرة اللي ربحت، بلا أسماء | Image | على حساب الحانوت | funk |  |
+| 100 | 2027-01-29 | الزنقة: المية حانوت | Street 100 | زنقة 3D فيها كامل الحوانيت، وكل باب يدخلك لموقعو | 100 shops that don't exist. One street. | STREET | Phone close | 100 من 100: نمشيو في الزنقة من الباب الأول للأخير | Reel | كامل الألوان | house |  |
