@@ -58,11 +58,11 @@ function setWord(el, w, col) {
 }
 let ink = C.chalk; const skin = () => { root.style.setProperty('--g', ink.g); root.style.setProperty('--on', ink.on); root.style.setProperty('--w', ink.w); $('meta[name=theme-color]').content = ink.g; ink = { ...ink, done:1 }; };
 function world(w, col, x = W.w/2, y = W.h*.45, cut, r) {
-  word = w; ink = C[col]; shoe && shoe.ground(ink.g); if (cut || calm) skin(); else if (flood) skin();
+  word = w; if (flood && !ink.done) skin(); ink = C[col]; shoe && shoe.ground(ink.g); if (cut || calm) skin();
   if (flood) { lay[1-front].style.clipPath = ''; front = 1-front; flood = null; } const nx = lay[1-front]; setWord(nx, w, col); nx._ = [w,col]; nx.style.zIndex = 2; lay[front].style.zIndex = 1;
   if (cut || calm) { nx.style.clipPath = ''; front = 1-front; lay[1-front].style.zIndex = 0; return; } flood = { t:0, x, y, r:r || Math.hypot(Math.max(x,W.w-x), Math.max(y,W.h-y)) }; nx.style.clipPath = `circle(0px at ${x}px ${y}px)`;
 }
-function runFlood(dt) { if (!flood) return; flood.t += dt/.82; const t = cl(flood.t), e = 1-Math.pow(1-t,2.6); lay[1-front].style.clipPath = `circle(${e*flood.r*1.02}px at ${flood.x}px ${flood.y}px)`; if (t > .3 && !ink.done) skin(); if (t >= 1) { lay[1-front].style.clipPath = ''; front = 1-front; lay[1-front].style.zIndex = 0; flood = null; } }
+function runFlood(dt) { if (!flood) return; flood.t += dt/.82; const t = cl(flood.t), e = 1-Math.pow(1-t,2.6); lay[1-front].style.clipPath = `circle(${e*flood.r*1.02}px at ${flood.x}px ${flood.y}px)`; if (!ink.done && e*flood.r > Math.hypot(W.w/2-flood.x, W.h*.86-flood.y)) skin(); if (t >= 1) { if (!ink.done) skin(); lay[1-front].style.clipPath = ''; front = 1-front; lay[1-front].style.zIndex = 0; flood = null; } }
 
 /* ---------- what a visitor can do ---------- */
 function setOpen(v) { open = v; shoe && shoe.open(v); topS.classList.toggle('open', v); if (!v) { sel = null; shoe && shoe.focus(null); } say(); }
