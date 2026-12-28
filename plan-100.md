@@ -1,6 +1,6 @@
 # 100 websites, 200 posts
 
-Abdou asked for this plan on 27 December 2026. He sent three Instagram pieces that he likes and asked for 100 websites in that style or better, 100 posts of them, and 100 more posts that are creative. It replaces the older "Plan of the week" in `instagram-log.md`. Everything on Instagram and the default language of the websites is English; the table is in Arabic because he reads it too. He also has it as a sheet of his own.
+Abdou asked for this plan on 27 December 2026. He sent three Instagram pieces that he likes and asked for 100 websites in that style or better, 100 posts of them, and 100 more posts that are creative. It replaces the older "Plan of the week" in `instagram-log.md`. The websites, their Reels and their captions are in English. The pieces that speak to the shop owner (the second post of every number) are in Algerian Darija since 28 December 2026: see "The language of the owner pieces". The table is in Arabic because he reads it too. He also has it as a sheet of his own.
 
 ## How the work is shared
 
@@ -26,26 +26,38 @@ He sent a picture of a post by an Algerian agency that explains why a client doe
 | does not trust | No invented reviews, clients or numbers, ever. Until the first real client the proof is the website itself: "try it, it works". When a real client is happy, Abdou asks for one sentence and it goes out with the name only if the client agrees. |
 | does not come back | Abdou answers every comment and message on the same day: always give him the reply ready to copy, with one question about THEIR business. A vote or a question gets its answer in the story of the next day. |
 
-Lines for the owner, for the second post (English, on the piece from the first frame; a better one is welcome, never the same idea twice):
+### The language of the owner pieces (28 December 2026, 18:43)
 
-| N | The line | What is shown |
-|---|---|---|
-| 6 | "Price? Send us a message." And they leave. | The plan and its price build up plate by plate |
-| 7 | You sell a smell. Your photo shows a box. | The mist, the light and the colour in place of the box |
-| 8 | Nobody reads "best quality". Show the before. | Half dirty, half clean, one wipe |
-| 9 | Your bread is ready at 7. Who knows? | The oven, the hour and the button to keep a loaf |
-| 11 | They look for three seconds. Give them something to touch. | The gears turn under the finger |
-| 12 | Forty things on the menu. Which one is yours? | One burger, huge, the rest steps back |
-| 13 | "Are you free at 5?" Ten calls a day. | The chair turns, the free hours light up |
-| 14 | They want it as a gift. Did you ask for the name? | A name breaks into the chocolate |
-| 15 | Nobody buys a mattress from a photo of a mattress. | It opens layer by layer |
-| 16 | Full in August. And in November? | The same room in the other season |
-| 17 | Which village? Which month? Then the price. | The label tells it |
-| 18 | "It depends" is not a price. | A tap on the part, a price |
-| 19 | They always ask the size. Put it first. | The carpet with its measures in a room |
-| 21 to 98 | Ask: which question does this owner hear ten times a day? Answer it on the page. | |
+Asked whether these videos should be in English or in Darija, Abdou answered Darija. So, from number 6 on:
 
-The first piece of this kind is "Why does nobody buy here?" (28 December, tools/film/owner): a bad page turns into a good one in seven steps, with the same chair and the same price. Number 48 (chairs) must use another chair.
+- **Second post of every number: Darija in Arabic letters**, on the picture and in the caption. Short words that people say in a shop, no school Arabic, no French words when Darija has its own. Last line of the caption: one short sentence in English, so the page stays readable for foreign clients.
+- **First post (website Reel) and story: English**, as before. The website keeps its three languages.
+- The offer in Darija, word for word, at the end of every owner caption: "تحب واحد كيما هذا لحانوتك؟ نخدم مواقع بثلاث لغات، الطلب يجيك في واتساب، ومخدومة للتليفون. ابعث لي رسالة وقول لي واش تبيع."
+- No keyword in Latin letters on these pieces: the yellow pill says "ابعث لي رسالة" and the line after it "وقول لي واش تبيع".
+- Set it right to left: `direction:rtl`, text on the right, price and button change sides, bubbles come from the left. Numbers stay left to right (`direction:ltr; unicode-bidi:isolate`). Never put letter spacing on Arabic, it breaks the joined letters. Line height at least 1.2, and room above and below in masks, or the dots are cut.
+- Working example: `tools/film/owner/shop.html` run as `shop-ar.html` (the same page, the name switches the language), typeface Alexandria in `tools/film/owner/site/fonts/`. Another Arabic typeface for each number is welcome (Rakkas, Lalezar, Cairo, Changa, El Messiri are free).
+- Look at every still in Arabic at full size before publishing: joined letters, dots, question mark ؟ on the left, full stop on the left.
+
+Lines for the owner, for the second post (on the piece from the first frame; a better one is welcome, never the same idea twice). The Darija line is the one that is published, the English one explains it:
+
+| N | Published line (Darija) | In English | What is shown |
+|---|---|---|---|
+| 6 | تكتب «الثمن في الخاص»؟ راهم يروحو | "Price? Send us a message." And they leave. | The plan and its price build up plate by plate |
+| 7 | تبيع ريحة، وصورتك توري غير علبة | You sell a smell. Your photo shows a box. | The mist, the light and the colour in place of the box |
+| 8 | حتى واحد ما يقرا «أحسن جودة»، وري واش كان قبل | Nobody reads "best quality". Show the before. | Half dirty, half clean, one wipe |
+| 9 | خبزك يخرج على 7، شكون يعرف؟ | Your bread is ready at 7. Who knows? | The oven, the hour and the button to keep a loaf |
+| 11 | يشوفو 3 ثواني، عطيهم حاجة يلمسوها | They look for three seconds. Give them something to touch. | The gears turn under the finger |
+| 12 | 40 حاجة في المنيو، شمن وحدة هي تاعك؟ | Forty things on the menu. Which one is yours? | One burger, huge, the rest steps back |
+| 13 | «راك فارغ على 5؟» عشر مكالمات كل يوم | "Are you free at 5?" Ten calls a day. | The chair turns, the free hours light up |
+| 14 | يشروها كادو، سقسيتهم على الاسم؟ | They want it as a gift. Did you ask for the name? | A name breaks into the chocolate |
+| 15 | حتى واحد ما يشري ناموسية من تصويرة ناموسية | Nobody buys a mattress from a photo of a mattress. | It opens layer by layer |
+| 16 | معمرة في أوت، وفي نوفمبر؟ | Full in August. And in November? | The same room in the other season |
+| 17 | من أي دوار؟ في أي شهر؟ من بعد الثمن | Which village? Which month? Then the price. | The label tells it |
+| 18 | «على حساب» ماشي ثمن | "It depends" is not a price. | A tap on the part, a price |
+| 19 | ديما يسقسو على القياس، حطو هو الأول | They always ask the size. Put it first. | The carpet with its measures in a room |
+| 21 to 98 | Ask: which question does this owner hear ten times a day? Answer it on the page. | | |
+
+The first piece of this kind is "Why does nobody buy here?" (28 December, tools/film/owner): a bad page turns into a good one in seven steps, with the same chair and the same price. It exists in English and in Darija. Number 48 (chairs) must use another chair.
 
 ## What the three pieces have in common
 
