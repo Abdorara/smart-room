@@ -100,3 +100,12 @@ Lessons of 28 December 2026 (Khatwa, number 4)
 - Two surfaces in the same place make black slits in Cycles: let them end where the other begins.
 - The page fetch tool may wait for a permission that nobody gives in a scheduled run: the commit status and the media probe of two pictures are enough.
 - `khatwa/snd2.py`: every part that lands brings one more instrument (`enter` in the style `afro`).
+
+Lessons of 28 December 2026 (Sniwa, number 5)
+- `tools/sweets/`: six Algerian sweets as dense meshes with a colour for every point (`python3 sweets.py`), the light mesh with three pictures for the page (`bake.py baklawa 1536 24`, about 50 seconds for each), `pack.py` small files, `thumbs.py` pictures on a clear background, `boxb.py` the same box as on the page, `poster.py 72 100` the A or B picture (40 minutes next to other work, `poster.py 10 34 pv.png` is a preview in 30 seconds), `stack.py` one box in a parallel view for piles. The photos (Adobe Stock 387813934 baklava, 468908055 almonds, 242566917 pistachio) are not in the repo, because it is public: put them in `src/` as `bak.jpg`, `almond.jpg`, `pist.jpg`.
+- Baking gives black where a face looks inwards. The sum of the volumes of all faces shows it: turn the part around when it is negative (`M.add` in `sweets.py`). Light inside the paste (subsurface) makes baking six times slower and adds almost nothing: leave it out.
+- Letters of icing sugar on the table: `sites/sniwa/box.js`, function `sugar`. A word drawn on a canvas (sharp in red, blurred in green), grains from a small noise picture, relief from the same value. The old word is blown away, the new one falls from above.
+- The page scroll is the number of pieces. A tap moves the scroll by one piece with `behavior:'instant'`, nothing jumps because the scene is pinned, and both ways of using the page always agree. The height of the pinned part has to be in the CSS from the start, or a reload lands somewhere else.
+- Colours on the table come out lighter than their code, by about a quarter. For white words keep the code darker (`#a8230e`, not `#d23a1c`).
+- Film: `laptop/cap-sniwa.py f0 f1 1` films 720 pictures in 14 minutes with two processes, `comp-sniwa.py` starts at another second (`OFF`), so the first picture is the lid coming down. `reel-sniwa.sh 1.05` adds the keyword and the sound. `story/` films any page that offers `frame(seconds)`.
+- `beats.py oriental 12 out.wav --seed 1 --form AABAAD`: maqsum drums, lute and dulcimer, claps. Use it instead of the style in `music.py`.
