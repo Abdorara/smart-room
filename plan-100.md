@@ -6,6 +6,7 @@ Abdou asked for this plan on 27 December 2026. He sent three Instagram pieces th
 
 - Three websites and six posts a day (and three stories), from 28 December 2026: Abdou asked for three a day on that day. At that pace number 100 comes on 29 January 2027.
 - Three tasks: 05:35 takes the lowest odd number whose state is not `published`, 08:13 the lowest even one, 13:39 the lowest number of all that is still free. The afternoon task writes `in progress` in the state before it begins, and empties it again if it cannot finish. A number is never skipped: if one is not good enough today, it is made tomorrow. One excellent website is worth more than two ordinary ones.
+- Never more than three websites on one day. Before it begins, the 13:39 task counts the rows whose state names today's date (`published` or `in progress`): with three or more it makes nothing, says so in one line and stops. On 28 December 2026 the third website (number 5) is made in the chat, so the afternoon task makes nothing on that day.
 - On Sunday look at the numbers: if six posts a day bring fewer views for each one than four did, say so and propose two websites a day again.
 - Every number has two posts. The first is the website Reel in the form named in the table. The second is the piece in the column "Second post": an image or a carousel for odd numbers, a Reel for even numbers.
 - After publishing, change the state in the table here (`published`, with the date and the folder of the website) and in the sheet.
