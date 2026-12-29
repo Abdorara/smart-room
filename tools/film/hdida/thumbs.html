@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf-8><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>body{margin:0;background:transparent}canvas{position:absolute;inset:0;width:100vw;height:100vh}</style><canvas id=c></canvas><script type=module>
+import {makeBar} from './site/hdida/bar.js'; self.still=1;
+const B=await makeBar(document.querySelector('#c'),{base:'site/hdida/',seg:200}); self.B=B; B.size(innerWidth,innerHeight,1); const all=['p20','p25','p15','p10','p5'];
+self.plate=k=>{ B.S.stack=k==='base'?[]:[k]; B.S.floor=0; B.S.view={az:26,el:10,d:2.2,fov:15,x:.70,y:.225,sx:0,sy:0}; B.S.page.set('#d8b000'); B.place(); B.root.traverse(o=>{ if(o.isMesh) o.visible=false; }); if(k==='base'){ B.root.traverse(o=>{ if(o.isMesh) o.visible=true; }); B.near.p2.traverse(o=>o.visible=true); B.root.traverse(o=>{ if(o.isMesh&&!B.near.p2.getObjectById(o.id)) o.visible=false; }); B.near.p2.position.x=.70; } else { const p=B.near[k]; p.position.x=.70; p.traverse(o=>o.visible=true); } B.R.render(B.scene,B.cam); };
+self.stil=k=>{ const n=all.indexOf(k); B.S.stack=k==='base'?[]:all.slice(0,n+1); B.S.floor=1; B.S.view={az:42,el:9,d:5.7,fov:17,x:.18,y:.225,sx:0,sy:0}; B.S.page.set('#999'); B.root.traverse(o=>o.visible=true); B.draw(); };
+self.ok=1;</script>

@@ -129,3 +129,15 @@ Lessons of 29 December 2026 (Layl Abyad, number 7): everything in `layl/`
 - Coloured light on the ground (`light.py`, `groundmap.py`, `poster.py`): the sun is traced through the bottle in numpy in one minute, the result is the light of the ground in Blender. Without this Cycles needs hours for the same light.
 - Google Maps was not among the tools of this run. Shops came from a directory of Oran found with a web search.
 
+
+Lessons of 29 December 2026 (Hdida, number 6): everything in `hdida/`
+- `sites/hdida/bar.js` is a whole barbell without a model file: profiles turned on a lathe (`lathe`, `smooth` makes the round edges), faces with our own lettering from `tex.py` (numpy: colour, relief, roughness, chalk in the corners), a dark seam where two plates touch, the shade of the ground worked out for a cylinder, chalk dust, a bar that bends. The same way works for wheels, pots, watches, lamps, bottles. 2.7 MB with all pictures.
+- Steel: black cards beside the bright lamps in the studio (`studio`), a little `anisotropy`, and `envMap` on the material itself, so that metal can be brighter than the rest. Without the black cards it looks like plastic.
+- The page is loaded like the bar: one `.slab` of colour for each plate, the new one slides in at the moment the plate lands and brings its own number with it. The type gains weight with the bar (Anybody, `wght` and `wdth` fitted to the width of the page).
+- The scroll is the lift: the pinned part is as long as the bar is heavy, and the bar follows late. No gesture fights with the scroll of the phone.
+- Springs in fixed small steps (`tick` cuts the time into 1/90 s). With one step for each picture a slow phone made them explode and the page went blank. The still mode did not show it, only the live test did.
+- Many small meshes cost more than triangles: ten bolts for each plate as one mesh brought the page from 105 to 63 ms for each picture.
+- Dark shots: `dark.js` has the lens as a disc. When the camera moves by `a`, the window of the picture moves by `-a*P/d` in x and `+a*P/d` in y. With the wrong sign everything is doubled: look at one full frame, not only at the small sheet.
+- `film.js`: the page in the phone and the big bar behind it get the same calls on the same clock, so they stay in step. `run.py page f0 f1 dir port` renders any page with `frame(t, i, n)` and `moments(t)`. Start two at the same time.
+- `film2.js` puts a phone with a drawn page (`page2.html`, one picture for each part) into the 3D scene, cut off at the floor with a clipping plane.
+- `mixr.py`: iron, rubber, dial, breath, strain and the three lamps of a good lift, all made from scratch.

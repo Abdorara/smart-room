@@ -108,7 +108,7 @@ const mouse = { x: 0, on: 0 }, turn = { x: 0, v: 0, to: 0, drag: null }; let azS
 function lift(dt, snap) { // the finger moves the page, the bar follows, and a heavy bar follows late
   const p = cl(scrollY/Math.max(1, Lpx)), n = kg(); const k = calm || snap ? 1 : 1-Math.exp(-dt*(15/(1+(n-20)/70))); const was = pd; pd += (p-pd)*k; if (Math.abs(p-pd) < .0004) pd = p; const v = (pd-was)/Math.max(dt, .001); 
   if (B) { S.lift = ss(0, 1, pd)*.25+pd*.75; S.lock = ss(0, .10, pd); S.tremble = pd > .08 && pd < .999 ? cl(Math.abs(p-pd)*9+Math.abs(v)*.5)*(n-20)/150 : S.tremble*Math.exp(-dt*9); if (S.tremble < .004) S.tremble = 0; if (was > .13 && pd <= .13 && v < -.35 && !calm) B.thud(cl(-v*.5, .3, 1.3)); }
-  const a = ss(.05, .30, pd); desk.style.opacity = 1-a; desk.style.transform = `translateY(${a*H*.22}px)`; desk.style.visibility = a > .99 ? 'hidden' : ''; if (B) { S.rackShow = 1-a; for (const q of IDS) R[q].y1 = a*H*.30; }
+  const a = ss(.05, .30, pd); desk.style.opacity = 1-a; desk.style.transform = `translateY(${a*H*.22}px)`; desk.style.visibility = a > .99 ? 'hidden' : ''; if (B) { S.rackShow = 1-a; for (const q of IDS) R[q].y1 = a*H*.22; }
   const c = ss(.34, .93, pd); card.style.visibility = c > .01 ? 'visible' : 'hidden'; card.style.transform = `translateY(${((1-c)*105).toFixed(2)}%)`; off.style.visibility = pd > .02 ? 'hidden' : '';
   if (pd > .975 && !done) { done = true; goodAt = now; } if (pd < .93 && done) { done = false; $$('.lights i').forEach(i => i.classList.remove('on')); } if (done) $$('.lights i').forEach((i, q) => i.classList.toggle('on', calm || now-goodAt > .10+q*.13)); lastV = v; return Math.abs(pd-was) > 1e-5 || S?.tremble > 0 || (done && now-goodAt < .7);
 }
