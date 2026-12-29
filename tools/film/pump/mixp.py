@@ -18,9 +18,14 @@ def flow(d,a,z): # liquid in a thin channel, its tone goes from a to z
     t=T(d); f=a*(z/a)**(t/d); x=nz(d); n=24; o=np.zeros(len(t)); seg=len(t)//n+1
     for i in range(n): c=f[min(i*seg+seg//2,len(f)-1)]; w=np.zeros(len(t)); w0=np.clip(1-np.abs((np.arange(len(t))-(i+.5)*seg)/seg),0,1); o+=bp(x,c*.7,min(c*1.5,20000))*w0
     return o*(.75+.25*np.sin(2*np.pi*(7+9*t/d)*t))
-# press: a soft body, the spring gets tighter
-b.add(boom(1.4),0,.34); b.add(head(),.02,.55); b.add(coil(2.2),.1,.20,.15); b.add(flow(2.2,240,330)*np.sin(np.pi*T(2.2)/2.2),.1,.16)
-b.add(whoosh(.9),2.0,.24,-.2)
+# two quick real strokes (down -.10..24, up .38...92 | down 1.06..1.38, up 1.50..2.06), each with its mist
+b.add(boom(1.2),0,.36)
+for s,o in ((-.02,0),(1.10,.06)):
+    s0=max(0,s); b.add(head(),s0,.62); b.add(coil(.26),s0+.02,.24,.15); b.add(psst(.30),s0+.05,.72,.12+o); b.add(thunk(170,.12),s0+.27,.42)
+    b.add(whoosh(.5),s0+.42,.14,-.2); b.add(flow(.5,300,520)*np.sin(np.pi*T(.5)/.5),s0+.42,.12); b.add(head(),s0+.93,.30,.05)
+b.add(steel(.7),.985,.34,.05)
+# the slow stroke starts
+b.add(coil(.95),2.12,.17,.15); b.add(whoosh(.9),2.0,.24,-.2)
 # the ball falls and shuts
 b.add(steel(),2.95,.62,.05); b.add(boom(1.),2.95,.42)
 for s,g in ((3.115,.30),(3.24,.15),(3.32,.08)): b.add(steel(g),s,.6,.05)

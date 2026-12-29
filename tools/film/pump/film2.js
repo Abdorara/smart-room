@@ -17,7 +17,7 @@ function web(t){ // everything that happens in the shop, always in steps of a si
 const mk=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*k))})`;
 function ball(){ const p=L.E.proj([0,-.005,0]), H=844; return [p[0]*H, (1-p[1])*H, .392*L.E.S.bs*H]; } // middle and radius of the ball in the page
 function headP(){ const S=L.E.S, a=L.E.proj([0,.801,0]), H=844; return [a[0]*H,(1-a[1])*H,.278*S.bs*H]; } // middle and height of the spray head in the page
-const HB=PU.headBox(0);
+const HB=PU.headBox(-.5);
 self.frame=async(t,n=8)=>{ for(const [s,a,b] of T){ const e=$(s), k=ss(a,a+.16,t)*(1-ss(b-.12,b,t)); e.style.opacity=s==='#t0'?(t<2.4?1-ss(2.22,2.35,t):ss(15.2,15.42,t)):k; e.style.transform=`translateY(${(1-ss(a,a+.32,t))*(s==='#t0'?0:26)}px)`; }
   const f=$('#f'), tap=$('#tap'), ln=$('#ln'), pump=t<8.42, back=t>15.0; f.style.visibility=pump||back?'visible':'hidden'; dev.style.visibility=t<P0?'hidden':'visible'; ln.style.opacity=0;
   if(pump) PU.render(t,t>6.1?n+4:n); if(back){ PU.render(t-LEN,n); const w=1080*(1-ss(15.02,15.40,t)); f.style.clipPath=`inset(0 0 0 ${w}px)`; ln.style.left=w+'px'; ln.style.opacity=t<15.42?1:0; } else f.style.clipPath='none';
