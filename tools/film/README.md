@@ -141,3 +141,4 @@ Lessons of 29 December 2026 (Hdida, number 6): everything in `hdida/`
 - `film.js`: the page in the phone and the big bar behind it get the same calls on the same clock, so they stay in step. `run.py page f0 f1 dir port` renders any page with `frame(t, i, n)` and `moments(t)`. Start two at the same time.
 - `film2.js` puts a phone with a drawn page (`page2.html`, one picture for each part) into the 3D scene, cut off at the floor with a clipping plane.
 - `mixr.py`: iron, rubber, dial, breath, strain and the three lamps of a good lift, all made from scratch.
+- `web.py` films the whole website on a computer screen (`python3 film/web.py sheet 0,1,2`, then `run 0 720 frw 8341` and `run 720 1440 frw 8342` at the same time, about 12 minutes). The stops of the scroll are worked out after the last plate is on, because the height of the page changes with the weight: when a second process starts in the middle, let it play up to its first picture before it asks for a stop.
