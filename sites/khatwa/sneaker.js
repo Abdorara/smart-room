@@ -19,7 +19,7 @@ const OPEN = {
 const WHEN = { outsole:0, midsole:.05, insole:.09, collar:.13, vamp:.17, quarter:.20, tongue:.24, sideL:.28, sideR:.28, toe:.33, heel:.36, eyestay:.40, laces:.46 };
 const cl = (x,a=0,b=1) => Math.min(b, Math.max(a, x)), mix = (a,b,k) => a+(b-a)*k;
 export async function makeSneaker(THREE, canvas, opt = {}) {
-  const still = opt.still, base = opt.base || '', { phone, shadows } = opt.light || {};
+  const still = opt.still, base = opt.base || '', { phone, weak, shadows } = opt.light || {};
   const R = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance', preserveDrawingBuffer:!!still });
   R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.setClearColor(0,0);
   const [head, bin, leather, mesh, braid] = await Promise.all([fetch(base+'sneaker.json').then(r => r.json()), fetch(base+'sneaker.bin').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }), ...['leather','mesh','braid'].map(n => new THREE.TextureLoader().loadAsync(base+n+'.webp'))]);
@@ -30,7 +30,7 @@ export async function makeSneaker(THREE, canvas, opt = {}) {
     s.background = new THREE.Color(.46,.47,.50); box(9,6,-5,8,4,4.2); box(3,9,9,2,3,2.6); box(10,3,0,5,-9,2.2); box(14,14,0,-9,0,.34); const g = new THREE.PMREMGenerator(R); scene.environment = g.fromScene(s,.04).texture; g.dispose(); }
   scene.environmentIntensity = .50;
   const key = new THREE.DirectionalLight('#fffaf2', 2.35), hemi = new THREE.HemisphereLight('#ffffff', '#1430ff', .62), rim = new THREE.DirectionalLight('#ffffff', .7); key.position.set(-4.2,7.5,6); rim.position.set(6,3,-5); scene.add(key, key.target, hemi, rim);
-  key.castShadow = true; const px = opt.phone ? 1024 : 2048; key.shadow.mapSize.set(px,px); key.shadow.bias = -.0006; key.shadow.normalBias = .018; key.shadow.radius = 4; Object.assign(key.shadow.camera, { left:-3, right:3, top:3, bottom:-3, near:1, far:20 }); key.shadow.camera.updateProjectionMatrix(); const shade = phone ? shadows(THREE, R, key, 1024) : null;
+  key.castShadow = true; const px = weak ? 1024 : 2048; key.shadow.mapSize.set(px,px); key.shadow.bias = -.0006; key.shadow.normalBias = .018; key.shadow.radius = 4; Object.assign(key.shadow.camera, { left:-3, right:3, top:3, bottom:-3, near:1, far:20 }); key.shadow.camera.updateProjectionMatrix(); const shade = phone ? shadows(THREE, R, key, 1024, 2) : null;
   // ---- materials: the grain is laid on from three sides, the new colour spreads from the point that was touched
   const U = { open:{ value:0 } }, colour = {}, mats = {};
   for (const p of PARTS) colour[p] = { a:{ value:new THREE.Color('#f4f4f1') }, b:{ value:new THREE.Color('#f4f4f1') }, o:{ value:new THREE.Vector3() }, f:{ value:9 }, hex:'#f4f4f1' };

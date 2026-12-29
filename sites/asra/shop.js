@@ -131,7 +131,7 @@ function roll() { // the halves roll along their row as the page moves
 const flatEl = $('#flat'); let flatG = null;
 function size() {
   const w = pin.clientWidth, hh = pin.clientHeight; if (w === W && Math.abs(hh-H) < 2) return; W = w; H = hh; phone = W < 900; const keepRaw = raw; px = H*(phone ? .0040 : .0044); topS.style.height = H + TOP*px + 'px';
-  flatG = { L0:phone ? .705 : .845, L1:phone ? .40 : .46 }; if (glass) { glass.size(W, H, still ? (typeof still === 'number' ? still : 1) : beat ? beat.dpr : Math.min(devicePixelRatio||1, phone ? 1.75 : 1.6), still ? .5 : beat ? .28 : .4); rename('cut'); }
+  flatG = { L0:phone ? .705 : .845, L1:phone ? .40 : .46 }; if (glass) { glass.size(W, H, still ? (typeof still === 'number' ? still : 1) : beat ? beat.dpr : Math.min(devicePixelRatio||1, phone ? 1.75 : 1.6), still ? .5 : beat && light.weak ? .28 : .4); rename('cut'); }
   marks.forEach(i => i.style.top = (flatG.L0+(flatG.L1-flatG.L0)*i.dataset.m/1000)*H+'px'); if (keepRaw) goRaw(keepRaw); roll();
 }
 let first = 'en'; try { first = localStorage.getItem('asra') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs;

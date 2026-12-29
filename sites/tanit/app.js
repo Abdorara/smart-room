@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { phone, pace, lean } from './light.js';
+import { phone, weak, pace, lean } from './light.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
@@ -50,10 +50,10 @@ async function start() {
   const rim = new T.DirectionalLight('#cfe0ff', 0); rim.position.set(-4, 5, -7); scene.add(rim);
   const lampIn = new T.PointLight('#fff1e2', 0, 4, 1.4); lampIn.position.set(.1, 1.06, .62); spin.add(lampIn);
 
-  const size = phone ? 2710680 : 4163240, loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const size = weak ? 2710680 : 4163240, loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   let gltf;
   try {
-    const r = (await fetch(new URL(phone ? './car-phone.js' : './car-model.js', import.meta.url))).body.getReader(), parts = []; let got = 0;
+    const r = (await fetch(new URL(weak ? './car-phone.js' : './car-model.js', import.meta.url))).body.getReader(), parts = []; let got = 0;
     for (;;) { const { done, value } = await r.read(); if (done) break; parts.push(value); got += value.length; load.style.setProperty('--p', Math.min(100, got / size * 100)); }
     const text = await new Blob(parts).text(), bytes = Uint8Array.from(atob(text.slice(text.indexOf('"') + 1, text.lastIndexOf('"'))), c => c.charCodeAt(0));
     gltf = await loader.parseAsync(bytes.buffer, '');
@@ -63,7 +63,7 @@ async function start() {
 
   // Materials
   const mats = {}; model.traverse(o => { if (o.isMesh) { mats[o.material.name] = o.material; o.material.envMapIntensity = 1; } });
-  const glass = new T.MeshPhysicalMaterial({ color: '#0a0c0e', metalness: 0, roughness: .02, transparent: true, opacity: .42, clearcoat: 1, side: T.DoubleSide, depthWrite: false }); if (phone) glass.clearcoat = 0;
+  const glass = new T.MeshPhysicalMaterial({ color: '#0a0c0e', metalness: 0, roughness: .02, transparent: true, opacity: .42, clearcoat: 1, side: T.DoubleSide, depthWrite: false }); if (weak) glass.clearcoat = 0;
   const paint = mats['Paint 1 Carmine']; paint.clearcoat = 1; paint.clearcoatRoughness = .03; paint.normalScale.setScalar(.1);
   for (const n of ['Rim1', 'Rim2', 'Brake', 'Mirror', 'Hardware']) if (mats[n]) mats[n].emissiveIntensity = 0;
   if (mats.Brakelight) mats.Brakelight.emissive.set('#ff1408');

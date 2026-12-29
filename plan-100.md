@@ -11,9 +11,9 @@ Abdou asked for this plan on 27 December 2026. He sent three Instagram pieces th
 - Every number has two posts. The first is the website Reel in the form named in the table. The second is the piece in the column "Second post": an image or a carousel for odd numbers, a Reel for even numbers.
 - After publishing, change the state in the table here (`published`, with the date and the folder of the website) and in the sheet.
 
-## Light on a phone (added on 28 December 2026, Abdou asked for it)
+## Quick on a phone, and as good to look at as on the computer (28 and 29 December 2026, Abdou asked for both)
 
-He opens the websites on his phone, and they lagged there. Before a new website goes out it follows `tools/phone/README.md`: `light.js` in its folder, smaller pictures for the phone, and `tools/phone/measure.py` without an error. This is as important as the movement itself.
+He opens the websites on his phone. First they lagged there, then, after they had been made lighter, the quality of the pictures looked cheap: "the quality has to stay". So before a new website goes out it follows `tools/phone/README.md`: the newest `light.js` in its folder, full pictures and full materials for every phone that can carry them, sharp again as soon as the hand is away, and a look at a detail on the phone beside the same detail on the computer. This is as important as the movement itself.
 
 ## Every piece has to bring clients (added on 28 December 2026 at 18:20, Abdou asked for it)
 

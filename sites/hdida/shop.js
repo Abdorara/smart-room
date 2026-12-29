@@ -1,5 +1,5 @@
 import { makeBar, KG } from './bar.js';
-import { phone as touch, pace, shadows, lean, plain, upload } from './light.js';
+import { phone as touch, weak, pace, shadows, lean, plain, upload, finer } from './light.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, still = !!self.still, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { x = cl((x-a)/(b-a)); return x*x*(3-2*x); }, mix = (a, b, t) => a+(b-a)*t;
 const IDS = ['p5', 'p10', 'p15', 'p20', 'p25'], BASE = 2500, PRICE = { p20: 1000, p25: 3000, p15: 1200, p10: 800, p5: 400 }, MONTHS = { 1: 1, 3: .9, 12: .8 };
@@ -135,11 +135,11 @@ W = pin.clientWidth; H = pin.clientHeight; small = W < 900; geo = { numTop: 68 }
 const hash = () => location.hash.slice(1), first = L[hash()] ? hash() : L[saved.lang] ? saved.lang : 'en';
 async function boot() {
   await Promise.all(['900 40px Anybody', '700 20px Changa'].map(f => document.fonts.load(f, 'Hdida حديدة').catch(() => {}))); shown = price0 = monthly(); const fresh = !stack.length && !still && !calm; settle(); speak(first);
-  try { B = await makeBar($('#gl'), { size: touch ? '-p' : '', seg: touch ? 60 : still ? 160 : 112, aa: true, shadow: touch ? 1024 : 2048, onLand }); } catch (e) { B = null; console.warn('no 3D', e.message); root.classList.add('flat'); }
+  try { B = await makeBar($('#gl'), { size: touch ? '-p' : '', seg: weak ? 60 : still ? 160 : touch ? 96 : 112, aa: true, shadow: weak ? 1024 : 2048, aniso: !weak, onLand }); } catch (e) { B = null; console.warn('no 3D', e.message); root.classList.add('flat'); }
   if (B) { S = B.S; S.stack.push(...stack); stack.forEach(k => B.pl[k].on = true); S.rack = R; S.page.set(SKIN[stack[stack.length-1] || 'base'][0]);
-    if (!still) { beat = pace(d => { B.size(W, H, d); }, { cap: 1.5, rest: 2 }); if (!touch) beat = null; if (touch) { const lamp = B.key; B.shade = shadows(B.T, B.R, lamp, 1024); plain(B.scene); } } }
+    if (!still) { beat = pace(d => { B.size(W, H, d); }); if (!touch) beat = null; if (touch) { const lamp = B.key; B.shade = shadows(B.T, B.R, lamp, 1024); plain(B.scene); } } }
   size(); tick(0, true); paint(); $('#gl').addEventListener('webglcontextlost', () => { B = null; flat(); });
-  if (!still) { let prev = performance.now(); const loop = t => { const dt = Math.max(0, Math.min(.05, (t-prev)/1000)); prev = t; let live = 0; if (scrollY < Lpx+H*1.02 || flyers.length || (B && B.busy())) { live = tick(dt); if (kick) { live = 2; kick = 0; } if (beat ? beat.draw(t, live) : live) { if (B && B.shade) { B.place(); B.shade.look(B.scene, 1); } paint(); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop); if (B && touch) { const l = []; B.scene.traverse(o => o.material && [o.material.map, o.material.normalMap, o.material.roughnessMap].forEach(m => m && !l.includes(m) && l.push(m))); upload(B.R, l); }
+  if (!still) { let prev = performance.now(); const loop = t => { const dt = Math.max(0, Math.min(.05, (t-prev)/1000)); prev = t; let live = 0; if (scrollY < Lpx+H*1.02 || flyers.length || (B && B.busy())) { live = tick(dt); if (kick) { live = 2; kick = 0; } if (beat ? beat.draw(t, live) : live) { if (B && B.shade) { B.place(); B.shade.look(B.scene, 1); } paint(); } } requestAnimationFrame(loop); }; requestAnimationFrame(loop); if (B && touch) { const l = []; B.scene.traverse(o => o.material && [o.material.map, o.material.normalMap, o.material.roughnessMap].forEach(m => m && !l.includes(m) && l.push(m))); upload(B.R, l); finer(B.R, l.filter(m => /-p\.webp$/.test(m.name)).map(m => [m, m.name.replace('-p.webp', '.webp')]), () => { kick = 1; }); }
     if (fresh) setTimeout(() => { if (!touched && scrollY < 40) { if (B) { stack.push('p15'); B.add('p15'); change(); } else { stack.push('p15'); settle(); } } }, 700); }
 }
 /* ---------- fingers ---------- */

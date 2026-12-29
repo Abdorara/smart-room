@@ -55,7 +55,7 @@ export async function makeBar(canvas, { base = '', size = '', hi = false, seg = 
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(22, 1, .05, 30); const env = studio(R); scene.environment = env; scene.environmentIntensity = .50;
   const key = new T.DirectionalLight('#fff6ea', 2.5); key.castShadow = true; key.shadow.mapSize.set(shadow, shadow); key.shadow.bias = -.0004; key.shadow.normalBias = .0035; key.shadow.radius = 5; scene.add(key, key.target);
   const hemi = new T.HemisphereLight('#ffffff', '#ffcc00', .55); scene.add(hemi);
-  const load = (n, srgb) => new Promise(r => new T.TextureLoader().load(base+n, t => { t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); r(t); }, undefined, () => r(null)));
+  const load = (n, srgb) => new Promise(r => new T.TextureLoader().load(base+n, t => { t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.name = n; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); r(t); }, undefined, () => r(null)));
   const ids = ['p2', 'p20', 'p25', 'p15', 'p10', 'p5'], maps = {}; const [cap, knurl, grain, puff] = await Promise.all([load('cap.webp', 1), load('knurl.webp'), load('grain.webp'), load('puff.webp')]);
   await Promise.all(ids.map(async k => { const [c, n, r] = await Promise.all([load(`${k}-c${size}.webp`, 1), load(`${k}-n${size}.webp`), load(`${k}-r${size}.webp`)]); maps[k] = { c, n, r }; }));
   for (const t of [knurl, grain]) if (t) t.wrapS = t.wrapT = T.RepeatWrapping;

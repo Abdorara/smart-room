@@ -84,7 +84,7 @@ export function stage(canvas, { still = false } = {}) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: still }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.toneMapping = THREE.NoToneMapping; R.autoClear = false; R.setClearColor(0, 0);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 40), env = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
   const hemi = new THREE.HemisphereLight('#ffffff', '#e2bfa6', 1.34), key = new THREE.DirectionalLight('#fff4e4', 1.78), T = V3(0, 0, 0); key.position.copy(uni.key.value).multiplyScalar(5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -2.3, right: 2.3, top: 2.3, bottom: -2.3, near: .5, far: 10 }); key.shadow.bias = -.0006; key.shadow.normalBias = .012; key.shadow.radius = 5; scene.add(hemi, key, key.target);
-  if (phone) { shadows(THREE, R, key, 1024); R.shadowMap.autoUpdate = true; }
+  if (phone) { shadows(THREE, R, key, 1024, 2); R.shadowMap.autoUpdate = true; }
   const TL = new THREE.TextureLoader(), texs = {}, waits = [], tex = n => texs[n] || (texs[n] = (() => { let done; const p = new Promise(r => done = r); waits.push(p); const t = TL.load(`${self.BASE||'./'}${n}.webp`, () => done(), undefined, () => done()); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.ready = p; return t; })());
   const cut = tex('cut'); cut.wrapS = THREE.RepeatWrapping; cut.flipY = true;
   const depth = b => bendable(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), b);

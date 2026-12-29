@@ -1,6 +1,8 @@
 # python3 perf.py [root] site ... : what a phone has to do for each picture of the page
-import asyncio,sys,json; sys.path.insert(0,'/home/claude/work')
-from shot import *
+import asyncio,sys,json; sys.path.insert(0,sys.path[0])
+from shot import ARGS,serve
+from playwright.async_api import async_playwright
+import snap,re
 ROOT=sys.argv[1]; SITES=sys.argv[2:]; TAG=ROOT.rstrip('/').split('/')[-1]
 JS='''(()=>{const S=self.__p={f:[],cur:null,glmem:0,tex:0,maxpx:0};const px=(a)=>{const n=a.length;if(n>=9)return (a[3]||0)*(a[4]||0);const s=a[n-1];return s&&(s.width||s.videoWidth||0)*(s.height||0)||0};
 const GC=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,o){const g=GC.call(this,t,o);if(!g||g.__w||!/webgl/.test(t))return g;g.__w=1;S.gl=g;S.cv=this;S.o=o;let fb=null;const tri=(m,c)=>m===4?c/3:0;const w=(n,f)=>{const q=g[n];if(!q)return;g[n]=function(...a){f(a);return q.apply(g,a)}};
@@ -10,11 +12,11 @@ const R=requestAnimationFrame.bind(self);self.requestAnimationFrame=cb=>R(t=>{co
 self.__lt=[];try{new PerformanceObserver(l=>l.getEntries().forEach(e=>__lt.push(e.duration))).observe({entryTypes:['longtask']})}catch{}})()'''
 SUM='''()=>{const f=__p.f.splice(0),g=f.filter(k=>k.d),med=(a,k)=>{a=a.map(x=>x[k]).sort((x,y)=>x-y);return a.length?a[a.length>>1]:0},mx=(a,k)=>Math.max(0,...a.map(x=>x[k]));const c=__p.cv;return {raf:f.length,drawn:g.length,draws:med(g,'d'),shadow:med(g,'off'),ktri:Math.round(med(g,'t')/1e3),up:Math.round(med(g,'up')/1e3),upmax:Math.round(mx(g,'up')/1e3),kb:Math.round(med(g,'b')/1e3),js:+med(g,'js').toFixed(1),jsmax:+mx(f,'js').toFixed(0),gpu:Math.round(med(g,'gpu')),mpx:c?+(c.width*c.height/1e6).toFixed(2):0,texM:+(__p.tex/1e6).toFixed(1)}}'''
 async def main():
-    port=8800+hash(ROOT)%100; serve(ROOT,port)
+    port=8800+hash(ROOT)%100; serve(port,ROOT)
     async with async_playwright() as p:
         b=await p.chromium.launch(args=ARGS)
         for s in SITES:
-            c=await b.new_context(viewport=dict(width=390,height=844),device_scale_factor=3,has_touch=True,is_mobile=True); await cdn(c); await c.route('https://fonts.g*/**',lambda r:r.abort()); g=await c.new_page(); g.on('pageerror',lambda e:print('  ERR',str(e)[:160])); await g.add_init_script(JS)
+            c=await b.new_context(viewport=dict(width=390,height=844),device_scale_factor=3,has_touch=True,is_mobile=True); await c.route(re.compile('^https://'),snap.cdn);  g=await c.new_page(); g.on('pageerror',lambda e:print('  ERR',str(e)[:160])); await g.add_init_script(JS)
             await g.goto(f'http://127.0.0.1:{port}/{s}/index.html#en'); await g.wait_for_timeout(9000); await g.evaluate('__p.f.length=0;__p.init=1'); await g.wait_for_timeout(4000); idle=await g.evaluate(SUM); await g.screenshot(path=f'shot-{TAG}-{s}.png')
             cd=await c.new_cdp_session(g); H=await g.evaluate('document.documentElement.scrollHeight'); 
             await cd.send('Performance.enable'); M=lambda r:{m['name']:m['value'] for m in r['metrics']}; m0=M(await cd.send('Performance.getMetrics')); await g.evaluate('__p.f.length=0')

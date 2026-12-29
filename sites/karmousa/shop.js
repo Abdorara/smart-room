@@ -134,7 +134,7 @@ function size() {
   g = phone ? { lip:H*.585, top:H*.16, max:W/560, R:Math.max(430,W*1.05), step:15.5*Math.PI/180, ds:Math.min(92,W*.236), y0:H-178, u0:1 }
             : { lip:H*.735, top:H*.12, max:H/940, R:H*.62, step:18.4*Math.PI/180, ds:H*.156, u0:1 };
   if (!phone) g.cx = W + g.R - Math.max(150, W*.115);
-  const dpr = self.still ? (typeof self.still === 'number' ? self.still : 1) : Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1 : 1.5);
+  const dpr = self.still ? (typeof self.still === 'number' ? self.still : 1) : Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? ((navigator.deviceMemory || 8) <= 2 ? 1 : 2) : 1.5);
   cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); cv._k = dpr; if (gl) gl.viewport(0,0,cv.width,cv.height);
   wb.forEach(b => { b.style.width = b.style.height = g.ds + 'px'; const s = b.lastChild.style; if (phone) { s.left = '50%'; s.right = 'auto'; s.top = '102%'; s.transform = 'translateX(-50%)'; } else { const r = root.dir === 'rtl'; s.top = '50%'; s.transform = 'translateY(-50%)'; s.right = r ? 'auto' : 'calc(100% + 12px)'; s.left = r ? 'calc(100% + 12px)' : 'auto'; } });
   setName(nOld, melt ? melt.from : cur); if (melt) setName(nNew, cur); zoom.x = goal(); zoom.v = 0;

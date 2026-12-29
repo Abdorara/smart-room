@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { phone, pace, shadows } from './light.js';
+import { phone, weak, pace, shadows } from './light.js';
 // A bouquet in 3D made from photographs of real flowers: each photo is shaped into a dome, and the domes sit on a round cap inside folded paper.
 const cv = document.getElementById('gl'), box = cv.parentElement, pick = document.getElementById('pick'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const V = (x, y, z) => new THREE.Vector3(x, y, z), rnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
@@ -10,7 +10,7 @@ const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new Roo
 const sun = new THREE.DirectionalLight('#fff1dc', 1.5); sun.position.set(-3.2, 6.5, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = .03; Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 18 }); scene.add(sun); const shade = phone ? shadows(THREE, R, sun, 1024) : null;
 const fill = new THREE.DirectionalLight('#ffe3cf', .75); fill.position.set(5, -2.5, 6); scene.add(fill);
 const world = new THREE.Group(), turn = new THREE.Group(); world.add(turn); scene.add(world); turn.rotation.order = 'XYZ';
-const load = new THREE.TextureLoader(), tex = u => { const t = load.load(u, () => kick()); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = phone ? 2 : 8; return t; };
+const load = new THREE.TextureLoader(), tex = u => { const t = load.load(u, () => kick()); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = weak ? 2 : 8; return t; };
 
 const SKIN = { pink: ['#0f4d3a', '#fff', '#f7b8c4', 1.04], garden: ['#0f4d3a', '#fff', '#ee7d6c', 1.08], orange: ['#5a1230', '#fff', '#f59a1c', .98], red: ['#f6b3c0', '#40071a', '#b3101c', 1.04], white: ['#1c5f8a', '#fff', '#f5f1e4', .98] };
 const flowerGeo = (() => { const g = new THREE.PlaneGeometry(1, 1, 30, 30), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), r = Math.min(1.42, Math.hypot(x, y) * 2), a = Math.atan2(y, x); p.setZ(i, .34 * Math.cos(Math.min(r, 1.2) * 1.32) - .07 * Math.exp(-r * r * 26) + .022 * Math.sin(a * 5 + 1) * r * r); } g.computeVertexNormals(); return g; })();
