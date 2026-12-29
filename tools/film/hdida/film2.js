@@ -15,8 +15,8 @@ const gl = new T.Mesh(sg, new T.MeshPhysicalMaterial({ color: '#000', roughness:
 const slot = new T.Mesh(new T.PlaneGeometry(PW+.075, .115), new T.MeshBasicMaterial({ color: '#08080a' })); slot.rotation.x = -Math.PI/2; slot.position.y = .0012; F.scene.add(slot); const lip = new T.Mesh(new T.PlaneGeometry(PW+.115, .155), new T.MeshStandardMaterial({ color: '#4a4c50', metalness: 1, roughness: .4, envMap: env })); lip.rotation.x = -Math.PI/2; lip.position.y = .0008; F.scene.add(lip);
 const HIT = [2, 3, 4, 5, 6], HT = [.72, .92, 1.10, 1.26, 1.40], PUSH = 8, OUT = 11.12;
 const herm = (a, b, va, vb, d, u) => { const u2 = u*u, u3 = u2*u; return (2*u3-3*u2+1)*a+(u3-2*u2+u)*va*d+(-2*u3+3*u2)*b+(u3-u2)*vb*d; };
-function goal(t) { // how high the phone stands; the spring does the rest
-  if (t >= 11.2) return herm(PH, .95, 0, -.44, .8, (t-11.2)/.8); if (t < 2) return .95-.46*(1-Math.pow(1-t/2, 1.9)); if (t < PUSH) { if (t > 6.5) return HT[4]-.02+.115*ss(6.5, 7.45, t)-.045*ss(7.5, 7.95, t); const i = Math.floor(t)-2, u = t-HIT[i]; return HT[i]-.035*ss(.4, 1, u); } // the last centimetres are the hardest return PH; }
+function goal(t) { // how high the phone stands; the spring does the rest. The last centimetres are the hardest
+  if (t >= 11.2) return herm(PH, .95, 0, -.44, .8, (t-11.2)/.8); if (t < 2) return .95-.46*(1-Math.pow(1-t/2, 1.9)); if (t < PUSH) { if (t > 6.5) return HT[4]-.02+.115*ss(6.5, 7.45, t)-.045*ss(7.5, 7.95, t); const i = Math.floor(t)-2, u = t-HIT[i]; return HT[i]-.035*ss(.4, 1, u); } return PH; }
 let c = null; const st = { h: .95, v: -.44, b: 0, bv: 0, s: 0, sv: 0 }; const wall = [], wd = (col, x) => { const e = document.createElement('div'); e.style.background = col; $('#wall').append(e); wall.push({ e, x, t: 0, in: x === 0, v: 0 }); }; wd('#ffcc00', 0); let did = {};
 function run(t) { if (c === null) c = 0; while (c < t-1e-6) { const d = 1/240; const g = goal(c), free = c < 2 || c >= 11.2;
     if (free) { const k = goal(Math.min(c+d, 11.9999)); st.v = c+d < 12 ? (k-g)/d : st.v; st.h = c+d >= 2 && c < 2 ? st.h : k; } else { st.v += ((g-st.h)*(c >= PUSH ? 900 : 620)-st.v*(c >= PUSH ? 26 : 24))*d; st.h += st.v*d; }

@@ -141,8 +141,9 @@ export async function makeBar(canvas, { base = '', size = '', hi = false, seg = 
 
   /* where a point of the page lies in the room */
   const v3 = new T.Vector3(), qF = new T.Quaternion(), mL = new T.Matrix4(), I = new T.Quaternion(), ax = new T.Vector3(1, 0, 0), qs = new T.Quaternion();
-  function spotOf(k, out) { const r = S.rack[k]; if (!r) return null; const d = .9; v3.set(r.x/S.W*2-1, 1-r.y/S.H*2, .5).unproject(cam).sub(cam.position).normalize(); const f = cam.getWorldDirection(new T.Vector3()); v3.multiplyScalar(d/v3.dot(f)); out.pos.copy(cam.position).add(v3).sub(root.position); const vis = 2*d*Math.tan(cam.fov*Math.PI/360)/S.H; out.s = r.d*vis/(2*(k === 'p5' ? .160 : R0)); // the disc looks at the viewer, a little from the side
-    mL.lookAt(cam.position, new T.Vector3().copy(cam.position).add(v3), cam.up); out.q.setFromRotationMatrix(mL).multiply(qF.setFromAxisAngle(new T.Vector3(0, 1, 0), -Math.PI/2+.0)).multiply(qs.setFromAxisAngle(new T.Vector3(0, 1, 0), r.yaw ?? .42)); return out; }
+  function spotOf(k, out) { // the bar may bend, the rack stands still
+     const r = S.rack[k]; if (!r) return null; const d = .9; v3.set(r.x/S.W*2-1, 1-r.y/S.H*2, .5).unproject(cam).sub(cam.position).normalize(); const f = cam.getWorldDirection(new T.Vector3()); v3.multiplyScalar(d/v3.dot(f)); ends[0].updateWorldMatrix(true, false); ends[0].worldToLocal(out.pos.copy(cam.position).add(v3)); const vis = 2*d*Math.tan(cam.fov*Math.PI/360)/S.H; out.s = r.d*vis/(2*(k === 'p5' ? .160 : R0)); // the disc looks at the viewer, a little from the side
+    mL.lookAt(cam.position, new T.Vector3().copy(cam.position).add(v3), cam.up); out.q.setFromRotationMatrix(mL).multiply(qF.setFromAxisAngle(new T.Vector3(0, 1, 0), -Math.PI/2+.0)).multiply(qs.setFromAxisAngle(new T.Vector3(0, 1, 0), r.yaw ?? .42)).premultiply(ends[0].getWorldQuaternion(qs).invert()); return out; }
   const sp = { pos: new T.Vector3(), q: new T.Quaternion(), s: 1 }, P1 = new T.Vector3(), eIn = t => t*t*t, eOut = t => 1-Math.pow(1-t, 3), eIO = t => t < .5 ? 4*t*t*t : 1-Math.pow(-2*t+2, 3)/2;
   function placePlates() {
     for (const k of ids) { const p = pl[k], n = near[k], f = far[k], tr = p.tr; n.visible = f.visible = true; let fx = 0, fy = 0, fz = 0;

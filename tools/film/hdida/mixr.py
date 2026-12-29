@@ -30,13 +30,13 @@ b.add(breath(.66),7.18,.42)
 slam(8.0,1.15,392,2); b.add(boom(),8.0,.8)
 b.add(whoosh(.75),9.1,.34,-.2); b.add(strain(1.0,60),8.98,.34)
 for q,s in ((0,10.17),(1,10.30),(2,10.43)): b.add(ding((1046.5,1318.5,1568)[q]),s,.20,(-.3,0,.3)[q])
-b.add(whoosh(.36,True),10.88,.30); slam(11.2,1.0,300,5); b.add(boom(1.4),11.2,.5); b.add(rubber(.5),11.37,.5); b.add(iron(300,.8,.2,.4,6),11.37,.15); b.add(rubber(.3),11.47,.35)
+b.add(whoosh(.36,True),10.88,.30); slam(11.35,1.0,300,5); b.add(boom(1.4),11.35,.5); b.add(rubber(.4),11.52,.4); b.add(iron(300,.8,.2,.4,6),11.52,.12)
 for h,f,g in ((12.0,436,.95),(12.8,474,1.0)): b.add(click(),h-.49,.55); b.add(whoosh(.46),h-.47,.30,.3); slam(h,g,f,int(h*10))
 b.add(strain(1.5,56),13.25,.42); b.add(whoosh(1.2),13.4,.22)
 b.add(ding(1046.5),15.10,.18,-.3); b.add(ding(1318.5),15.23,.18); b.add(ding(1568),15.36,.16,.3)
 b.add(thunk(150,.3),15.46,.9); b.add(dial(),15.46,.6)                            # the light goes out
 m=rd(sys.argv[1]); y=np.zeros((N,2)); i0=8*SR; k=min(len(m),N-i0); y[i0:i0+k]=m[:k]; off=int(15.46*SR); y[off:off+900]*=np.linspace(1,0,900)[:,None]; y[off+900:]=0
 g=np.ones(N)
-for h in (8.0,11.2,12.0,12.8): t=np.arange(int(.32*SR)); g[int(h*SR)+t]*=1-.42*np.exp(-t/SR/.10)
+for h in (8.0,11.35,12.0,12.8): t=np.arange(int(.32*SR)); g[int(h*SR)+t]*=1-.42*np.exp(-t/SR/.10)
 dk=np.ones(N); dk[:int(7.9*SR)]=.60; a=int(15.5*SR); dk[a:]=np.linspace(1,.60,N-a); y=y*g[:,None]*.86+b.o*dk[:,None]*.55; e=np.ones(N); a0,a1=int(7.86*SR),int(7.995*SR); e[a0:a1]=.01; e[a0-700:a0]=np.linspace(1,.01,700); y*=e[:,None]
 print(B.master(np.tanh(y*1.15)/1.15,sys.argv[2]))
