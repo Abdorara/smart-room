@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Layl Abyad, a perfume for every hour of the night</title>
+<meta name="description" content="Press the bottle and the mist writes the name of the perfume. Five scents, one for each hour of the night. Try them small, then order on WhatsApp.">
+<meta property="og:title" content="Layl Abyad, a perfume for every hour of the night">
+<meta property="og:description" content="Press the bottle and the mist writes the name of the perfume. Five scents, one for each hour of the night. Try them small, then order on WhatsApp.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/layl-abyad-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/layl-abyad">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f0429">
+<link rel="preload" href="fonts/grenze.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#night" data-t="skip">Skip the bottle</a>
+<main>
+<section id="top" aria-labelledby="h1">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="flat" hidden aria-hidden="true"><b></b><img alt="" width="720" height="960"></div>
+  <header>
+    <a class="logo" href="#top" data-t="logo">Layl Abyad</a>
+    <nav><a href="#night" data-t="n1">The night</a><a href="#try" data-t="n2">Try five</a><a href="#visit" data-t="n3">Find us</a></nav>
+    <a class="bag" href="#order"><span data-t="bag">Bag</span> <b id="count">0</b></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+  </header>
+  <h1 id="h1" class="vh" data-t="h1">Layl Abyad, a perfume for every hour of the night</h1>
+  <button type="button" id="pump"><span class="vh" data-t="pump">Spray the perfume</span></button>
+  <p id="hint" data-t="hint">Press the bottle</p>
+  <div id="desk">
+    <div id="hours" role="radiogroup" data-a="hours" aria-label="Hour of the night"></div>
+    <div id="what"><h2 id="name"></h2><p id="notes"></p></div>
+    <div id="buy">
+      <div class="sizes" role="group" data-a="sizes" aria-label="Size"><button type="button" data-ml="30"></button><button type="button" data-ml="50"></button><button type="button" data-ml="100"></button></div>
+      <b id="price"></b>
+      <button type="button" id="keep" data-t="keep">Add to bag</button>
+      <a class="go" id="go" href="#order" target="_blank" rel="noopener" data-t="order">Order on WhatsApp</a>
+    </div>
+  </div>
+  <div id="say" class="vh" aria-live="polite"></div>
+</section>
+<section id="night" aria-labelledby="h2n"><h2 id="h2n" class="vh" data-t="n1">The night</h2></section>
+<section id="try">
+  <div class="five" aria-hidden="true"></div>
+  <div class="say">
+    <h2 data-t="t0">You cannot smell a website.</h2>
+    <p data-t="t1">So start small. Five bottles of 5 ml, one for each hour. Wear each one for a whole evening. When you know which one is yours, the price of the box comes off your first big bottle.</p>
+    <p class="r"><b id="fiveprice"></b><button type="button" class="go" id="five" data-t="t2">Add the five to the bag</button></p>
+  </div>
+</section>
+<section id="order">
+  <h2 data-t="o0">Your bag</h2>
+  <div id="items"></div>
+  <p class="sum"><span data-t="o1">Total</span><b id="total"></b></p>
+  <a class="go" id="go2" href="#top"></a>
+  <p class="small" data-t="o2">Delivery anywhere in Algeria in 2 to 4 days. You pay when it arrives.</p>
+</section>
+<section id="visit">
+  <h2 data-t="v0">We open when the day ends.</h2>
+  <dl>
+    <div><dt data-t="v1">Every day</dt><dd dir="ltr">16:00 – 01:00</dd></div>
+    <div><dt data-t="v2">Where</dt><dd data-t="v3">Seafront, Mostaganem</dd></div>
+    <div><dt data-t="v4">Come and smell them</dt><dd data-t="v5">Paper strips are free, and so is the tea</dd></div>
+  </dl>
+  <p class="foot"><span data-t="f0">Concept website by Abdenour Ralmia. Layl Abyad is an invented shop.</span> <span data-t="f1">Photos: Adobe Stock.</span></p>
+</section>
+</main>
+<script type="module" src="shop.js"></script>
+</body>
+</html>
