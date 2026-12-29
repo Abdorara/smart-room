@@ -153,3 +153,14 @@ Lessons of 29 December 2026 (Lamaa, number 8): `tools/car/` and `lamaa/`
 - A lamp behind the wall of the studio gives a black channel and no error. Look at the 99% values that `pack.py` prints.
 - Film: `film.js` (three close shots with the shader of the site), `page8.js` and `cap8.py` (the site itself), `comp8.py` (laptop, and the way out of the headlight: the round lamp keeps its place and size through the cut), `final8.py` (words, sand, colour), `mix8.py`. `run.py page t0 t1 dir port 0,1,2` writes stills.
 - `beats.py funk` and `beats.py rai` are new.
+
+
+Lessons of 29 December 2026, evening (`pump/`, the first Reel that explains a mechanism and falls into the website; number 7)
+- The rule is in `plan-100.md`, "First show how the real thing works, then fall into the website". One film, two contexts: `pump.js` (three.js) draws the mechanism on a canvas with a clear background, the real website stands behind it in a frame. The hole of the nozzle has nothing behind it, so the page is seen through it and flying through the hole is the join. At the end a line of light cuts the bottle of the website open, and the first picture is there again (`headBox` gives the place and the size of the spray head, the page is moved until its own head covers it).
+- Cut models: `turn(outline)` turns an outline in millimetres by half a circle (rounded corners with their own normals), `cut(outline)` closes both halves with a thin plate with round edges and the marks of a saw (bump). Without the round edges and the marks it looks like a drawing. Every part has its own strong colour, metal and glass stay real. For the next mechanisms (hub, watch, chair, mill) only the outlines and the movements change.
+- Everything moves by one value (`press(t)`), the parts follow by contact: spring, piston, windows of the stem, level of the liquid. Check the order against how it really works before building.
+- Orange turns into salmon pink when it is too bright: darker colour (`#d88e00`), less glow of its own.
+- The swirl: waves are made in the shader from angle and logarithm of the radius, so they turn and run inwards without end.
+- `python3 film2.py sheet 0,3,5.4 7 1` for stills, `run 0 468 fr 7 8721` for the film (about 45 minutes with one process; the pump takes 5 to 9 s a picture, the website 2). `mixp.py`: steel ball, spring, liquid that climbs, swirl from left to right, all from scratch; the music is `valse.py 15.6 val.wav --form MMMMMMCAAAAAD --seed 7 --tune 1`.
+- Put `sites/layl-abyad`, the two room pictures of `layl/` and the AR mark beside these files in one folder `site/`.
+
