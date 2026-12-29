@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lamaa, wipe the car and book the wash</title>
+<meta name="description" content="A dusty car fills the screen. Wipe what you want washed with your finger, pay for that, and book the hour on WhatsApp.">
+<meta property="og:title" content="Lamaa, wipe the car and book the wash">
+<meta property="og:description" content="A dusty car fills the screen. Wipe what you want washed with your finger, pay for that, and book the hour on WhatsApp.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/lamaa-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/lamaa">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a55d6">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#book" data-t="skip">Skip the car</a>
+<main>
+<section id="top" aria-labelledby="h1">
+  <div id="pin">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <header>
+      <a class="logo" href="#top" data-t="name">Lamaa</a>
+      <nav><a href="#book" data-t="n1">Book</a><a href="#write" data-t="n2">Write on it</a><a href="#how" data-t="n3">How we wash</a><a href="#visit" data-t="n4">Find us</a></nav>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+    </header>
+    <h1 id="h1" class="vh" data-t="h1">Lamaa, a hand car wash where you wipe what you want washed</h1>
+    <div id="cols" class="cols" role="group" data-a="cols" aria-label="Colour of your car"></div>
+    <div id="dock">
+      <div id="sum"><p id="line" data-t="line">Wipe what you want washed.</p><p class="tot"><b id="price"></b><span id="mins"></span></p></div>
+      <div id="parts" role="group" data-a="parts" aria-label="What we wash"></div>
+      <div id="acts"><button type="button" id="all" class="ghost"></button><a class="go" id="go" href="#book" data-t="go1">Choose the hour</a></div>
+    </div>
+    <div id="say" class="vh" aria-live="polite"></div>
+  </div>
+</section>
+<section id="book" aria-labelledby="hb">
+  <h2 id="hb" data-t="b0">When do you come?</h2>
+  <div class="cols2">
+    <div>
+      <h3 data-t="b1">What we wash</h3>
+      <div id="rows"></div>
+      <h3 data-t="b2">How big it is</h3>
+      <div id="size" class="pick" role="group" data-a="size" aria-label="Size of the car"></div>
+      <h3 data-t="b3">Its colour, so we know you when you drive in</h3>
+      <div id="cols2_" class="cols flat" role="group" data-a="cols" aria-label="Colour of your car"></div>
+    </div>
+    <div>
+      <h3 data-t="b4">The day</h3>
+      <div id="days" class="pick" role="group" data-a="days" aria-label="Day"></div>
+      <h3 data-t="b5">The hour</h3>
+      <div id="hours" class="hours" role="group" data-a="hours" aria-label="Hour"></div>
+      <div class="bill"><b id="price2"></b><span id="mins2"></span><p id="bill"></p><a class="go big" id="wa" target="_blank" rel="noopener" href="#book" data-t="b6">Book on WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+<section id="write" aria-labelledby="hw">
+  <canvas id="gl2" aria-hidden="true"></canvas>
+  <div id="pane" role="img" aria-label=""></div>
+  <div class="over"><h2 id="hw" data-t="w0">Everybody does it.</h2><p data-t="w1">Write on the back window with your finger. Then we wash it off.</p></div>
+  <div class="tools"><button type="button" id="keep" class="go" data-t="w2">Keep the picture</button><button type="button" id="rain" class="ghost" data-t="w3">Dust it again</button></div>
+</section>
+<section id="how" aria-labelledby="hh">
+  <figure><img src="foam.webp" srcset="foam-p.webp 900w, foam.webp 1800w" sizes="(min-width:900px) 50vw, 100vw" width="1800" height="1400" loading="lazy" data-alt="foam" alt="A hand in a wash mitt moves through the foam on a car"></figure>
+  <div>
+    <h2 id="hh" data-t="h0">Forty minutes, two buckets.</h2>
+    <ol id="steps"></ol>
+  </div>
+</section>
+<section id="visit" aria-labelledby="hv">
+  <h2 id="hv" data-t="v0">On the way back from the beach.</h2>
+  <dl>
+    <div><dt data-t="v1">Saturday to Thursday</dt><dd dir="ltr">08:00 – 19:00</dd></div>
+    <div><dt data-t="v2">Friday</dt><dd dir="ltr">14:30 – 19:00</dd></div>
+    <div><dt data-t="v3">Where</dt><dd data-t="v4">Beach road, Mostaganem</dd></div>
+    <div><dt data-t="v5">While you wait</dt><dd data-t="v6">Shade, a chair and coffee</dd></div>
+  </dl>
+  <p class="foot"><span data-t="z0">Concept website by Abdenour Ralmia. Lamaa is an invented car wash, and the car is our own design.</span> <span data-t="z1">Photo: Adobe Stock.</span></p>
+</section>
+</main>
+<script type="module" src="shop.js"></script>
+</body>
+</html>
