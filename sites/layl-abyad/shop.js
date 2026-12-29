@@ -115,7 +115,7 @@ function paint(sharp) { place(); E.draw(sharp); }
 let first = 'en'; try { first = localStorage.getItem('layl-lang') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs;
 const fonts = Promise.all([document.fonts.load('640 100px Grenze','Samar'), document.fonts.load('500 100px Marhey','سمر').catch(() => 0)]);
 const ready = fonts.then(async () => {
-  const light = await import('./light.js').catch(() => null); if (light && light.phone) beat = light.pace(d => { if (E) { E.size(W, H, d); } }, { cap:1.35, rest:1.9 });
+  const light = await import('./light.js').catch(() => null); if (light && light.phone) beat = light.pace(d => { if (E) { E.size(W, H, d); } }, { cap:1.5, rest:1.9 });
   try { const m = await import('./mist.js'); E = m.makeMist(cv, { still:!!still, phone:innerWidth < 900, aa:2 }); if (E) label(); } catch (e) { console.warn('no mist here', e); E = null; }
   if (!E) { flat.hidden = false; cv.hidden = true; hint.hidden = true; } history.scrollRestoration = 'manual'; setLang(first); measure(true); pick(id, true); if (T[hs]) scrollTo(0,0);
   if (E) { run(.4); if (calm) spray(); paint(); top_.classList.add('on'); if (!still) { setTimeout(() => { if (!sprayed) spray(); setTimeout(() => { if (sprayed < 2) hint.classList.add('on'); }, 2600); }, 650); requestAnimationFrame(loop); } }
