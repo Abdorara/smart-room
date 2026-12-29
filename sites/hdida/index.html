@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hdida, build your gym plan on the bar</title>
+<meta name="description" content="Tap a plate and it slams onto the bar. The plan and the price change with the weight. Then lift it with one finger and join on WhatsApp.">
+<meta property="og:title" content="Hdida, build your gym plan on the bar">
+<meta property="og:description" content="Tap a plate and it slams onto the bar. The plan and the price change with the weight. Then lift it with one finger and join on WhatsApp.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/hdida-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/hdida">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151516">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#prices" data-t="skip">Skip the barbell</a>
+<main>
+<section id="top" aria-labelledby="h1">
+  <div id="pin">
+    <div id="slabs" aria-hidden="true"></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <img id="flat" alt="" hidden width="900" height="900">
+    <header>
+      <a class="logo" href="#top">Hdida</a>
+      <nav><a href="#prices" data-t="n1">Plates</a><a href="#week" data-t="n2">Classes</a><a href="#visit" data-t="n3">Find us</a></nav>
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+    </header>
+    <h1 id="h1" class="vh" data-t="h1">Hdida, a gym where you build your plan on the bar</h1>
+    <button type="button" id="off"><span class="vh"></span></button>
+    <div id="desk">
+      <div id="plan"><b id="price"></b><p id="lvl"></p><p id="what"></p></div>
+      <div id="rack" role="group" data-a="rack" aria-label="Plates"></div>
+      <p id="hint"></p>
+    </div>
+    <form id="card" onsubmit="return false">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h2 id="good"></h2>
+      <p id="sum"></p>
+      <div id="time" role="group" data-a="time" aria-label="How long"></div>
+      <div class="pay"><b id="price2"></b><a class="go" id="go" target="_blank" rel="noopener" href="#top" data-t="go">Join on WhatsApp</a></div>
+    </form>
+    <div id="say" class="vh" aria-live="polite"></div>
+  </div>
+</section>
+<section id="prices">
+  <h2 data-t="p0">Every plate has a job.</h2>
+  <ul id="list"></ul>
+  <p class="r"><a class="go" id="lift" href="#top" data-t="p1">Back to the bar</a></p>
+</section>
+<section id="week">
+  <h2 data-t="w0">Pick your hours.</h2>
+  <p class="lead" data-t="w1">Classes come with the yellow plate. Tick one and the plate goes on your bar by itself.</p>
+  <div id="rows"></div>
+</section>
+<section id="first">
+  <figure><img src="chalk.webp" srcset="chalk-p.webp 900w, chalk.webp 1800w" sizes="100vw" width="1800" height="1100" loading="lazy" data-alt="chalk" alt="A man claps chalk into his hands before a lift"></figure>
+  <div>
+    <h2 data-t="f0">Never touched a bar?</h2>
+    <p data-t="f1">On Friday at 16:00 the floor is for beginners. One hour, a light bar and a coach next to you. The first time is free.</p>
+    <a class="go" id="free" target="_blank" rel="noopener" href="#top" data-t="f2">Keep me a place</a>
+  </div>
+</section>
+<section id="visit">
+  <h2 data-t="v0">Look for the yellow door.</h2>
+  <dl>
+    <div><dt data-t="v1">Every day</dt><dd dir="ltr">06:00 – 23:00</dd></div>
+    <div><dt data-t="v2">Women only, Saturday to Wednesday</dt><dd dir="ltr">09:00 – 12:00</dd></div>
+    <div><dt data-t="v3">Where</dt><dd data-t="v4">Upper town, Mostaganem</dd></div>
+    <div><dt data-t="v5">Bring</dt><dd data-t="v6">Clean shoes. We have the chalk.</dd></div>
+  </dl>
+  <p class="foot"><span data-t="z0">Concept website by Abdenour Ralmia. Hdida is an invented gym.</span> <span data-t="z1">Photo: Adobe Stock.</span></p>
+</section>
+</main>
+<script type="module" src="shop.js"></script>
+</body>
+</html>
