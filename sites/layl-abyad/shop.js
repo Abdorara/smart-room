@@ -75,11 +75,11 @@ function layout() { // where the name and the bottle stand
   const base = H-foot-(phone ? 12 : 22); // the lowest point of the bottle
   G = { top, foot, bs, cy:base-bs*.60, name:{ y0:top+(phone ? 2 : 0), y1:phone ? base-bs*(.60+.98) : base-bs*(.60+.36) } };
 }
-const FT = () => lang === 'ar' ? '700 100px Marhey' : '640 100px Grenze';
+const FT = () => lang === 'ar' ? '500 100px Marhey' : '640 100px Grenze';
 function word() { // the letters that the mist will fill
   if (!W) return; const t = P[id][lang][0], c = document.createElement('canvas'), k = Math.min(2, 1400/Math.max(W,H)); c.width = Math.round(W*k); c.height = Math.round(H*k); const x = c.getContext('2d'); x.scale(k,k); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = FT(); const m = x.measureText(t), a = m.actualBoundingBoxAscent, d = m.actualBoundingBoxDescent, l = m.actualBoundingBoxLeft, r = m.actualBoundingBoxRight, w = l+r, h = a+d, bw = W*(phone ? lang === 'ar' ? .84 : .90 : lang === 'ar' ? .74 : .86), bh = G.name.y1-G.name.y0;
   let s = Math.min(bw/w, bh/h); const sy = lang === 'ar' ? 1 : cl(bh/(h*s), 1, phone ? 1.62 : 1.22), hh = h*s*sy, y0 = G.name.y0+(bh-hh)*(phone ? .62 : .5), cx = W/2; x.translate(cx+(l-r)/2*s, y0+a*s*sy); x.scale(s, s*sy); x.fillText(t, 0, 0);
-  G.word = { x0:(cx-w*s/2)/H, x1:(cx+w*s/2)/H, y0:1-(y0+hh)/H, y1:1-y0/H, n:t.length }; if (E) { E.S.soft = phone ? 2.4+Math.max(0,k-1) : 3.2; E.word(c, G.word, lang === 'ar'); }
+  G.word = { x0:(cx-w*s/2)/H, x1:(cx+w*s/2)/H, y0:1-(y0+hh)/H, y1:1-y0/H, n:t.length }; if (E) { E.S.soft = (phone ? 2.4+Math.max(0,k-1) : 3.2)-(lang === 'ar' ? 1 : 0); E.word(c, G.word, lang === 'ar'); }
   const b = flat.children[0]; b.textContent = t; b.style.cssText = `font-size:${s*100}px;top:${y0}px`; }
 function label() { const c = document.createElement('canvas'); c.width = 720; c.height = 180; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = lang === 'ar' && 0 ? '' : '520 122px Grenze'; x.fillText('Layl Abyad', 360, 122); E.label(c); }
 function place() {
@@ -113,7 +113,7 @@ function step(dt) {
 function run(s) { const n = Math.round(s*60); for (let i = 0; i < n; i++) step(1/60); }
 function paint(sharp) { place(); E.draw(sharp); }
 let first = 'en'; try { first = localStorage.getItem('layl-lang') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs;
-const fonts = Promise.all([document.fonts.load('640 100px Grenze','Samar'), document.fonts.load('700 100px Marhey','سمر').catch(() => 0)]);
+const fonts = Promise.all([document.fonts.load('640 100px Grenze','Samar'), document.fonts.load('500 100px Marhey','سمر').catch(() => 0)]);
 const ready = fonts.then(async () => {
   const light = await import('./light.js').catch(() => null); if (light && light.phone) beat = light.pace(d => { if (E) { E.size(W, H, d); } }, { cap:1.35, rest:1.9 });
   try { const m = await import('./mist.js'); E = m.makeMist(cv, { still:!!still, phone:innerWidth < 900, aa:2 }); if (E) label(); } catch (e) { console.warn('no mist here', e); E = null; }

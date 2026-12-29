@@ -27,7 +27,7 @@ void main(){
 const DIV = H+`uniform sampler2D uV; uniform vec2 px; void main(){ float l=texture(uV,uv-vec2(px.x,0)).x,r=texture(uV,uv+vec2(px.x,0)).x,b=texture(uV,uv-vec2(0,px.y)).y,t=texture(uV,uv+vec2(0,px.y)).y; o=vec4(.5*(r-l+t-b),0,0,1); }`;
 const PRE = H+`uniform sampler2D uP,uB; uniform vec2 px; void main(){ float l=texture(uP,uv-vec2(px.x,0)).x,r=texture(uP,uv+vec2(px.x,0)).x,b=texture(uP,uv-vec2(0,px.y)).x,t=texture(uP,uv+vec2(0,px.y)).x; o=vec4((l+r+b+t-texture(uB,uv).x)*.25,0,0,1); }`;
 const GRA = H+`uniform sampler2D uP,uV; uniform vec2 px; void main(){ float l=texture(uP,uv-vec2(px.x,0)).x,r=texture(uP,uv+vec2(px.x,0)).x,b=texture(uP,uv-vec2(0,px.y)).x,t=texture(uP,uv+vec2(0,px.y)).x; o=vec4(texture(uV,uv).xy-.5*vec2(r-l,t-b),0,1); }`;
-const DYE = H+NOISE+`uniform sampler2D uV,uD,uM; uniform float dt,asp,time,tw,dur,dir,hold,loose,veil,soft; uniform vec2 wr; uniform vec4 pen,jet; uniform vec3 amt,rad,col;
+const DYE = H+NOISE+`uniform sampler2D uV,uD,uM; uniform float dt,asp,time,tw,dur,dir,hold,loose,veil,soft,fill; uniform vec2 wr; uniform vec4 pen,jet; uniform vec3 amt,rad,col;
 void main(){
   vec2 v=texture(uV,uv).xy; vec4 d=texture(uD,uv-dt*v*vec2(1./asp,1.)); vec2 P=vec2(uv.x*asp,uv.y);
   vec2 w=.0036*vec2(sin(P.y*31.+time*.9)+sin(P.y*13.-time*.6+P.x*9.),sin(P.x*27.-time*.8)+cos(P.x*12.+time*.5+P.y*7.));
@@ -39,15 +39,15 @@ void main(){
   vec2 e=P-pen.xy; d+=vec4(col,1.)*dt*amt.x*exp(-dot(e,e)/(rad.z*rad.z))*(.6+.8*vn(P*22.+time*3.));
   e=P-jet.xy; float al=dot(e,jet.zw),cr=length(e-al*jet.zw),wd=.007+max(al,0.)*.20; d+=vec4(col,1.)*dt*amt.z*step(0.,al)*exp(-cr*cr/(wd*wd))*exp(-al*6.)*.9;
   // thin mist that lies in the lower part of the picture
-  float low=veil*smoothstep(.62,.0,uv.y)*vn(vec2(P.x*4.4+time*.05,P.y*9.-time*.07))*vn(vec2(P.x*9.-time*.04,P.y*19.)); d+=vec4(col,1.)*max(low-d.a,0.)*(1.-exp(-dt*.7));
+  float low=veil*max(smoothstep(.62,.0,uv.y),fill)*vn(vec2(P.x*4.4+time*.05,P.y*9.-time*.07))*vn(vec2(P.x*9.-time*.04,P.y*19.)); d+=vec4(col,1.)*max(low-d.a,0.)*(1.-exp(-dt*.7));
   o=max(d,0.); }`;
 const BG = `uniform vec3 b0,b1,lk; uniform vec2 gl; uniform float gr; vec3 ground(vec2 P,float asp){ float d=length((P-gl)*vec2(1.,.86)); float g=exp(-d*d/(gr*gr)); vec3 c=mix(b0,b1,g*.92+.08); return c; }`;
-const LIT = H+NOISE+BG+`uniform sampler2D uD,uV; uniform float asp,k,time,rough,shade; uniform vec2 L;
+const LIT = H+NOISE+BG+`uniform sampler2D uD,uV; uniform float asp,k,time,rough,shade,fk; uniform vec3 mg; uniform vec2 L;
 void main(){ vec4 d=texture(uD,uv); vec2 P=vec2(uv.x*asp,uv.y); vec2 fl=texture(uV,uv).xy; float a=d.a; vec3 c=d.rgb/max(a,1e-3); { vec2 q=P*21.-fl*1.6+vec2(-time*.10,-time*.40); float n=vn(q)*.42+vn(mat2(.8,.6,-.6,.8)*q*2.4+3.1-vec2(time*.2,time*.3))*.33+vn(mat2(.6,-.8,.8,.6)*q*5.6-vec2(time*.5,time*.4))*.25; a*=mix(1.,.55+.9*n,rough*mix(.55,1.,smoothstep(1.2,.2,a))); } float s=0.; vec2 st=L*vec2(1./asp,1.);
   float jt=h1(gl_FragCoord.xy+fract(time)*0.)-.5; for(int i=1;i<7;i++){ float f=float(i)+jt*.95; s+=texture(uD,uv+st*f*f*.0036).a*(.55+f*.25); }
   float T=exp(-s*shade); float g=a-texture(uD,uv+st*.012).a; float al=1.-exp(-a*k); vec3 bg=ground(P,asp);
-  vec3 cw=mix(c,vec3(dot(c,vec3(.4)))+vec3(.42,.40,.42),.26*T); vec3 dusk=c*.16+b1*1.55+bg*.25; vec3 lit=mix(dusk,cw*1.38,clamp(T*1.06-.04,0.,1.))+cw*max(g,0.)*.5+lk*max(g,0.)*T*.3; o=vec4(mix(bg,lit,al),al); }`;
-const FIN = H+NOISE+BG+`uniform sampler2D uL,uT; uniform vec2 res,bc; uniform float asp,bs,press,time,seed,show,front,lvl; uniform vec3 rot; uniform vec3 sig,liq,key,card,ink; uniform vec3 view; uniform float tone;
+  vec3 cw=mix(c,vec3(dot(c,vec3(.4)))+vec3(.42,.40,.42),.26*T); vec3 dusk=c*.16+b1*1.55+bg*.25; vec3 lit=mix(dusk,cw*1.38,clamp(T*1.06-.04,0.,1.))+cw*max(g,0.)*.5+lk*max(g,0.)*T*.3; lit*=fk; { float md=length(P-gl); vec3 mm=mg*(exp(-md*md*22.)+.35*exp(-md*3.2)); lit+=mm*(.35+.9*T); bg+=mm*.10; } o=vec4(mix(bg,lit,al),al); }`;
+const FIN = H+NOISE+BG+`uniform sampler2D uL,uT; uniform vec2 res,bc; uniform float asp,bs,press,time,seed,show,front,lvl,tube,bare,cardAll; uniform vec3 rot; uniform vec3 sig,liq,key,card,ink; uniform vec3 view; uniform float tone;
 const float D=4.6, ZB=1.5; const vec3 EYE=vec3(0.,.42,D);
 mat3 M; // world to bottle
 vec3 back(vec3 p,vec3 d){ float t=(p.z+ZB)/max(-d.z,.02); vec2 h=p.xy+d.xy*t; vec2 q=(h*D+EYE.xy*ZB)/(D+ZB); vec2 P=bc+q*bs; vec2 u=clamp(vec2(P.x/asp,P.y),.002,.998); return texture(uL,u).rgb; }
@@ -92,23 +92,26 @@ float fres(float ci,float e){ float s2=(1.-ci*ci)/(e*e); if(s2>=1.) return 1.; f
 vec4 label(vec3 p){ if(p.z<.497) return vec4(0.); vec2 u=p.xy/vec2(.56,.14)+vec2(.5,.5+.03/.14); if(u.x<0.||u.y<0.||u.x>1.||u.y>1.) return vec4(0.); return vec4(texture(uT,u).a); }
 // returns colour and cover
 vec4 bottle(vec2 q,float px){
-  vec3 ro=EYE,rd=normalize(vec3(q,0.)-EYE); vec3 r0=M*ro,d=M*rd; float tm=1e9; vec3 mc; bool hm=metal(r0,d,tm,mc,px); vec3 sz=HB-RB; float t=rbox(r0,d,sz,RB);
+  vec3 ro=EYE,rd=normalize(vec3(q,0.)-EYE); vec3 r0=M*ro,d=M*rd;
+  if(bare>.5){ vec3 oc=r0-CS; float b=dot(oc,d),c=dot(oc,oc)-RS*RS,h=b*b-c; if(h<0.) return vec4(0.); vec3 p=r0+d*(-b-sqrt(h)),m=normalize(p-CS); float ci=max(dot(-d,m),0.),F=schl(ci); vec3 x=refract(d,m,1./1.365); float len=-2.*dot(p-CS,x); vec3 p2=p+x*len,m2=normalize(p2-CS); vec3 y=normalize(refract(x,-m2,1.365)); vec3 e=env(W(p2),W(y),.2); float ga=max(dot(W(m2),normalize(vec3(.62,-.52,-.35))),0.);
+    vec3 col=env(W(p),W(reflect(d,m)),.05)*F+(1.-F)*exp(-sig*len)*(e+card*(.55+.45*smoothstep(.0,.8,ci)))+liq*card*.30*pow(ga,3.); vec2 sw=m.xy*3.1+vec2(time*.05,0.)+1.1*vec2(vn(m.xy*4.+time*.07),vn(m.yx*4.-time*.05)); col*=.66+.40*vn(sw)+.20*vn(sw*2.7); return vec4(col*mix(.30,1.,smoothstep(.0,.42,ci)),smoothstep(.0,.05,ci)); }
+  float tm=1e9; vec3 mc; bool hm=metal(r0,d,tm,mc,px); vec3 sz=HB-RB; float t=rbox(r0,d,sz,RB);
   if(t<0.||tm<t){ return hm?vec4(mc,1.):vec4(0.); }
   vec3 p=r0+d*t,n=nbox(p,sz); float ci=max(dot(-d,n),0.),F=schl(ci); vec3 rf=reflect(d,n); vec3 col=vec3(0.),rc; float t2=1e9;
   if(n.y>.4&&metal(p+n*.002,rf,t2,rc,px)) col=rc*F; else col=env(W(p),W(rf),.0)*F;
   vec4 lb=label(p); if(lb.a>.0){ col=mix(col,ink+F*env(W(p),W(rf),.2),lb.a); }
-  vec3 th=vec3((1.-F)*(1.-lb.a)); vec3 x=refract(d,n,1./1.5); 
+  vec3 th=vec3((1.-F)*(1.-lb.a)); vec3 x=refract(d,n,1./1.5); bool drunk=false;
   for(int i=0;i<6;i++){
     vec3 bo=p+x*4.; float te=4.-rbox(bo,-x,sz,RB); vec3 oc=p-CS; float b=dot(oc,x),c=dot(oc,oc)-RS*RS,h=b*b-c; float ts=h>0.?-b-sqrt(h):-1.;
     if(ts>1e-3&&ts<te){ // into the ball
-      th*=exp(-ts*vec3(.10,.13,.06)); p+=x*ts; vec3 m=normalize(p-CS); bool wet=p.y<lvl; float e=wet?1.5/1.365:1.5; float f=fres(max(dot(-x,m),0.),1./e); if(f>.999){ x=reflect(x,m); p+=m*.0005; continue; }
+      th*=exp(-ts*vec3(.10,.13,.06)); p+=x*ts; drunk=true; vec3 m=normalize(p-CS); bool wet=p.y<lvl; float e=wet?1.5/1.365:1.5; float f=fres(max(dot(-x,m),0.),1./e); if(f>.999){ x=reflect(x,m); p+=m*.0005; continue; }
       col+=th*f*env(W(p),W(reflect(x,m)),.02)*.8; th*=1.-f; x=normalize(refract(x,m,e)); float len=0.; vec3 pi=p;
       for(int j=0;j<3;j++){ // through the perfume, and the air above it
         vec3 os=p-CS; float bs2=dot(os,x),tt=-bs2+sqrt(max(bs2*bs2-dot(os,os)+RS*RS,0.)); float ty=abs(x.y)>1e-4?(lvl-p.y)/x.y:-1.;
         if(ty>1e-3&&ty<tt){ if(wet) len+=ty; p+=x*ty; vec3 un=vec3(0.,wet?-1.:1.,0.); float ee=wet?1.365:1./1.365; float ff=fres(abs(x.y),1./ee); if(ff>.98||ff>.45&&wet){ x=reflect(x,un); } else { col+=th*exp(-sig*len)*ff*env(W(p),W(reflect(x,un)),.05); x=normalize(refract(x,un,ee)); th*=1.-ff; wet=!wet; } p+=x*1e-4; }
         else { if(wet) len+=tt; p+=x*tt; break; } }
       // the thin tube of the pump
-      { vec3 a=pi,dd=normalize(p-pi); float aa=dot(dd.xz,dd.xz),b1_=dot(a.xz,dd.xz),c1=dot(a.xz,a.xz),L=sqrt(max(c1-b1_*b1_/max(aa,1e-4),0.)); float tq=-b1_/max(aa,1e-4); if(tq>0.&&tq<length(p-pi)){ float ty=a.y+dd.y*tq; if(ty>-.33){ float r=L/.021; float g=smoothstep(1.+px/.02,1.-px/.02,r); th*=1.-g*(.18+.5*smoothstep(.55,.95,r)); col+=th*g*smoothstep(.45,.2,abs(r-.45))*liq*.10; } } }
+      { vec3 a=pi,dd=normalize(p-pi); float aa=dot(dd.xz,dd.xz),b1_=dot(a.xz,dd.xz),c1=dot(a.xz,a.xz),L=sqrt(max(c1-b1_*b1_/max(aa,1e-4),0.)); float tq=-b1_/max(aa,1e-4); if(tube>.5&&tq>0.&&tq<length(p-pi)){ float ty=a.y+dd.y*tq; if(ty>-.33){ float r=L/.021; float g=smoothstep(1.+px/.02,1.-px/.02,r); th*=1.-g*(.18+.5*smoothstep(.55,.95,r)); col+=th*g*smoothstep(.45,.2,abs(r-.45))*liq*.10; } } }
       vec3 ab=exp(-sig*len); m=normalize(p-CS); vec3 wp=W(m);
       // light of the lamp gathered by the ball on its far side
       float ga=max(dot(wp,normalize(vec3(.62,-.52,-.35))),0.); col+=th*liq*key*(1.-exp(-len*3.2))*(.055+1.35*pow(ga,5.)+.30*pow(ga,2.));
@@ -116,7 +119,7 @@ vec4 bottle(vec2 q,float px){
     p+=x*te; th*=exp(-te*vec3(.10,.13,.06)); vec3 m=nbox(p,sz); float co=max(dot(x,m),0.); float f=fres(co,1./1.5);
     if(m.y>.8&&length(p.xz)<.17){ col+=th*vec3(1.,.8,.55)*(.10*key+.25*env(W(p),W(reflect(x,-m)),.3)); th*=0.; break; }
     if(f>.999){ x=reflect(x,-m); p+=x*1e-3; continue; }
-    vec4 l2=i<2?label(p):vec4(0.); vec3 y=normalize(refract(x,-m,1.5)); vec3 wy=W(y),wp=W(p); vec3 e=env(wp,wy,.0); if(i>2) e=mix(e,env(wp,wy,.5),.8); if(wy.z<-.1){ vec2 hq=wp.xy+wy.xy*(wp.z+ZB)/-wy.z; e+=card*exp(-dot(hq,hq)*1.1); }
+    vec4 l2=i<2?label(p):vec4(0.); vec3 y=normalize(refract(x,-m,1.5)); vec3 wy=W(y),wp=W(p); vec3 e=env(wp,wy,.0); if(i>2) e=mix(e,env(wp,wy,.5),.8); if(wy.z<-.1){ vec2 hq=wp.xy+wy.xy*(wp.z+ZB)/-wy.z; e+=card*exp(-dot(hq,hq)*1.1)*(drunk?1.:cardAll); }
     e=mix(e,ink,l2.a*.9); col+=th*(1.-f)*e; th*=f; if(max(th.x,max(th.y,th.z))<.03) break; x=reflect(x,-m); p+=x*1e-3; }
   col+=th*b0*.5; return vec4(col,1.); }
 vec3 knee(vec3 c){ c*=tone; vec3 h=max(c-.72,0.); return min(c,.72)+.28*(1.-exp(-h/.42)); }
@@ -126,7 +129,7 @@ void main(){
   if(show>0.){ vec2 q=(P-bc)/bs; if(abs(q.x)<.86&&q.y>-.80&&q.y<1.12){ float cy=cos(rot.x),sy=sin(rot.x),cp=cos(rot.y),sp=sin(rot.y),cr=cos(rot.z),sr=sin(rot.z);
       mat3 Y=mat3(cy,0.,-sy, 0.,1.,0., sy,0.,cy),X=mat3(1.,0.,0., 0.,cp,sp, 0.,-sp,cp),Z=mat3(cr,sr,0., -sr,cr,0., 0.,0.,1.); M=transpose(Z*X*Y);
       vec3 s=vec3(0.); float al=0.; for(int i=0;i<AA;i++){ float f=float(i); vec2 j=AA==1?vec2(0.):(vec2(fract(f*.5+.25),fract(f*.25+.125+.5*mod(f,2.)*.5))-.5); vec4 b=bottle(q+j*px,px); s+=b.rgb*b.a; al+=b.a; } s/=float(AA); al/=float(AA);
-      float fr=texture(uL,clamp(u+vec2(.013,-.017),.001,.999)).a*front; vec3 bc3=mix(s/max(al,.001),l.rgb,fr); c=mix(c,bc3,al*show); } }
+      float fa=texture(uL,clamp(u+vec2(.013,-.017),.001,.999)).a,fr=front<=1.?fa*front:smoothstep(.13,.46,fa)*(front-1.); vec3 bc3=mix(s/max(al,.001),l.rgb*(front<=1.?1.:.62),fr); c=mix(c,bc3,al*show); } }
   c=knee(c); c=pow(max(c,0.),vec3(1./2.2)); c+=(h1(gl_FragCoord.xy+seed*61.7)-.5)*GRAIN; o=vec4(c,1.); }`;
 const DV = `#version 300 es
 in vec4 d; uniform float asp,pr; uniform vec3 view; out float b; void main(){ vec2 P=(d.xy-view.xy-vec2(asp*.5,.5))*view.z+vec2(asp*.5,.5); gl_Position=vec4(P.x/asp*2.-1.,P.y*2.-1.,0.,1.); gl_PointSize=max(1.,d.z*pr*view.z); b=d.w; }`;
@@ -149,7 +152,7 @@ export function makeMist(canvas, { still = false, phone = false, aa = 1, grain =
   const lin = h => [1,3,5].map(i => Math.pow(parseInt(h.slice(i,i+2),16)/255, 2.2)), mix = (a,b,t) => a.map((v,i) => v+(b[i]-v)*t);
   const N = 260, dp = new Float32Array(N*4), dv = new Float32Array(N*2), dl = new Float32Array(N), dbuf = g.createBuffer(); let dn = 0;
   let rs = 7; const rnd = () => (rs = (rs*16807)%2147483647)/2147483647;
-  const S = { t:0, tw:99, dur:1, dir:1, hold:0, wr:[0,1], loose:1, veil:.55, breeze:1, wind:0, bs:.3, bc:[.5,.4], rot:[.35,0,0], spin:0, press:0, pressV:0, down:0, col:[1,.6,.3], now:null, to:null, mixT:1, ptr:[0,0,0,0], pa:0, jetT:9, jetLen:.42, view:[0,0,1], show:1, front:.42, lvl:.30, tone:1, writeT:9, pen:[0,0,0,0], frozen:false, rough:1, shade:.30, soft:2.8, dens:1.45, calmv:1.1, ink:[.02,.0,.05] };
+  const S = { t:0, tw:99, dur:1, dir:1, hold:0, wr:[0,1], loose:1, veil:.55, breeze:1, wind:0, bs:.3, bc:[.5,.4], rot:[.35,0,0], spin:0, press:0, pressV:0, down:0, col:[1,.6,.3], now:null, to:null, mixT:1, ptr:[0,0,0,0], pa:0, jetT:9, jetLen:.42, view:[0,0,1], show:1, front:.42, lvl:.30, tone:1, writeT:9, pen:[0,0,0,0], frozen:false, rough:1, shade:.30, fill:0, tube:1, fk:1, mixD:1.1, mg:[0,0,0], bare:0, cardAll:1, soft:2.8, dens:1.45, calmv:1.1, ink:[.02,.0,.05] };
   const look = p => ({ b0:lin(p.b0), b1:lin(p.b1), fog:lin(p.fog), liq:lin(p.liq), key:lin(p.key).map(v => v*(p.kp ?? 1)), lk:lin(p.lk), card:lin(p.card).map(v => v*(p.cp ?? 1)), sig:lin(p.liq).map(v => -Math.log(Math.max(v,.004))/.70*(p.thick ?? 1)) });
   const cur2 = () => { if (S.mixT >= 1) return S.to; const e = S.mixT*S.mixT*(3-2*S.mixT), o = {}; for (const k in S.to) o[k] = mix(S.now[k], S.to[k], e); return o; };
   const proj = p => { const k = 4.6/(4.6-p[2]); return [S.bc[0]+S.bs*(p[0]*k), S.bc[1]+S.bs*(.42+(p[1]-.42)*k)]; };
@@ -167,20 +170,20 @@ export function makeMist(canvas, { still = false, phone = false, aa = 1, grain =
   const bez = (a,b,c,t) => [0,1].map(i => (1-t)*(1-t)*a[i]+2*t*(1-t)*b[i]+t*t*c[i]);
   function penAt(t) { const T0 = .42, n = nozzle(), r = box, x0 = S.dir > 0 ? r.x0 : r.x1, x1 = S.dir > 0 ? r.x1 : r.x0, my = (r.y0+r.y1)/2, h = (r.y1-r.y0)/2; const st = [x0, my]; if (t < T0) { const e = Math.max(0, (t-.04)/(T0-.04)); return bez(n, [n[0]+(x0-n[0])*.45, Math.max(n[1],my)+h*1.25], st, e*e*(3-2*e)*.6+e*.4); } const e = (t-T0)/S.dur; return [x0+(x1-x0)*e, my+Math.sin(e*Math.PI*2*(r.n||4)+.2)*h*.72*Math.min(1,e*12)]; }
   function step(dt) {
-    S.t += dt; S.tw += dt; if (S.mixT < 1) S.mixT = Math.min(1, S.mixT+dt/1.1); if (S.down > 0) S.down -= dt; { const k = S.down > 0 ? 1 : 0; S.pressV += ((k-S.press)*900-S.pressV*42)*dt; S.press = Math.max(0, S.press+S.pressV*dt); }
+    S.t += dt; S.tw += dt; if (S.mixT < 1) S.mixT = Math.min(1, S.mixT+dt/S.mixD); if (S.down > 0) S.down -= dt; { const k = S.down > 0 ? 1 : 0; S.pressV += ((k-S.press)*900-S.pressV*42)*dt; S.press = Math.max(0, S.press+S.pressV*dt); }
     let pen = [0,0,0,0], pa = 0; if (S.writeT < .42+S.dur && box) { const a = penAt(S.writeT), b = penAt(S.writeT+dt); pen = [b[0],b[1],(b[0]-a[0])/dt*.55,(b[1]-a[1])/dt*.55]; pa = 1; S.writeT += dt; S.pen = pen; }
     const jo = S.jetT < S.jetLen ? Math.min(1, S.jetT*30)*(S.power||1) : 0; S.jetT += dt; const nz = nozzle(), tgt = box ? penAt(.2) : [nz[0],nz[1]+.2]; let jd = [tgt[0]-nz[0], tgt[1]-nz[1]]; const jl = Math.hypot(...jd)||1; jd = jd.map(v => v/jl);
     const c = cur2(), px = [1/vel.r.w, 1/vel.r.h], u = box ? (box.y1-box.y0) : .2;
     run(K.curl, cur, { uV:vel.r, px });
     run(K.vel, vel.w, { uV:vel.r, uC:cur, uD:dye.r, px, dt, asp, time:S.t, wind:S.wind, breeze:S.breeze, pen, ptr:S.ptr, jet:[...nz,...jd], jv:jd.map(v => v*16), amt:[pa*.55, Math.min(1,S.pa), jo], rad:[u*.34, .075, .02], uM:mask, wr:S.wr, tw:S.tw, dur:S.dur, dir:S.dir, hold:S.hold, calmv:S.calmv }); vel.swap(); S.pa *= Math.exp(-dt*9);
     run(K.div, dvg, { uV:vel.r, px }); for (let i = 0; i < (phone ? 9 : 14); i++) { run(K.pre, prs.w, { uP:prs.r, uB:dvg, px }); prs.swap(); } run(K.gra, vel.w, { uP:prs.r, uV:vel.r, px }); vel.swap();
-    run(K.dye, dye.w, { uV:vel.r, uD:dye.r, uM:mask, dt, asp, time:S.t, tw:S.tw, dur:S.dur, dir:S.dir, hold:S.hold, soft:S.soft, loose:S.loose, veil:S.veil, wr:S.wr, pen, jet:[...nz,...jd], amt:[pa*5.2, 0, jo*26], rad:[0,0,u*.30], col:c.fog }); dye.swap();
+    run(K.dye, dye.w, { uV:vel.r, uD:dye.r, uM:mask, dt, asp, time:S.t, tw:S.tw, dur:S.dur, dir:S.dir, hold:S.hold, soft:S.soft, fill:S.fill, loose:S.loose, veil:S.veil, wr:S.wr, pen, jet:[...nz,...jd], amt:[pa*5.2, 0, jo*26], rad:[0,0,u*.30], col:c.fog }); dye.swap();
     if (dn) { let live = 0; const l0 = [jd[0], jd[1]]; for (let i = 0; i < N; i++) { if (dl[i] < -9) continue; live++; dl[i] += dt; if (dl[i] < 0) continue; if (dl[i]-dt < 0) { const an = (rnd()+rnd()+rnd()-1.5)*.42, sp = 1.1+rnd()*1.5, x = l0[0]*Math.cos(an)-l0[1]*Math.sin(an), y = l0[0]*Math.sin(an)+l0[1]*Math.cos(an); dp[i*4] = nz[0]; dp[i*4+1] = nz[1]; dv[i*2] = x*sp; dv[i*2+1] = y*sp; dp[i*4+2] = .6+rnd()*rnd()*2.6; } const k = Math.exp(-dt*(4.6-dp[i*4+2]*.8)); dv[i*2] *= k; dv[i*2+1] = dv[i*2+1]*k-dt*.10; dp[i*4] += dv[i*2]*dt; dp[i*4+1] += dv[i*2+1]*dt; const a = dl[i]/(.5+dp[i*4+2]*.22); dp[i*4+3] = a >= 1 ? 0 : (1-a)*(.35+.65*Math.abs(Math.sin(i*7.3+dl[i]*24))); if (a >= 1) dl[i] = -99; } if (!live) dn = 0; }
   }
   function draw(sharp) {
-    const c = cur2(), G = [S.bc[0], S.bc[1]+S.bs*.10], gr = S.bs*1.75; run(K.lit, lit, { uD:dye.r, uV:vel.r, time:S.t, rough:S.rough, shade:S.shade, asp, k:S.dens, L:[-.62,.78], b0:c.b0, b1:c.b1, lk:c.lk, gl:G, gr });
+    const c = cur2(), G = [S.bc[0], S.bc[1]+S.bs*.10], gr = S.bs*1.75; run(K.lit, lit, { uD:dye.r, uV:vel.r, time:S.t, rough:S.rough, shade:S.shade, fk:S.fk, mg:S.mg, asp, k:S.dens, L:[-.62,.78], b0:c.b0, b1:c.b1, lk:c.lk, gl:G, gr });
     if (sharp && !finSharp && aa < 4) finSharp = fin(4);
-    run(sharp && finSharp ? finSharp : K.fin, null, { uL:lit, uT:lab, res:[canvas.width,canvas.height], bc:S.bc, asp, bs:S.bs, press:S.press, time:S.t, seed:S.t%1, show:S.show, front:S.front, lvl:S.lvl, ink:S.ink, rot:S.rot, sig:c.sig, liq:c.liq, key:c.key, card:c.card, view:S.view, tone:S.tone, b0:c.b0, b1:c.b1, lk:c.lk, gl:G, gr }, [canvas.width,canvas.height]);
+    run(sharp && finSharp ? finSharp : K.fin, null, { uL:lit, uT:lab, res:[canvas.width,canvas.height], bc:S.bc, asp, bs:S.bs, press:S.press, time:S.t, seed:S.t%1, show:S.show, front:S.front, lvl:S.lvl, tube:S.tube, bare:S.bare, cardAll:S.cardAll, ink:S.ink, rot:S.rot, sig:c.sig, liq:c.liq, key:c.key, card:c.card, view:S.view, tone:S.tone, b0:c.b0, b1:c.b1, lk:c.lk, gl:G, gr }, [canvas.width,canvas.height]);
     if (dn && S.show > 0) { run(K.dro, null, { asp, pr:canvas.height/H*(H > 1200 ? H/900 : 1), view:S.view, col:c.fog.map(v => v*.7+.45) }, [canvas.width,canvas.height]); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE); g.bindBuffer(g.ARRAY_BUFFER, dbuf); const vis = dp.slice(); for (let i = 0; i < N; i++) if (dl[i] < 0) vis[i*4+3] = 0; g.bufferData(g.ARRAY_BUFFER, vis, g.DYNAMIC_DRAW); g.enableVertexAttribArray(0); g.vertexAttribPointer(0, 4, g.FLOAT, false, 0, 0); g.drawArrays(g.POINTS, 0, N); g.disable(g.BLEND); }
   }
   return { S, size, word, spray, settle, step, draw, nozzle, proj, g, get asp() { return asp; },
