@@ -1,0 +1,3 @@
+import json
+m = json.load(open('../site/lamaa/desk-meta.json')); e = json.load(open('tex/eye-meta.json')) if __import__('os').path.exists('tex/eye-meta.json') else {}
+W, F = 1440, 748; asp = m['pw']/m['ph']; x0, y0, x1, y1 = m['car']; import sys; H = float(sys.argv[1]); h = max(min(W*.78/((x1-x0)*asp), (H-68)*.88/(y1-y0)), W/asp*.84); w = h*asp; x = W*.5-(x0+x1)/2*w; y = H-H*.045-y1*h; l = m['lamps'][0]; print(x, y, w, h); L = [(x+l[0]*w)*2, (y+l[1]*h)*2]; json.dump(dict(lamp=L, ring=m['lensr']*h*2, eye=e['lensr']*1080*e['ph']/e['pw']*1.12 if 'lensr' in e else 350), open('lay8.json', 'w')); print(L)
