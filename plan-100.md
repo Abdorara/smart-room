@@ -94,6 +94,21 @@ The example is number 7, `tools/film/pump/`.
 | 20 | How a parcel is found: signals from satellites arrive at slightly different times, every one gives a circle, and they meet in one point. | The point is the door on the map of the page, and the van is already on its way. |
 | 21 and on | Ask: what does everybody use here and nobody has seen from the inside? | |
 
+### So that every Reel goes up, and people follow (29 December 2026, 17:24, Abdou asked for it)
+
+He sees some videos go up and others stay low, wants all of them up, and more followers. What the likes of 29 December say (18 posts, a small account, hints and no proof; views since the 27th cannot be seen from here): the two Reels that show the inside of a thing on one subject had 17 (lock) and 16 (sneaker parts), the headphones 12, the website Reels about 9; the same owner film in two languages 16 minutes apart had 6 and 6; the more posts on one day, the fewer likes for each.
+
+1. A real mechanism that turns into the website (section above) is the first choice for the website Reel.
+2. Movement and the question in the first second. 12 s, longer only if every second has its question.
+3. Never the same film twice, also not in another language. The second piece shows something else.
+4. One fact in every Reel that somebody wants to send to a friend ("did you know how this works?"). Instagram counts sends, watching to the end and likes.
+5. No border, no watermark, no silence, no picture that is mostly text, always 1080x1920.
+6. At least three hours between two Reels of one day.
+7. On Sunday compare views, watch time and sends (Abdou sends pictures of the Insights), not likes, and change the plan by them.
+8. No bought followers, no follow for follow, no mass messages.
+
+Open, only Abdou decides: fewer Reels a day (three in place of up to six, the rest as stories and pictures).
+
 ### The language of the owner pieces (28 December 2026, 18:43)
 
 Asked whether these videos should be in English or in Darija, Abdou answered Darija. So, from number 6 on:

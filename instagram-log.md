@@ -24,6 +24,8 @@ On 27 December 2026 he said: work and publish directly, do not wait for him. He 
 
 - 2026-12-27: Abdou sent three pieces as his taste: a drinks menu on a computer and a phone in step, a jacket shop on a laptop in a red room, a hoodie shop with a slider. What they share is in `plan-100.md`.
 
+- 2026-12-29, 17:25, 30 followers (28 the day before, 23 on the 27th). Likes: headphones inside 12, Nawat 12, Karmousa 9, Sakna 16, lock inside 17; Asra 12 and 9, Khatwa 9, sneaker parts 16, Sniwa 7 and 7, owner film 6 (English) and 6 (Darija), box with the secret 7; Layl 7, Hdida 7, Hdida owner 10, Lamaa 6 after 45 minutes. "How it is inside" leads. What follows from it: "So that every Reel goes up" in `plan-100.md`.
+
 # Instagram log
 
 One line for each piece, newest last. Do not repeat a subject, palette, layout or main effect.
