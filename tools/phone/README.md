@@ -28,5 +28,6 @@ Every new website with 3D does this before it goes out:
 | Tanit | 980, then it stopped | 602 |
 | Tira Tira | 488 | 307 |
 | Layl Abyad (new, no library, 29 December) | | 58 |
+| Hdida (new, 29 December) | | 66, and nothing while it stands |
 
 A slow phone gets fewer points on top of that, down to a fifth of the first row. No real phone was at hand for these numbers.
