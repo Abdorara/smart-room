@@ -64,6 +64,36 @@ Length up to 16 s when every second has its question, otherwise 10 to 14 s. The 
 | 20 | A parcel without a name moves by itself. "Is it for you?" | It stops at the door on the map, under your finger | |
 | 21 and on | Look for the picture that is taken for something else | | |
 
+### First show how the real thing works, then fall into the website (29 December 2026, 17:23, Abdou asked for it)
+
+In his words: like the video of the key and the lock (`tools/film/lock/`, he likes it). The beginning shows the inside of a real thing, alive and moving, it explains something to people and so they stop, and then it sticks to the website that we built, without a break. This is how the website Reel opens from now on. It joins the secret, it does not replace it: the mechanism in the dark is the first picture, "how does this work?" is the open question, the website is the surprise.
+
+1. **The inside of the real object, cut open, moving from frame 0.** Realistic 3D with real materials and real sounds, never a drawing, never a diagram with arrows. The camera is close.
+2. **One idea, and it is true.** Everybody uses the thing, almost nobody knows this. Look the mechanism up before building it; an engineer must find nothing wrong. No number that has not been checked.
+3. **Few words.** First line of at most 7 words, a question or half a sentence ("What happens when you press this?"). Then two to four short lines, each one at the moment when the thing it names moves. Without the words the picture must still explain it.
+4. **The explanation has steps that wait for each other** (the pins of the lock rise one after the other), so nobody leaves before the last one. 6 to 9 seconds.
+5. **The join.** The last movement of the explanation is the first movement of the website: same object, same light, same colour, same direction, same speed. No cut that can be seen, no "and now the website". If the picture could be followed by any other website, the join is wrong.
+6. **Then the page is used** for 4 to 6 seconds (the movement of the table, a price, the button), the camera leaves through the glass, the clue for the next number, and the end runs into the beginning.
+7. The caption explains the mechanism once more in two or three plain sentences: people save what they learn from.
+
+The example is number 7, `tools/film/pump/`.
+
+| N | What is explained, from the inside | How it turns into the website |
+|---|---|---|
+| 9 | Dough from the inside: the yeast breathes, bubbles grow, the walls between them stretch, the heat makes them firm. That is where the holes come from. | We are in one of the holes. A knife goes past, light comes in: it is the slice of the website, with the menu on it. |
+| 10 | The hub of the back wheel: small spring teeth hold in one direction and jump over the ring in the other. That is the clicking when you stop pedalling. | The ring turns faster, the spokes grow out of it: it is the wheel on the page, and your finger spins it. |
+| 11 | The escapement: the spring wants to run away, a small anchor lets one tooth pass, then the next. That is the tick. | The camera rises through the wheels and the glass, the hands go to the real time of the visitor. |
+| 12 | The hot plate: the water leaves the surface with a hiss, only then it turns brown and gets its taste. The cheese melts from the edge. | The patty flies up from the plate and lands as the first layer of the stack on the page. |
+| 13 | The foot of a barber's chair: the pedal pushes a little oil through a valve under a wide piston, and the oil cannot go back. A small foot lifts a man. | The last push lifts the chair into the light of the page, and it goes on turning under the finger. |
+| 14 | Good chocolate snaps because the crystals of the cocoa butter stand close together; melted and cooled badly it only bends. | The crack runs through the crystals, the camera flies back: it is the bar on the page, broken where it was tapped. |
+| 15 | Springs in small bags: each one works alone, only those under the body go down. | The same springs go down under the finger, the cloth closes over them: the mattress of the page. |
+| 16 | A thick wall of earth: the heat of the day walks through it slowly and arrives inside when the night is already cold. | We follow the warmth out through the wall: outside it is night, the scroll of the page has turned the day. |
+| 17 | The drum of an olive mill: it spins, the water is heavier and goes outwards, the oil stays in the middle. | A thread of oil leaves the drum, it is the drop that falls into the bottle on the page. |
+| 18 | Under the glass of a phone lies a fine net of wires with a little charge; the finger takes some of it away, and the phone knows where. | The finger touches the net at the broken part: it is the tap on the page, and the part comes out. |
+| 19 | One knot: the wool goes round two threads, is pulled down and cut. Then the next one. | The camera goes back, the knots become points, the points a pattern, and the carpet of the page unrolls. |
+| 20 | How a parcel is found: signals from satellites arrive at slightly different times, every one gives a circle, and they meet in one point. | The point is the door on the map of the page, and the van is already on its way. |
+| 21 and on | Ask: what does everybody use here and nobody has seen from the inside? | |
+
 ### The language of the owner pieces (28 December 2026, 18:43)
 
 Asked whether these videos should be in English or in Darija, Abdou answered Darija. So, from number 6 on:

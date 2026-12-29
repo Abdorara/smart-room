@@ -15,6 +15,7 @@ On 27 December 2026 he said: work and publish directly, do not wait for him. He 
 - Never publish the price of our websites, not even "from". He agrees on it in private messages (28 December, 19:12).
 - The websites lag on the phone and are smooth on the computer: a website has to suit the phone first and never lag there. How: tools/phone/README.md, for every new site before it goes out (28 December, evening).
 - He likes our Reels, and every one of them has to keep the viewer: mystery from the first second, a real surprise, always something he does not know yet, then a reason to watch the next one and to follow (28 December, 19:19). How: "Every Reel keeps a secret" in `plan-100.md`.
+- He likes the video of the key and the lock and wants the Reels like it: the beginning shows how a real thing works inside, alive, so that people learn something and stop, then it runs into the website without a break and belongs to it (29 December, 17:23). How: "First show how the real thing works, then fall into the website" in `plan-100.md`.
 
 # Lessons from the numbers
 
