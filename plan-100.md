@@ -48,7 +48,7 @@ Length up to 16 s when every second has its question, otherwise 10 to 14 s. The 
 | N | First picture, and the words | The surprise | Clue for the next number |
 |---|---|---|---|
 | 6 | A black edge turns in the dark, heavy metal sound. "Can you lift this?" | It is lifted by one finger: the plate is on a phone. Must show a 20 kg plate, the Reel of 28 December promised it | Number 7 has no smell. Yet. |
-| 7 | Violet fog, a glint of glass. "You can't smell this." | The fog writes the name of the scent | Number 8 is filthy. |
+| 7 | A golden moon behind violet clouds. "You can't smell this." (made) | The moon is a ball of perfume; the pump is pressed and the fog writes the name of the scent | Number 8 is filthy. |
 | 8 | Brown dust from edge to edge, one finger mark. "What's under the dust?" | One wipe, and a headlight looks at you | Number 9 gets up at four. |
 | 9 | Cracked ground that glows from below, crackling. "Where is this?" | It is the crust of a loaf | Number 10 never stands still. |
 | 10 | A circle of light, too fast to see. "Guess before it stops." | It slows down: a wheel | Number 11 knows what time it is. |
