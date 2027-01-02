@@ -9,7 +9,7 @@ import { makeBike, L } from '/site/dawra/bike.js';
 const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)}, lerp=(a,b,t)=>a+(b-a)*t;
 const SK=[['#0e8f59','#8fe9a9'],['#ff6a13','#ffc890'],['#c9e01f','#93b400'],['#f6b7a0','#dd5a36'],['#35a7ee','#c9ebff']].map(a=>({wall:a[0],word:a[1]})), W=['Stones','Asphalt','Leaves','Gravel','Wood'];
 const LEN=self.LEN=8; let G; // five roads, 1.5 s each, the last one waits for the answer
-const STOP=self.STOP=[[0,0],[1.5,1],[3,2],[4.5,3],[6,4],[8,5]];
+const STOP=self.STOP=[[0,0],[1.5,1],[3,2],[4.5,3],[6,4],[99,5]];
 const at=t=>{ for(let i=1;i<STOP.length;i++) if(t<=STOP[i][0]){ const a=STOP[i-1], b=STOP[i], d=.95, u=cl((t-(b[0]-d))/d), e=u<.3?u*u*1.9:(.171+.829*(1-Math.pow(1-(u-.3)/.7,2.2))); return (a[1]+e)*L+L*.5; } return 5.5*L; };
 self.ats=at; self.clicks=[]; let tk=0, sim=0, th=0; const Rr=()=>.352;
 self.go=async()=>{ await document.fonts.load('90px Dela'); await document.fonts.load('700 40px Archivo'); G=self.G=await makeBike($('#big'),{still:1,shadow:4096,road:1536,paint:{houma:'#ff5c1a',rih:'#0b3b2e',jbel:'#5a2bd6',trab:'#0c7f86',sghir:'#ffd000'},roads:['pavers','asphalt','leaves','stones','planks'].map(n=>'/site/dawra/road-'+n+'.webp')}); G.skin(SK); G.words.forEach(w=>{ w.m.material.visible=false; }); G.label('DAWRA','Dela'); G.R.setPixelRatio(1); G.R.setSize(1080,1920,false); G.cam.aspect=1080/1920; Object.assign(G.key.shadow.camera,{left:-1.1,right:1.0,top:1.1,bottom:-.9}); G.key.shadow.camera.updateProjectionMatrix(); self.ok=1; };
@@ -17,5 +17,5 @@ self.moments=t=>{ const v=Math.abs(at(t+.02)-at(t))/.02; return v>.5?8:4; };
 self.frame=(t,jx=0,jy=0)=>{ t=Math.min(t,LEN-1e-4); while(sim<t-1e-6){ const d=Math.min(1/240,t-sim), ds=at(sim+d)-at(sim); th+=ds/.352; sim+=d; const n=Math.floor(th*24/(2*Math.PI)); if(n!==tk){ tk=n; self.clicks.push(+sim.toFixed(4)); } }
   const S=G.S; S.s=((at(t)%(5*L))+5*L)%(5*L); S.th=th; S.crank=2.2; const k=Math.floor(S.s/L), ext=[['guards'],[],[],[],[]]; for(const e of ['basket','rack','guards','lamp','bottle','bell']) S.acc[e]=0; G.place();
   const R=G.WF.R, x=G.WF.g.position.x, v=Math.min(1,Math.abs(at(t+.02)-at(t))/.02/8), b=.012*Math.sin(t*61)*v*.35; const yaw=.92+.10*Math.sin(t/LEN*2*Math.PI), d=1.74, tx=x-.11, ty=.50, el=-.10; const c=Math.cos(el); G.cam.fov=34; G.cam.near=.03; G.cam.position.set(tx+Math.sin(yaw)*c*d,Math.max(.075,ty+Math.sin(el)*d)+b,Math.cos(yaw)*c*d); G.cam.lookAt(tx,ty,0); G.cam.setViewOffset(1080,1920,jx,jy,1080,1920); G.cam.updateProjectionMatrix(); G.R.render(G.scene,G.cam);
-  const last=t>6.0, i=((Math.floor(at(t)/L))%5+5)%5; $('#q').innerHTML=last?'Which road<br>is yours?':W[i]+(t<5.98?'.':''); const p=$('#pill'); p.style.opacity=last?sm(6.35,6.5,t)*(1-sm(7.1,7.2,t)):0; if(t>7.2) $('#q').innerHTML=i===4?'Which road<br>is yours?':W[i]+'.'; };
+  const last=t>6.0, i=((Math.floor(at(t)/L))%5+5)%5; $('#q').innerHTML=last?'Which road<br>is yours?':W[i]+(t<5.98?'.':''); const p=$('#pill'); p.style.opacity=last?sm(6.35,6.5,t):0; };
 </script></body></html>
