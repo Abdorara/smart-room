@@ -1,0 +1,5 @@
+<!doctype html><style>@font-face{font-family:Goblin;src:url(/site/dqiqa/fonts/goblin.woff2)}@font-face{font-family:Beiruti;font-weight:700;src:url(/node_modules/@fontsource/beiruti/files/beiruti-latin-700-normal.woff2)}body{margin:0;background:#0a6a4c}canvas{display:block;width:100vw;height:100vh}</style><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type=module>import {makeWatch,LOOK} from '/site/dqiqa/watch.js';
+const q=new URLSearchParams(location.search); const G=await makeWatch(document.getElementById('c'),{still:true,film:q.has('film')}); self.G=G; self.LOOK=LOOK;
+self.shot=(s={},v={})=>{Object.assign(G.S,{a:'lahda',b:null,sweep:0,t:14*3600+7*60+32.1,tilt:[0,0],flip:0,lift:0,bend:1,back:false},s);Object.assign(G.view,{p:[0,0,5],mm:24,az:0,el:0,rl:0,fov:24,sx:.5,sy:.5,r:0},v);G.size(innerWidth,innerHeight,1);document.body.style.background=LOOK[G.S.a].bg;G.dress();const t=performance.now();G.draw();G.R.getContext().finish();return performance.now()-t}; self.ok=1</script>

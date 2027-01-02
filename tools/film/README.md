@@ -196,3 +196,16 @@ Lessons of 2 January 2027 (Dawra, number 10): `tools/bike/` and `dawra/`
 - `dawra/film20.html`: ten websites as cards in the spokes of a wheel, for the look back at number 10.
 - New in `beats.py`: `surf` (guitar on one string with the spring echo of an old amplifier, toms, 120 bpm; letters A, R roll, S stops, D).
 - At the cut from the dark to the light a bicycle bell rings (`bell` in `mix10.py`): one real sound of the thing marks the surprise.
+
+
+Lessons of 2 January 2027 (Dqiqa, number 11): `sites/dqiqa/gear.js`, `watch.js`, `tools/watch/` and `dqiqa/`
+- **A whole watch out of numbers, and its time is real.** `gear.js` has the train of a hand wound watch: 76/12, 80/10, 75/10 and 70/7 teeth, an escape wheel with 15 teeth, five beats a second. Every wheel is turned from the one before it (`gear`), so the teeth always stand in each other's gaps, and the small hand, the minute hand and the wheels agree with the clock of the visitor. `beat(t)` gives balance, anchor and tooth for any moment (unlock, push, drop), so slow motion is only another clock.
+- `plate(outline, holes, z0, z1, bevel)` makes every flat part with a round polished edge, `cutout(distance, ...)` makes bridges out of circles and bars that melt together, `lathe` the round ones. 130,000 triangles, no model file, the whole site is 0.8 MB. The same way works for locks, toys, lamps, tools, kitchen machines.
+- **Light without a picture of a room**: `env()` in `watch.js` is a studio of four soft boxes worked out for each point. Small parts are mirrored in each other with a trick: the movement is drawn once from above as a picture of heights and colours (`heights`), and every reflection walks over that picture (`trace`). That gives dark gaps between the parts and looks like a path tracer, 0.17 s for a million points on this machine, a third of the site before.
+- Steel that lies flat and mirrors the big soft box is a white hole: turn the lamps (`U.uEnv`), not the brightness.
+- `many.js`: one picture out of many, each with another point of the lens, the pixel and the moment. 12 are enough for a film, 24 to 40 for a still.
+- Names bent round the watch: `tools/watch/ring.py` bends every outline, letters and Arabic words too. In Kufam the first two letters of a word with lam and ha need a long line between them, or nobody can read them.
+- The big hand of the page: two layers, the new one is cut by a polygon that opens like a sector, the shader of the watch cuts by the same angle, every word changes when the hand passes it. In the film the hand of the computer goes on over the wall.
+- `self.go` in `wait_for_function` is called by Playwright: write `!!self.go`. A comment with `//` inside a long line kills the rest of the line, also the closing bracket.
+- The music `beats.py horloge` runs at 75 bpm: five ticks a second are the sixteenths, so the watch is the hi-hat. Trap at 150 bpm fits too.
+- `film.py film11 run 0 125 fr 8421 12` and `run 125 384 fr 8422 12` at the same time: 45 minutes. `story11`, `post.py pics`, `post.py cards name`. Folder: `srv.py`, `t.html` (copy of `still.html`), `node_modules`, `film` as a link to `tools/film/dqiqa`.

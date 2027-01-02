@@ -37,6 +37,7 @@ nav{display:flex;gap:24px;margin-inline-end:auto}nav a{text-decoration:none;font
 .face{position:absolute;inset:0;overflow:hidden}
 .face svg{position:absolute;overflow:visible}
 #needle{position:absolute;width:7px;height:250vmax;margin:-250vmax 0 0 -3.5px;transform-origin:50% 100%;background:currentColor;opacity:0;pointer-events:none}
+.nm path{transition:opacity .2s}.stopped .nm path{opacity:.3}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #flat{position:absolute;object-fit:contain}
 #front>*{position:absolute}

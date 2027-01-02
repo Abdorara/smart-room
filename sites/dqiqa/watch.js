@@ -19,7 +19,7 @@ void main() { vec3 p = position, n = normal; vU = uv;
 const FRAG = `
 precision highp float; precision highp sampler2D;
 varying vec3 vP, vN, vL, vR; varying vec2 vU;
-uniform vec3 uEye, uFloor, uFloor2, uCol, uCol2, uSun; uniform mat3 uRot; uniform float uTop, uRough, uPat, uMetal, uCoat, uLid, uSide, uOcc, uGlow, uOut, uGain; uniform vec4 uPP, uSweep, uSeed; uniform sampler2D uMapM, uMapD, uTex, uTex2;
+uniform vec3 uEye, uFloor, uFloor2, uCol, uCol2, uSun; uniform mat3 uRot, uEnv; uniform float uTop, uRough, uPat, uMetal, uCoat, uLid, uSide, uOcc, uGlow, uOut, uGain; uniform vec4 uPP, uSweep, uSeed; uniform sampler2D uMapM, uMapD, uTex, uTex2;
 #define H(a) fract(sin(dot(a, vec2(12.9898, 78.233)))*43758.5453)
 float hash(vec2 p) { p = fract(p*vec2(.1031, .1030)); p += dot(p, p.yx+33.33); return fract((p.x+p.y)*p.x); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hash(i), hash(i+vec2(1, 0)), f.x), mix(hash(i+vec2(0, 1)), hash(i+1.), f.x), f.y); }
@@ -27,7 +27,7 @@ float n1(float x) { float i = floor(x), f = fract(x); f = f*f*(3.-2.*f); return 
 float grain(float x) { float w = fwidth(x); return n1(x)*clamp(1.6-w, 0., 1.)+n1(x*.31+9.)*clamp(1.6-w*.31, 0., 1.)+.6*n1(x*.09+3.)*clamp(1.6-w*.09, 0., 1.); }
 float box(vec3 d, vec3 c, vec3 u, vec3 v, vec2 h, float s) { float z = dot(d, c); if (z < .03) return 0.; vec2 p = abs(vec2(dot(d, u), dot(d, v))/z), q = 1.-smoothstep(h-s, h+s, p); return q.x*q.y; }
 float sweep() { if (uSweep.w < .5) return 0.; vec2 q = gl_FragCoord.xy-uSweep.xy; float a = atan(q.x, q.y); if (a < 0.) a += 6.2831853; return step(a, uSweep.z); }
-vec3 env(vec3 d, float r, vec3 fl, float fill) { float s = .035+r*.55, az = atan(d.y, d.x), rim = smoothstep(.12, .55, length(d.xy));
+vec3 env(vec3 d, float r, vec3 fl, float fill) { d = uEnv*d; float s = .035+r*.55, az = atan(d.y, d.x), rim = smoothstep(.12, .55, length(d.xy));
   vec3 c = mix(fl*.16+.03, vec3(.17, .18, .20), smoothstep(-.75, .45, d.y)); c *= mix(1., .25+1.25*smoothstep(-.35-r*2., .35+r*2., sin(az*3.+.9)+.35*sin(az*5.-.4)), rim); c += fill*vec3(.72, .70, .675)*pow(max(0., dot(d, vec3(-.06, .30, .952))), 5.)*(.62+.38*smoothstep(-.35, .45, d.y+d.x*.25)); c *= 1.-.45*smoothstep(.05+r*.5, 0., length(d.xy-vec2(.02, -.05))-.05);
   c += vec3(1., .985, .96)*3.1*box(d, vec3(-.2425, .5335, .8103), vec3(.9578, 0., .2867), vec3(-.1529, -.8456, .5112), vec2(.52, .20), s);
   c += vec3(.90, .96, 1.)*2.5*box(d, vec3(-.8575, .0490, .5121), vec3(.5127, 0., .8586), vec3(-.0421, -.9988, .0251), vec2(.13, .85), s);
@@ -89,7 +89,7 @@ export async function makeWatch(canvas, { still = false, weak = false, film = fa
   const rt = () => new T.WebGLRenderTarget(map, map, { type: T.HalfFloatType, format: T.RGBAFormat, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, depthBuffer: true }), tM = rt(), tD = rt();
   const none = new T.DataTexture(new Uint8Array(4), 1, 1); none.needsUpdate = true;
   const top = new T.OrthographicCamera(-17.5, 17.5, 17.5, -17.5, 1, 60); top.position.set(0, 0, 40); w.add(top);
-  const g = k => ({ value: k }), U = { uInv: g(new T.Matrix4()), uRot: g(new T.Matrix3()), uEye: g(V3()), uFloor: g(lin('#0a6a4c')), uFloor2: g(lin('#0a6a4c')), uSun: g(V3(-.42, .62, .76).normalize()), uTop: g(0), uMapM: g(tM.texture), uMapD: g(tD.texture), uLid: g(1), uSweep: g(new T.Vector4(0, 0, 0, 0)), uSeed: g(new T.Vector4(0, 0, 0, film ? 1 : 0)), uHair: g(0), uGain: g(1.12), uTex2: g(null) };
+  const g = k => ({ value: k }), U = { uInv: g(new T.Matrix4()), uRot: g(new T.Matrix3()), uEnv: g(new T.Matrix3()), uEye: g(V3()), uFloor: g(lin('#0a6a4c')), uFloor2: g(lin('#0a6a4c')), uSun: g(V3(-.42, .62, .76).normalize()), uTop: g(0), uMapM: g(tM.texture), uMapD: g(tD.texture), uLid: g(1), uSweep: g(new T.Vector4(0, 0, 0, 0)), uSeed: g(new T.Vector4(0, 0, 0, film ? 1 : 0)), uHair: g(0), uGain: g(1.12), uTex2: g(null) };
   const mats = [], STEPS = film ? 9 : weak ? 3 : 5, AN = film ? 4 : weak ? 2 : 3;
   const mat = (col, o = {}) => { const m = new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, side: o.both ? T.DoubleSide : T.FrontSide, transparent: !!o.glass, depthWrite: !o.glass, defines: { STEPS, AN, GROW: film ? '1.5' : weak ? '2.6' : '1.95', MAPK: (map/35).toFixed(2), ...(o.hair ? { HAIR: 1 } : {}), ...(o.strap ? { STRAP: 1 } : {}) },
       uniforms: { ...U, uCol: g(lin(col)), uCol2: g(lin(col)), uRough: g(o.r ?? .08), uPat: g(o.p ?? 0), uPP: g(new T.Vector4(...(o.pp || [0, 0, 0, 0]))), uMetal: g(o.m ?? 1), uCoat: g(o.coat ?? 0), uSide: g(0), uOcc: g(o.occ ?? 1), uGlow: g(o.glow ?? 0), uTex: g(o.tex || null), uOut: g(1), uBend: g(V3(1, .04, 0)) } });

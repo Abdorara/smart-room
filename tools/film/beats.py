@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fuller tracks for Reels: drums, bass and plucks made here from scratch, chords and tunes from real samples (FluidR3 GM), the chords breathe with the kick.
   python3 beats.py house 12 out.wav --seed 3 --form AABCAD
-Styles: surf (guitar on one string with a spring echo, toms, 2 January 2027; letters A, R roll, S stops, D), manouche (gypsy jazz, 2 January 2027; form letters M night, H half night, A cafe), house, lofi, trap, funk (slapped bass, clavinet, wah guitar, brass; 29 December), rai (derbouka, accordion, keyboard tune; 29 December), italo, oriental (maqsum drums, lute and dulcimer on a hijaz tune), afro (afro house with a wooden log bass; its twelve layers can come in one by one, see khatwa/snd2.py). One letter of the form for each bar:
+Styles: horloge (a watch that plays: music box on every tick, 75 bpm, 2 January 2027; letters N, A, D), surf (guitar on one string with a spring echo, toms, 2 January 2027; letters A, R roll, S stops, D), manouche (gypsy jazz, 2 January 2027; form letters M night, H half night, A cafe), house, lofi, trap, funk (slapped bass, clavinet, wah guitar, brass; 29 December), rai (derbouka, accordion, keyboard tune; 29 December), italo, oriental (maqsum drums, lute and dulcimer on a hijaz tune), afro (afro house with a wooden log bass; its twelve layers can come in one by one, see khatwa/snd2.py). One letter of the form for each bar:
   A everything   B break: only kick, deep bass and soft chords   C build-up: rolling claps, rising noise   D everything, with a fill that leads back to the first bar
 The track fills SECONDS exactly and loops without a gap (every tail runs over into the beginning)."""
 import sys, os, random, subprocess, tempfile, json, wave, numpy as np
@@ -427,6 +427,32 @@ def surf(bars, form, bpm, r, sec):
     ch = gm(s, bpm, bars * 4, sec); low = eq(ch, 'lowpass', 220); ch = eq(ch, 'highpass', 200); W = m.bus; G = W('gtr'); n = m.n; t = np.arange(n) / SR; tr = (1 + .16 * np.sin(TAU * (round(6.4 * sec) / sec) * t))[:, None]
     G = (G + echo(G, .105, .30, 2)) * tr; G = G + .55 * eq(G, 'lowpass', 700); return G * .60 + spring(G) * .20 + low * 2.4 + ch * 2.0 + W('kick') * .72 + W('sn') * .50 + W('top') * .85 + W('fx') * .8 + verb(W('sn') * .4, .7) * .5
 BPM['surf'] = 120; FN['surf'] = surf
+
+def horloge(bars, form, bpm, r, sec):
+    """A watch that plays (2 January 2027): every sixteenth is one tick of an escapement and one note of a music box, under it slow drums, an electric piano and a round bass.
+    75 bpm, because then a watch with five ticks a second keeps the beat by itself. Letters: N inside (box and strings only), A everything, D the end."""
+    s = M.Song(bpm, 4); s.inst(0, 4, 104, 60, rev=40); s.inst(1, 10, 104, 84, rev=60); s.inst(2, 11, 96, 44, rev=60); s.inst(3, 48, 70, 64, rev=75); s.inst(4, 8, 92, 30, rev=70); m = Mix(sec); q = 60 / bpm; ks = []
+    P = r.choice([[(38, [62, 65, 69, 72, 76]), (34, [62, 65, 70, 74, 77]), (41, [60, 65, 69, 72, 76]), (36, [60, 64, 67, 74, 76])], [(45, [60, 64, 69, 71, 76]), (41, [60, 65, 69, 72, 76]), (36, [60, 64, 67, 72, 79]), (43, [59, 62, 67, 71, 74])]])
+    pat = r.choice([[0, 2, 4, 1, 3, 2, 4, 3], [0, 3, 2, 4, 1, 3, 4, 2]]); mot = r.choice([[(0, 4, 1.4), (1.5, 3, .5), (2, 4, .9), (3, 2, .9)], [(0, 3, .9), (1, 4, 1.4), (2.5, 3, .5), (3, 2, .9)]])
+    K, S, H, RM = kick(118, 50, .035, .22, .3, 2.1), snare(176, .15, 4800), hat(.025, 8200), rim()
+    for b in range(bars):
+        F = form[b]; t0 = b * 4; R, N = P[b % 4]; full = F != 'N'
+        for k in range(16): n = N[pat[k % 8]] + (12 if k % 8 in (2, 6) else 0); s.n(1, t0 + k / 4, .24, n + 12, (88 if k % 4 == 0 else 64) + r.randint(-5, 5)); (k % 8 == 0) and s.n(4, t0 + k / 4, .6, n + 12, 70)
+        s.chord(3, t0, 3.95, [N[0], N[2], N[4]], 64 if not full else 46)
+        if full:
+            s.chord(0, t0, 1.6, N[:4], 84, .03); s.chord(0, t0 + 1.75, .4, N[1:4], 60, .02); s.chord(0, t0 + 2.5, 1.3, N[:4], 76, .03)
+            for o, i, d in mot: s.n(2, t0 + o, d, N[i] + 12, 92)
+            for o, v in ((0, 1.), (1.75, .6), (2.5, .9)) if b % 2 == 0 else ((0, 1.), (.75, .6), (2.5, .9), (3.25, .5)): m.add('kick', K, (t0 + o) * q, v); ks.append((t0 + o) * q)
+            for o in (1, 3): m.add('sn', S, (t0 + o) * q + .010, .55); m.add('sn', clap(.10), (t0 + o) * q + .012, .22)
+            for k in range(8): m.add('top', H, (t0 + k / 2 + .25) * q, .16, .25)
+            for k in (3, 7, 10, 15): m.add('top', RM, (t0 + k / 4) * q, .20, -.3)
+            lo = R + (12 if R < 36 else 0) - 12
+            for o, i, d in ((0, 0, 1.5), (1.75, 0, .5), (2.5, 7, .7), (3.25, 12, .6)): m.add('bass', warm(lo + 12 + i if lo < 26 else lo + i, d * q), (t0 + o) * q, .85)
+            if F == 'D': [m.add('sn', S, (t0 + 3 + o) * q, v) for o, v in ((.25, .16), (.5, .26), (.75, .40))]
+        else: m.add('bass', warm(R + (12 if R < 30 else 0) - 12 + 12 * (R < 38), 3.6 * q), t0 * q, .45)
+    ch = eq(gm(s, bpm, bars * 4, sec), 'highpass', 130); g = duck(sec, ks, .38, .22) if ks else 1.; W = m.bus; wet = verb(W('sn') * .5 + ch * .35, 1.2)
+    return np.tanh((W('kick') * .70 + W('bass') * .36 * (duck(sec, ks, .5, .13) if ks else 1.) + eq(np.tanh(W('bass') * 2.4), 'bandpass', [150, 1000]) * .20 + ch * 3.8 * g + W('sn') * 1.25 + W('top') * 1.4 + wet * .5) * 1.1) / 1.05
+BPM['horloge'] = 75; FN['horloge'] = horloge
 
 def master(x, out):
     d = tempfile.mkdtemp(); x = x / np.abs(x).max() * .8; w = wave.open(d + '/r.wav', 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); y = np.concatenate([x, x, x]); w.writeframes((y * 32767).astype(np.int16).tobytes()); w.close(); sec = len(x) / SR

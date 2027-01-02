@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Goblin;src:url(/site/dqiqa/fonts/goblin.woff2)}@font-face{font-family:Beiruti;src:url(/site/dqiqa/fonts/beiruti-700.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#07100d;position:relative}canvas{position:absolute;left:0;top:0;width:1080px!important;height:1920px!important}
+#s{position:absolute;inset:0;background:linear-gradient(#05080cd0,#05080c80 26%,#0000 44%)}
+.l{position:absolute;left:64px;top:288px;color:#fff;font:400 70px/1.1 Goblin;white-space:nowrap;text-shadow:0 3px 30px #000c}.l small{display:block;font:700 48px/1.2 Beiruti;margin-top:20px;word-spacing:.12em}.l i{font-style:normal;color:#ffb07f}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script></head><body><canvas id="c"></canvas><div id="s"></div>
+<div class="l" id="a"><i>432 000</i><br>beats a day.</div><div class="l" id="b">One finger.<br>Time stands still.</div><div class="l" id="d">Which moment<br>would you stop?<small>Reply with one word</small></div>
+<script type="module">
+import {makeWatch} from '/site/dqiqa/watch.js'; import {many} from './many.js';
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)}, mix=(a,b,t)=>a+(b-a)*t;
+const LEN=8, ST=3.2, GO=5.6, FR=0; let G,M; // it stands still from 3.2 to 5.6, and the camera goes on
+self.go=async()=>{ await document.fonts.load('80px Goblin'); await document.fonts.load('700 40px Beiruti'); G=await makeWatch($('#c'),{still:true,film:true,map:2048}); M=many(G); Object.assign(G.S,{lift:320,deep:true,a:'lahda'}); G.size(1080,1920,.82); G.dress(); G.box.visible=false; self.ok=1; };
+const time=t=>{ const run=t<ST?t:t<GO?ST:ST+(t-GO); return 36525+run+FR+(t>GO&&t<GO+.25?0:0); };
+// once round the balance and back to the first place
+const K=[[0,[-9.7,-4.6,2.9],5.9,.10,-.50,0,34],[3.2,[-9.5,-4.7,2.9],5.5,.34,-.62,.06,34],[4.3,[-9.0,-5.2,2.8],5.1,.96,-.60,.22,40],[5.6,[-8.9,-5.5,2.6],5.3,1.02,-.16,.10,42],[6.7,[-9.3,-5.0,2.8],5.6,.55,-.42,.04,38],[8,[-9.7,-4.6,2.9],5.9,.10,-.50,0,34]];
+function cam(t){ t=((t%LEN)+LEN)%LEN; let i=0; while(i<K.length-2&&t>K[i+1][0]) i++; const n=K.length, b=K[i], c=K[i+1], a=i?K[i-1]:[K[n-2][0]-LEN,...K[n-2].slice(1)], d=i<n-2?K[i+2]:[K[1][0]+LEN,...K[1].slice(1)], h=c[0]-b[0], u=(t-b[0])/h;
+  const f=g=>{ const p0=g(b),p1=g(c),m0=(g(c)-g(a))/(c[0]-a[0])*h,m1=(g(d)-g(b))/(d[0]-b[0])*h,u2=u*u,u3=u2*u; return p0*(2*u3-3*u2+1)+m0*(u3-2*u2+u)+p1*(3*u2-2*u3)+m1*(u3-u2); };
+  return {p:[0,1,2].map(k=>f(q=>q[1][k])),h:f(q=>q[2])*1.5,az:f(q=>q[3]),el:f(q=>q[4]),rl:f(q=>q[5]),fov:f(q=>q[6]),sx:.5,sy:.60}; }
+const show=(s,o)=>{ const e=$(s); e.style.opacity=o; e.style.visibility=o>0?'visible':'hidden'; }, win=(t,a,b)=>sm(a,a+.12,t)*(1-sm(b-.12,b,t)), pop=(t,a)=>{const x=t-a; return x<0?0:1-Math.exp(-x*11)*Math.cos(x*17);};
+self.moments=()=>1; self.frame=(t,n=10)=>{ const still=t>=ST&&t<GO; G.U.uGain.value=still?1.26:1.40; { const k=.46+.10*Math.sin(t/8*6.2832), b=.16*Math.sin(t/8*6.2832+1), c=Math.cos(k), q=Math.sin(k), e=Math.cos(b), f=Math.sin(b); G.U.uEnv.value.set(e,0,f, q*f,c,-q*e, -c*f,q,c*e); } M.shot(n,{lens:.20,step:u=>{ const q=t+(u-.5)*.6/30; G.S.t=time(cl(q,t<ST?-9:t<GO?ST:GO,99)); G.S.view=cam(q); }});
+  show('#a',t<ST?(t<.01?1:win(t,-1,ST-.05)):0); show('#b',win(t,ST+.25,GO-.05)); show('#d',win(t,GO+.05,7.98)); for(const [s,a] of [['#b',ST+.25],['#d',GO+.05]]) $(s).style.transform=`translateY(${(1-pop(t,a))*36}px)`; };
+</script></body></html>
