@@ -200,7 +200,7 @@ $('.sizes').addEventListener('keydown', e => { const l = $$('.sizes button'), i 
 $$('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 
 /* ---------- start ---------- */
-let first = 'en'; try { first = localStorage.getItem('karmousa') || 'en'; } catch {} const hs = location.hash.slice(1); if (['en','fr','ar'].includes(hs)) first = hs;
+let first = 'en'; try { first = localStorage.getItem('karmousa') || 'en'; } catch {} const hs = location.hash.slice(1); if (Object.hasOwn(U, hs)) first = hs; else if (!Object.hasOwn(U, first)) first = 'en';
 order = []; W = top_.clientWidth; H = top_.clientHeight;
 const ready = Promise.all([document.fonts.load('100px Climate'), document.fonts.load('800 100px Baloo'), document.fonts.load('800 40px Baloo', 'كرموس')]).catch(() => {}).then(() => {
   setLang(first); order = ['fig']; land({ id:'fig', im:document.createElement('i'), x:0 }); stack[0].sq = 0; rot.v = 0; zoom.x = goal(); zoom.v = 0; finish(); say(); paint();

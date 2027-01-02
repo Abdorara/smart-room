@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VXEk9szK21MLz4wZWBUXsn/KdPe7oqx44Gh7vyuyUQU=' https://cdn.jsdelivr.net/npm/three@0.170.0/ 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>Tanit electric GT</title>
 <meta name="description" content="Scroll to walk around the car, open its doors and choose its colour.">
 <meta property="og:title" content="Tanit electric GT">
@@ -84,7 +85,7 @@ footer{position:relative;z-index:2;background:#000;color:#c6cbd1;padding:32px ma
 <section class="low" id="reserve" data-k="7"><div class="txt"><h2>Be among the first</h2><form id="f" novalidate><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="msg"><button class="btn">Reserve a drive</button><p id="msg" role="status">Demo form. Nothing is sent.</p></form></div></section>
 </main>
 <footer><p>Concept project by Abdenour Ralmia. Tanit is an invented car and its figures are fictional.</p><p>3D model: “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed: logos removed, materials and compression edited.</p></footer>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"},"integrity":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js":"sha384-zhZjnxc+3j2IeX2itXt+5CnnC0YleVRvu5EOaj733tRp38E9hBPnZjweEWX2kN7y","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js":"sha384-Lq1Wl94so5JCKGDvezrdVMJhdeKQkwb8iwRo59QrPPd61CnrCJZLxYmFlQ8ZuOKR","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js":"sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv"}}</script>
 <script type="module" src="./app.js"></script>
 
 </body>

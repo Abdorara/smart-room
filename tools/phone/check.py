@@ -1,7 +1,8 @@
 import asyncio,sys,re; from playwright.async_api import async_playwright; from shot import ARGS,serve; from snap import cdn
-S='asra bab-nouar chouf hdida karmousa khatwa lamaa layl-abyad nawat sakna sniwa tanit tira-tira'.split()
+import os; ROOT=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../sites')
+S=sys.argv[2:] or sorted(d for d in os.listdir(ROOT) if os.path.exists(f'{ROOT}/{d}/index.html'))
 async def main():
-    serve(8897,'/home/claude/smart-room/sites')
+    serve(8897,ROOT)
     async with async_playwright() as p:
         b=await p.chromium.launch(args=ARGS)
         for weak in (0,1):

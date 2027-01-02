@@ -59,7 +59,9 @@ const nm = (f,k) => { const w = F[f][lang]; return lang === 'ar' ? `${w[1]} ×${
 const money = v => `${v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${T[lang].cur}`, amount = v => v >= 1000 ? T[lang].l : `${v} ${T[lang].ml}`;
 const fruits = p => Object.entries(p).map(([f,m]) => nm(f, Math.max(1, Math.round(m/F[f].y)))).join(lang === 'ar' ? '، ' : ', ').replace(/, ([^,]*)$/, T[lang].and+'$1');
 const mixLine = p => { const e = Object.entries(p).map(([f,m]) => [f,round(m)]).filter(x => x[1]); return e.map(([f,m]) => `${F[f][lang][lang === 'ar' ? 1 : 1]} ${m} ${T[lang].ml}`).join(lang === 'ar' ? '، ' : ', '); };
-let crate = []; try { crate = JSON.parse(localStorage.getItem('asra-crate')) || []; } catch {}
+// What comes back from the browser's memory is not trusted: only known fruits, real amounts and whole numbers come in, and the price is counted again
+const known = c => { const q = Math.trunc(c?.q); if (!(q > 0 && q < 100)) return null; if (Object.hasOwn(HB, c.h)) return { h:c.h, q }; const p = Object.fromEntries(Object.entries(c.p || {}).filter(([f,m]) => Object.hasOwn(F, f) && typeof m === 'number' && m > 0 && m <= 1000)), ml = Number(c.ml); const due = cost(p); return Object.keys(p).length && ml > 0 && ml <= 1000 ? { p, ml, price:typeof c.price === 'number' && Math.abs(c.price-due) <= 30 ? c.price : due, c:/^(#[0-9a-f]{3,8}|rgba?\([\d.,\s%]+\))$/i.test(c.c) ? c.c : F[Object.keys(p)[0]].juice, q } : null; };
+let crate = []; try { const c = JSON.parse(localStorage.getItem('asra-crate')); if (Array.isArray(c)) crate = c.map(known).filter(Boolean).slice(0, 40); } catch {}
 const lineOf = c => c.h ? [`${T[lang].bot}: ${T[lang].hb[c.h][0]}`, HB[c.h].price] : [`${amount(c.ml)}: ${mixLine(c.p)}`, c.price];
 const wa = (list, total) => 'https://wa.me/?text=' + encodeURIComponent(`${T[lang].hi}\n${list.map(([t,p,q]) => `• ${q} × ${t} = ${money(p*q)}`).join('\n')}\n${T[lang].tot}: ${money(total)}`);
 let shown = '', seen = -1, livT = 0;
@@ -74,7 +76,7 @@ const sum = () => crate.reduce((a,c) => a+lineOf(c)[1]*c.q, 0);
 function crateSay() {
   const t = T[lang], n = crate.reduce((a,c) => a+c.q, 0); $('#count').textContent = n; $('#total').textContent = money(sum()); const box = $('#items'); box.innerHTML = '';
   if (!n) { const p = document.createElement('p'); p.className = 'none'; p.textContent = t.empty; box.append(p); }
-  crate.forEach((c,i) => { const [tx,pr] = lineOf(c), d = document.createElement('div'); d.className = 'item'; d.innerHTML = `<i></i><span></span><div class="q"><button type="button" aria-label="${t.less}">−</button><b>${c.q}</b><button type="button" aria-label="${t.more}">+</button></div><em>${money(pr*c.q)}</em>`; d.children[1].textContent = tx; d.firstChild.style.background = c.h ? F[c.h].juice : c.c; const [a,b] = d.querySelectorAll('button'); a.onclick = () => { if (!--c.q) crate.splice(i,1); save(); ($$('#items button')[Math.min(i*2,$$('#items button').length-1)]||$('#go2')).focus(); }; b.onclick = () => { c.q++; save(); $$('#items button')[i*2+1].focus(); }; box.append(d); });
+  crate.forEach((c,i) => { const [tx,pr] = lineOf(c), d = document.createElement('div'); d.className = 'item'; d.innerHTML = `<i></i><span></span><div class="q"><button type="button" aria-label="${t.less}">−</button><b></b><button type="button" aria-label="${t.more}">+</button></div><em></em>`; d.children[1].textContent = tx; d.querySelector('b').textContent = c.q; d.querySelector('em').textContent = money(pr*c.q); d.firstChild.style.background = c.h ? F[c.h].juice : c.c; const [a,b] = d.querySelectorAll('button'); a.onclick = () => { if (!--c.q) crate.splice(i,1); save(); ($$('#items button')[Math.min(i*2,$$('#items button').length-1)]||$('#go2')).focus(); }; b.onclick = () => { c.q++; save(); $$('#items button')[i*2+1].focus(); }; box.append(d); });
   const g = $('#go2'); g.textContent = n ? t.go2 : t.go0; if (n) { g.href = wa(crate.map(c => [...lineOf(c), c.q]), sum()); g.target = '_blank'; } else { g.href = '#top'; g.removeAttribute('target'); }
 }
 const save = () => { try { localStorage.setItem('asra-crate', JSON.stringify(crate)); } catch {} crateSay(); say(true); };
@@ -134,7 +136,7 @@ function size() {
   flatG = { L0:phone ? .705 : .845, L1:phone ? .40 : .46 }; if (glass) { glass.size(W, H, still ? (typeof still === 'number' ? still : 1) : beat ? beat.dpr : Math.min(devicePixelRatio||1, phone ? 1.75 : 1.6), still ? .5 : beat && light.weak ? .28 : .4); rename('cut'); }
   marks.forEach(i => i.style.top = (flatG.L0+(flatG.L1-flatG.L0)*i.dataset.m/1000)*H+'px'); if (keepRaw) goRaw(keepRaw); roll();
 }
-let first = 'en'; try { first = localStorage.getItem('asra') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs;
+let first = 'en'; try { first = localStorage.getItem('asra') || 'en'; } catch {} const hs = location.hash.slice(1); if (Object.hasOwn(T, hs)) first = hs; else if (!Object.hasOwn(T, first)) first = 'en';
 let light = null, beat = null; const ready = Promise.all([import('three').catch(() => null), import('./glass.js').catch(() => null), document.fonts.load('100px Gasoek'), document.fonts.load('900 100px Alexandria','عصر').catch(() => 0)]).then(async ([TH,G]) => {
   light = await import('./light.js').catch(() => null); if (light && light.phone) beat = light.pace(d => glass && glass.dpr(d));
   if (TH && G) try { glass = G.makeGlass(TH, canvas, F, { still, light:still ? null : light }); await glass.ready('orange'); } catch (e) { console.warn('no 3D here', e); glass = null; }

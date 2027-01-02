@@ -15,6 +15,10 @@ Abdou asked for this plan on 27 December 2026. He sent three Instagram pieces th
 
 He opens the websites on his phone. First they lagged there, then, after they had been made lighter, the quality of the pictures looked cheap: "the quality has to stay". So before a new website goes out it follows `tools/phone/README.md`: the newest `light.js` in its folder, full pictures and full materials for every phone that can carry them, sharp again as soon as the hand is away, and a look at a detail on the phone beside the same detail on the computer. This is as important as the movement itself.
 
+## Safe for the visitor (2 January 2027, Abdou asked for it)
+
+No website goes out before `python3 tools/safe/lock.py` has run and `python3 tools/safe/attack.py sites <id>` says ok. The rules while writing, and those for a client website with accounts, a database or uploads, are in `tools/safe/README.md`. In one line: what a visitor typed, what the browser kept and what stands in the address is written with `textContent` and checked first, no secret is ever in this public repository, and the page loads code only from itself and the fixed three.js.
+
 ## Every piece has to bring clients (added on 28 December 2026 at 18:20, Abdou asked for it)
 
 He sent a picture of a post by an Algerian agency that explains why a client does not buy, and asked that all videos be built on it from now on. In our own words, a piece has to answer eight questions. This section comes before the older text here and in the tasks when they differ. Never copy that post, its list or its layout.

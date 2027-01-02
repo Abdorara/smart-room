@@ -64,6 +64,7 @@ Portfolio page
 - `portfolio/` holds the front page: `index.html`, `works.js` (one entry for each site, newest first) and `thumbs/`. Each website is a folder in `sites/` and opens at `https://abdenour-ralmia.vercel.app/<id>`.
 - To add a site: put its files in `sites/<id>/` (small letters, digits and hyphens; not `portfolio`, `sites`, `thumbs` or `tools`), two pictures in `portfolio/thumbs/` (`<id>-d.jpg` 1200x750 and `<id>-m.jpg` 468x960), and a new first entry in `portfolio/works.js`. The front page itself does not change.
 - Relative paths only. In the head, after the title, put the description, og and twitter tags like the other sites, so that the link shows a picture in WhatsApp.
+- Before the push: `python3 tools/safe/lock.py`, then `python3 tools/safe/attack.py sites <id>` (see `tools/safe/README.md`).
 - Check after the push: the commit status of Vercel says success (`gh api repos/Abdorara/smart-room/commits/<sha>/status`), then open the page with a web fetch and one picture with the Picsart media probe. The shell cannot reach vercel.app.
 
 Lessons of 27 December 2026 (Sakna and the lock)

@@ -12,7 +12,7 @@ const W = {
 };
 const PRICE = { margherita: [450, 650, 900], pepperoni: [650, 900, 1250], formaggi: [700, 950, 1300], funghi: [600, 850, 1150], kefta: [700, 950, 1350], verdura: [550, 800, 1100] }, MORE = [80, 50, 120, 300], SIZE = [26, 33, 40], KEYS = Object.keys(PRICE), SLICE = 150;
 const mem = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-let lang = (location.hash.match(/^#(en|fr|ar)$/) || [])[1] || mem.get('tira') || 'en', T = W[lang], half = { L: 'margherita', R: 'kefta' }, size = 1, cart = [], pull = 0;
+let lang = (location.hash.match(/^#(en|fr|ar)$/) || [])[1] || mem.get('tira'); if (!Object.hasOwn(W, lang)) lang = 'en'; let T = W[lang], half = { L: 'margherita', R: 'kefta' }, size = 1, cart = [], pull = 0;
 const num = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US'), da = n => `${num(n)}\u00a0${T.cur}`;
 
 const top = $('#top');

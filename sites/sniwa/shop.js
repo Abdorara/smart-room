@@ -94,7 +94,7 @@ const beat = hand_ ? pace(d => box && box.dpr(d)) : null; let last = 0, on = tru
   // a slow device gets fewer points, not fewer pictures a second
   if (on && box && !beat && raw < 500) { slow = raw > 27 ? slow+1 : Math.max(0, slow-2); if (slow > 40 && fine > .5) { fine *= .8; slow = 0; layout(); } }
   if (on) { roll(); step(dt); if (box) { box.tick(calm ? Math.min(dt, .05) : dt); if (!beat || beat.draw(t, box.live)) box.draw(); } } if (Math.abs(pileN-pileT) > .001 || drawPile.go) { drawPile.go = Math.abs(pileN-pileT) > .001 ? 24 : Math.max(0, (drawPile.go || 0)-1); const d = pileT-pileN; pileN = Math.abs(d) < .04 ? pileT : pileN+Math.sign(d)*Math.min(Math.abs(d), Math.max(5, Math.abs(d)*4)*dt); drawPile(); } requestAnimationFrame(loop); }
-let first = 'en'; try { first = localStorage.getItem('sniwa') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs; pile.m = null;
+let first = 'en'; try { first = localStorage.getItem('sniwa') || 'en'; } catch {} const hs = location.hash.slice(1); if (Object.hasOwn(T, hs)) first = hs; else if (!Object.hasOwn(T, first)) first = 'en'; pile.m = null;
 const go = (async () => {
   setLang(first); fetch(new URL('box.json', import.meta.url)).then(r => r.json()).then(m => { pile.m = m; const i = new Image(); i.onload = () => { img = i; drawPile(); }; i.src = 'box.webp'; }).catch(() => {});
   try { await document.fonts.load('80px Rakkas', 'Bak'); await document.fonts.load('80px Rakkas', 'بقلاوة'); } catch {}

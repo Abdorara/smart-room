@@ -163,7 +163,7 @@ ROOMS.forEach(m => { const e = document.createElement('span'); e.style.opacity =
 $('#hr').style.setProperty('--day', `linear-gradient(90deg,${DAY.map(d => `${d[1]} ${((d[0]-6)/16*100).toFixed(1)}%`).join(',')})`);
 
 /* ---------- start ---------- */
-let first = 'en'; try { first = localStorage.getItem('sakna') || 'en'; } catch {} const hs = location.hash.slice(1); if (L[hs]) first = hs;
+let first = 'en'; try { first = localStorage.getItem('sakna') || 'en'; } catch {} const hs = location.hash.slice(1); if (Object.hasOwn(L, hs)) first = hs; else if (!Object.hasOwn(L, first)) first = 'en';
 setLang(first); size(); setHour(17.3);
 const ready = Promise.all([R ? load().catch(e => { console.warn(e); goFlat(); }) : 0, document.fonts.load('800 100px Unb').catch(() => 0)]).then(() => {
   size(); paint(); let last = 0, busy = true; if (!still && !calm) { sp.yaw.x = -62; sp.hour.x = 14.5; }

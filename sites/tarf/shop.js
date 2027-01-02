@@ -41,7 +41,7 @@ const TX = {
 /* ---------- state ---------- */
 if (still) root.classList.add('still');
 let saved = {}; if (!still) try { saved = JSON.parse(localStorage.getItem('tarf')) || {}; } catch {}
-const hash = location.hash.slice(1); let lang = TX[hash] ? hash : TX[saved.lang] ? saved.lang : 'en', t = TX[lang], id = 'qamh', cutAs = 'whole', batchAt = saved.batch || null, bag = (saved.bag || []).filter(i => PRICE[i.id] && CUT[i.cut] && i.n > 0);
+const hash = location.hash.slice(1); let lang = Object.hasOwn(TX, hash) ? hash : Object.hasOwn(TX, saved.lang) ? saved.lang : 'en', t = TX[lang], id = 'qamh', cutAs = 'whole', batchAt = /^[01]\d\d:\d\d$/.test(saved.batch) ? saved.batch : null, bag = (Array.isArray(saved.bag) ? saved.bag : []).filter(i => i && Object.hasOwn(PRICE, i.id) && Object.hasOwn(CUT, i.cut) && Number.isInteger(i.n) && i.n > 0 && i.n < 100).slice(0, 40).map(i => ({ id: i.id, cut: i.cut, n: i.n }));
 const keep = () => { if (!still) try { localStorage.setItem('tarf', JSON.stringify({ lang, bag, batch: batchAt })); } catch {} };
 const priceOf = (b, c) => c === 'half' ? PRICE[b]/2 : PRICE[b], count = () => bag.reduce((a, i) => a+i.n, 0), plainText = s => s.replace(/<[^>]+>/g, '');
 const now = $('#now'), next = $('#next'), nowB = now.firstElementChild, nextB = next.firstElementChild, hero = $('#top'), saw = $('#saw');

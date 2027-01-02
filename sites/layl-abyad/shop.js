@@ -36,7 +36,9 @@ let lang = 'en', id = 'samar', ml = 1, W = 0, H = 0, phone = false, E = null, be
 const money = v => `${v.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${T[lang].cur}`, size = i => `${ML[i]} ${T[lang].ml}`;
 
 /* ---------- the bag ---------- */
-let bag = []; try { bag = JSON.parse(localStorage.getItem('layl-bag')) || []; } catch {}
+// What comes back from the browser's memory is not trusted: only known perfumes, known sizes and whole numbers come in
+const known = c => { const q = Math.trunc(c?.q); return !(q > 0 && q < 100) ? null : c.f ? { f:1, q } : Object.hasOwn(P, c.id) && Number.isInteger(c.s) && c.s in P[c.id].p ? { id:c.id, s:c.s, q } : null; };
+let bag = []; try { const b = JSON.parse(localStorage.getItem('layl-bag')); if (Array.isArray(b)) bag = b.map(known).filter(Boolean).slice(0, 40); } catch {}
 const lineOf = c => c.f ? [T[lang].set, FIVE] : [`${P[c.id][lang][0]}, ${size(c.s)}`, P[c.id].p[c.s]];
 const sum = () => bag.reduce((a,c) => a+lineOf(c)[1]*c.q, 0);
 const wa = list => { const t = list.reduce((a,c) => a+lineOf(c)[1]*c.q, 0); return 'https://wa.me/?text='+encodeURIComponent(`${T[lang].hi}\n${list.map(c => `• ${c.q} × ${lineOf(c)[0]} = ${money(lineOf(c)[1]*c.q)}`).join('\n')}\n${T[lang].tot}: ${money(t)}`); };
@@ -112,12 +114,12 @@ function step(dt) {
 }
 function run(s) { const n = Math.round(s*60); for (let i = 0; i < n; i++) step(1/60); }
 function paint(sharp) { place(); E.draw(sharp); }
-let first = 'en'; try { first = localStorage.getItem('layl-lang') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs;
+let first = 'en'; try { first = localStorage.getItem('layl-lang') || 'en'; } catch {} const hs = location.hash.slice(1); if (Object.hasOwn(T, hs)) first = hs; else if (!Object.hasOwn(T, first)) first = 'en';
 const fonts = Promise.all([document.fonts.load('640 100px Grenze','Samar'), document.fonts.load('500 100px Marhey','سمر').catch(() => 0)]);
 const ready = fonts.then(async () => {
   const light = await import('./light.js').catch(() => null); if (light && light.phone) beat = light.pace(d => { if (E) { E.size(W, H, d); } });
   try { const m = await import('./mist.js'); E = m.makeMist(cv, { still:!!still, phone:innerWidth < 900, aa:2 }); if (E) label(); } catch (e) { console.warn('no mist here', e); E = null; }
-  if (!E) { flat.hidden = false; cv.hidden = true; hint.hidden = true; } history.scrollRestoration = 'manual'; setLang(first); measure(true); pick(id, true); if (T[hs]) scrollTo(0,0);
+  if (!E) { flat.hidden = false; cv.hidden = true; hint.hidden = true; } history.scrollRestoration = 'manual'; setLang(first); measure(true); pick(id, true); if (Object.hasOwn(T, hs)) scrollTo(0,0);
   if (E) { run(.4); if (calm) spray(); paint(); top_.classList.add('on'); if (!still) { setTimeout(() => { if (!sprayed) spray(); setTimeout(() => { if (sprayed < 2) hint.classList.add('on'); }, 2600); }, 650); requestAnimationFrame(loop); } }
   addEventListener('resize', () => { if (top_.clientWidth !== W || Math.abs(top_.clientHeight-H) > 90) measure(); });
 });

@@ -127,12 +127,13 @@ function speak(l) { lang = L[l] ? l : 'en'; root.lang = lang; root.dir = lang ==
   $('#list').innerHTML = ['base', 'p20', 'p25', 'p15', 'p10', 'p5'].map(k => { const [a, b] = k === 'base' ? t.baseLong : t[k]; return `<li><img src="plate-${k}.webp" alt="" width="360" height="360" loading="lazy"><h3>${a}<small>${b}</small></h3><b>${k === 'base' ? '' : '+ '}${money(k === 'base' ? BASE : PRICE[k])} ${t.cur}</b>${k === 'base' ? '<i></i>' : `<button type="button" class="tick" data-k="${k}" aria-label="${t.add(KG[k])}: ${a}"></button>`}</li>`; }).join('');
   $('#rows').innerHTML = ROWS.map(([r, h]) => `<button type="button" class="row" data-r="${r}"><time>${h}</time><span>${t.rows[r][0]}<small>${t.rows[r][1]}</small></span><i class="tick" aria-hidden="true"></i></button>`).join(''); show(); text(); size(); }
 
+card.addEventListener('submit', e => e.preventDefault());
 /* ---------- start ---------- */
 rack.innerHTML = IDS.map(k => `<button type="button" data-k="${k}"><i></i><span></span></button>`).join(''); $('#time').innerHTML = [1, 3, 12].map(m => `<button type="button" data-m="${m}"></button>`).join('');
 let saved = {}; if (!still) try { saved = JSON.parse(localStorage.getItem('hdida')) || {}; } catch {}
-if (Array.isArray(saved.stack)) stack = saved.stack.filter((k, i, a) => KG[k] && a.indexOf(k) === i); if (MONTHS[saved.months]) months = saved.months; picks = new Set((saved.picks || []).filter(r => ROWS.some(q => q[0] === r)));
+if (Array.isArray(saved.stack)) stack = saved.stack.filter((k, i, a) => Object.hasOwn(KG, k) && a.indexOf(k) === i); if (Object.hasOwn(MONTHS, saved.months)) months = saved.months; picks = new Set((Array.isArray(saved.picks) ? saved.picks : []).filter(r => ROWS.some(q => q[0] === r)));
 W = pin.clientWidth; H = pin.clientHeight; small = W < 900; geo = { numTop: 68 };
-const hash = () => location.hash.slice(1), first = L[hash()] ? hash() : L[saved.lang] ? saved.lang : 'en';
+const hash = () => location.hash.slice(1), first = Object.hasOwn(L, hash()) ? hash() : Object.hasOwn(L, saved.lang) ? saved.lang : 'en';
 async function boot() {
   await Promise.all(['900 40px Anybody', '700 20px Changa'].map(f => document.fonts.load(f, 'Hdida حديدة').catch(() => {}))); shown = price0 = monthly(); const fresh = !stack.length && !still && !calm; settle(); speak(first);
   try { B = await makeBar($('#gl'), { size: touch ? '-p' : '', seg: weak ? 60 : still ? 160 : touch ? 96 : 112, aa: true, shadow: weak ? 1024 : 2048, aniso: !weak, onLand }); } catch (e) { B = null; console.warn('no 3D', e.message); root.classList.add('flat'); }

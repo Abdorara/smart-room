@@ -46,5 +46,5 @@ document.addEventListener('click', e => { const l = e.target.closest('[data-l]')
 addEventListener('takeoff', () => { if (S.worn) { S.worn = false; draw('worn'); } });
 $('#cards').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); e.currentTarget.scrollBy({ left: d * 300, behavior: 'smooth' }); } });
 let first = 'en'; try { first = localStorage.getItem('chouf-lang') || (navigator.language || 'en').slice(0, 2); } catch {}
-speak(T[first] ? first : 'en');
+speak(Object.hasOwn(T, first) ? first : 'en');
 addEventListener('ask', () => draw('ask'));

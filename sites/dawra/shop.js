@@ -43,9 +43,9 @@ const TX = {
 /* ---------- state ---------- */
 if (still) root.classList.add('still');
 let saved = {}; if (!still) try { saved = JSON.parse(localStorage.getItem('dawra')) || {}; } catch {}
-const hash = location.hash.slice(1); let lang = TX[hash] ? hash : TX[saved.lang] ? saved.lang : 'en', t = TX[lang], id = 'houma', k = 0, tall = cl(+saved.tall || 172, 110, 200), how = saved.how || 'ride', slot = null;
-const pick = {}, extra = {}, jobs = new Set((saved.jobs || []).filter(j => JOBS[j])); for (const b of IDS) { pick[b] = B[b].paints[0]; extra[b] = new Set(b === 'houma' ? ['basket', 'guards', 'bell'] : b === 'sghir' ? ['bell'] : b === 'jbel' ? [] : ['bottle']); }
-let order = (saved.order || []).filter(o => B[o.id] && B[o.id].paints.includes(o.c));
+const hash = location.hash.slice(1); let lang = Object.hasOwn(TX, hash) ? hash : Object.hasOwn(TX, saved.lang) ? saved.lang : 'en', t = TX[lang], id = 'houma', k = 0, tall = cl(+saved.tall || 172, 110, 200), how = saved.how === 'buy' ? 'buy' : 'ride', slot = null;
+const pick = {}, extra = {}, jobs = new Set((Array.isArray(saved.jobs) ? saved.jobs : []).filter(j => Object.hasOwn(JOBS, j))); for (const b of IDS) { pick[b] = B[b].paints[0]; extra[b] = new Set(b === 'houma' ? ['basket', 'guards', 'bell'] : b === 'sghir' ? ['bell'] : b === 'jbel' ? [] : ['bottle']); }
+let order = (Array.isArray(saved.order) ? saved.order : []).filter(o => o && Object.hasOwn(B, o.id) && B[o.id].paints.includes(o.c)).slice(0, 40).map(o => ({ id: o.id, c: o.c, x: (Array.isArray(o.x) ? o.x : []).filter(e => typeof e === 'string' && Object.hasOwn(EXTRA, e)), tall: cl(+o.tall || 172, 110, 200) }));
 const keep = () => { if (!still) try { localStorage.setItem('dawra', JSON.stringify({ lang, tall, how, order, jobs: [...jobs] })); } catch {} };
 const stage = $('#stage'), wheelB = $('#wheel'); let G = null, S = { s: L/2, th: 0, crank: .35, acc: {}, lift: 0 }, W = 1, H = 1, beat = null, kick = 1, moved = 0;
 /* ---------- colours ---------- */

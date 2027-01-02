@@ -34,7 +34,7 @@ $$('[data-t]').forEach(e => T.en[e.dataset.t] = T.en[e.dataset.t] ?? e.textConte
 const cl = (x,a=0,b=1) => Math.min(b, Math.max(a, x)), calm = matchMedia('(prefers-reduced-motion:reduce)').matches && !still;
 const topS = $('#top'), canvas = $('#gl'), flatEl = $('#flat'), W = { w:0, h:0 }; let lang = 'en', shoe = null, flat = false, open = false, sel = null, size = 42, name = '', word = 'mark', phone = false, touched = false;
 const dress = Object.fromEntries(PARTS.map(p => [p,'chalk']));
-try { const s = JSON.parse(localStorage.getItem('khatwa')||'{}'); for (const p of PARTS) if (C[s.d?.[p]]) dress[p] = s.d[p]; if (s.size >= 36 && s.size <= 46) size = s.size; if (typeof s.name === 'string') name = s.name.slice(0,10); } catch {}
+try { const s = JSON.parse(localStorage.getItem('khatwa')||'{}'); for (const p of PARTS) if (Object.hasOwn(C, s.d?.[p])) dress[p] = s.d[p]; if (Number.isInteger(s.size) && s.size >= 36 && s.size <= 46) size = s.size; if (typeof s.name === 'string') name = s.name.slice(0,10); } catch {}
 if (still) { PARTS.forEach(p => dress[p] = 'chalk'); size = 42; name = ''; }
 
 /* ---------- words ---------- */
@@ -122,7 +122,7 @@ function place() {
   if (shoe) { const wide = phone ? cl((w/free-.8)/1.2) : 1, a = phone ? Math.min(w*.92/3.05, free*.5/1.35) : Math.min((w-side)*.66/3.05, h*.60/1.35), e = phone ? Math.min(w*.93/3.08, free*.96/4.72) : Math.min((w-side)*.90/6.3, h*.765/3.95); shoe.size(w, h, still ? (typeof still === 'number' ? still : 1) : beat ? beat.dpr : Math.min(devicePixelRatio||1, phone ? 2 : 1.75), { wide, a:a/100, e:e/100, x:midX()-w/2, y:phone ? h/2-60-free*.56 : h*.02, ye:phone ? h/2-60-free*.53 : h*.038 }); }
   if (lay[front]._) { const [a,b] = lay[front]._; setWord(lay[front], a, b); }
 }
-let first = 'en'; try { first = localStorage.getItem('khatwa-l') || 'en'; } catch {} const hs = location.hash.slice(1); if (T[hs]) first = hs;
+let first = 'en'; try { first = localStorage.getItem('khatwa-l') || 'en'; } catch {} const hs = location.hash.slice(1); if (Object.hasOwn(T, hs)) first = hs; else if (!Object.hasOwn(T, first)) first = 'en';
 if (still) root.classList.add('still');
 let light = null, beat = null; const ready = Promise.all([import('three').catch(() => null), import('./sneaker.js').catch(() => null), document.fonts.load('900 100px Shoulders'), document.fonts.load('800 100px Changa','خطوة').catch(() => 0), document.fonts.load('500 16px Archivo')]).then(async ([TH,M]) => {
   light = await import('./light.js').catch(() => null); if (light && light.phone) beat = light.pace(d => shoe && shoe.dpr(d));
