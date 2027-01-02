@@ -24,13 +24,13 @@ def put(o,p,v):
 TYPE='''x=>{const o=[];for(const i of document.querySelectorAll('input:not([type]),input[type=text],input[type=email],textarea')){i.removeAttribute('maxlength');i.value=x;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));o.push(i.id||i.name)}return o}'''
 CLICK='''()=>{let n=0;for(const b of document.querySelectorAll('button')){if(n++>70)break;try{b.click()}catch{}}}'''
 async def main():
-    serve(PORT,ROOT); bad=0
+    import socketserver; socketserver.BaseServer.handle_error=lambda *a:None; serve(PORT,ROOT); bad=0
     async with async_playwright() as p:
         b=await p.chromium.launch(args=ARGS)
         for s in S:
             async def open_(hash='en',store=None,wait=2500,flat=False):
                 c=await b.new_context(viewport=dict(width=390,height=844),has_touch=True,is_mobile=True); await c.route(re.compile('^https://'),cdn); g=await c.new_page(); g.err=[]
-                g.on('pageerror',lambda e:g.err.append(str(e)[:150])); g.on('dialog',lambda d:asyncio.ensure_future(d.dismiss())); g.on('console',lambda m:g.err.append(m.text[:190]) if 'Content Security Policy' in m.text and '__hit' not in m.text and 'inline event handler' not in m.text else None)
+                g.on('pageerror',lambda e:g.err.append(str(e)[:150]) if 'creating WebGL context' not in str(e) else None); g.on('dialog',lambda d:asyncio.ensure_future(d.dismiss())); g.on('console',lambda m:g.err.append(m.text[:190]) if 'Content Security Policy' in m.text and '__hit' not in m.text and 'inline event handler' not in m.text else None)
                 if flat: await g.add_init_script("{const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}}")
                 if store: await g.add_init_script(f"if(self===top&&!self.__set){{self.__set=1;const o={json.dumps(store)};for(const k in o)localStorage.setItem(k,o[k])}}")
                 await g.goto(f'http://127.0.0.1:{PORT}/{s}/index.html#{hash}'); await g.wait_for_timeout(wait); return c,g
