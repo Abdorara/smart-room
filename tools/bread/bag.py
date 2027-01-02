@@ -69,4 +69,5 @@ def bar(x0_,x1_,y0_,y1_): q=[ctr+rt*x+up*y for x,y in((x0_,y0_),(x1_,y0_),(x1_,y
 L_,R_,Bt,Tp=-2.9,3.9,-4.2,4.6
 bar(-30,L_,-30,30); bar(R_,30,-30,30); bar(L_,R_,Tp,30); bar(L_,R_,-30,Bt); bar(-1.75,-1.59,Bt,Tp); bar(2.30,2.46,Bt,Tp); bar(L_,R_,2.62,2.78) if 0 else None
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); S.collection.objects.link(co); S.camera=co; cam.sensor_fit='HORIZONTAL'; cam.lens=94; cam.sensor_width=36; co.location=(0,-15.2,3.0); co.rotation_euler=(Vector((.10,0,2.45))-co.location).to_track_quat('-Z','Y').to_euler(); cam.shift_y=.10
+if os.environ.get('ROOM'): bag.hide_render=True; o.hide_render=True
 S.render.filepath=OUT; bpy.ops.render.render(write_still=True)
