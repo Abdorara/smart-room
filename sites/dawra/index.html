@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dawra, a bike shop you spin</title>
+<meta name="description" content="Spin the wheel with your finger. The road rolls under it, the frame turns into another bike, and the order leaves on WhatsApp.">
+<meta property="og:title" content="Dawra, a bike shop you spin">
+<meta property="og:description" content="Spin the wheel with your finger. The road rolls under it, the frame turns into another bike, and the order leaves on WhatsApp.">
+<meta property="og:image" content="https://abdenour-ralmia.vercel.app/thumbs/dawra-d.jpg">
+<meta property="og:url" content="https://abdenour-ralmia.vercel.app/dawra">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e8f59">
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#bikes" data-t="skip">Skip to the list of bikes</a>
+<header>
+  <a class="logo" href="#ride">Dawra</a>
+  <nav><a href="#bikes" data-t="n1">Bikes</a><a href="#shop" data-t="n2">Workshop</a><a href="#visit" data-t="n3">Find us</a></nav>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="ar" lang="ar">ع</button></div>
+  <a id="mine" href="#order"><span data-t="mine">My order</span> <b>0</b></a>
+</header>
+<main>
+<section id="ride" aria-labelledby="h1">
+  <h1 id="h1" class="vh" data-t="h1">Dawra, a bike shop where you spin the wheel to change the bike</h1>
+  <div id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <img id="flat" alt="" hidden width="1440" height="760">
+    <button type="button" id="wheel"><span class="vh" data-t="wheel">Spin the wheel: roll to the next bike</span></button>
+    <p id="hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 13a8 8 0 1 1 3.2 6.4M4 13l-2.6-3.4M4 13l3.4-2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="hint">Spin the wheel</span></p>
+    <p id="odo" aria-hidden="true"><b>0</b> m <i></i></p>
+    <button type="button" id="ear" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-t="ear">Sound</span></button>
+    <div id="tape" aria-hidden="true"><i></i><b></b></div>
+  </div>
+  <div class="panel" id="p1">
+    <div id="tabs" role="group"></div>
+    <div class="who" aria-live="polite"><h2></h2><p class="what"></p><p class="facts"></p></div>
+    <div class="paints" role="group"></div>
+    <div class="buy"><p class="price"></p><button type="button" class="go add"></button></div>
+  </div>
+  <div class="panel" id="p2">
+    <h2 data-t="s0">How tall are you?</h2>
+    <div class="slide"><input id="tall" type="range" min="110" max="200" step="1" value="172"><output for="tall"></output></div>
+    <div class="fit" aria-live="polite"><p class="size"></p><p class="seat"></p></div>
+    <p class="note"></p>
+  </div>
+  <div class="panel" id="p3">
+    <h2 data-t="e0">What goes on it?</h2>
+    <div id="extras" role="group"></div>
+    <div class="buy"><p class="price"></p><button type="button" class="go add"></button></div>
+  </div>
+  <div class="panel" id="p4">
+    <h2 data-t="c0">Why does it click?</h2>
+    <p data-t="c1"></p>
+    <p data-t="c2"></p>
+    <a class="go" href="#shop" data-t="c3">See the workshop</a>
+  </div>
+</section>
+
+<section id="bikes" aria-labelledby="h-bikes">
+  <h2 id="h-bikes" data-t="l0">Five roads, five bikes</h2>
+  <ul id="list"></ul>
+</section>
+
+<section id="shop" aria-labelledby="h-shop">
+  <div><h2 id="h-shop" data-t="w0">The workshop</h2><p data-t="w1"></p></div>
+  <ul id="jobs"></ul>
+</section>
+
+<section id="order" aria-labelledby="h-order">
+  <div><h2 id="h-order" data-t="o0">Your order</h2><ul id="items"></ul><p id="total"></p></div>
+  <form id="form" novalidate>
+    <fieldset><legend data-t="o1">First, a ride?</legend><div id="how"></div></fieldset>
+    <fieldset><legend data-t="o2">When do you come?</legend><div id="days"></div><div id="hours"></div></fieldset>
+    <label><span data-t="o3">Your name</span><input name="name" autocomplete="given-name" maxlength="40"></label>
+    <label><span data-t="o4">Something we should know (optional)</span><input name="note" maxlength="140"></label>
+    <button type="submit" class="go" data-t="o5">Send it on WhatsApp</button>
+    <p id="warn" role="status"></p>
+  </form>
+</section>
+
+<section id="visit" aria-labelledby="h-visit">
+  <h2 id="h-visit" data-t="v0">Come by, on foot is fine</h2>
+  <dl><div><dt data-t="v1">Saturday to Thursday</dt><dd><bdi>09:00 – 18:30</bdi></dd></div><div><dt data-t="v2">Friday</dt><dd data-t="v3">Closed, we ride</dd></div><div><dt data-t="v4">Where</dt><dd data-t="v5">Salamandre, Mostaganem, the green door by the sea road</dd></div><div><dt data-t="v6">Flat tyre on the way?</dt><dd data-t="v7">Push it in. We mend it while you drink a coffee.</dd></div></dl>
+  <p class="foot"><span data-t="z0">Concept website by Abdenour Ralmia. Dawra is an invented shop.</span> <span data-t="z1">Photos of the ground: Adobe Stock. 3D library: three.js.</span></p>
+</section>
+</main>
+<script type="module" src="shop.js"></script>
+</body>
+</html>
