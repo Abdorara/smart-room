@@ -164,3 +164,19 @@ Lessons of 29 December 2026, evening (`pump/`, the first Reel that explains a me
 - `python3 film2.py sheet 0,3,5.4 7 1` for stills, `run 0 468 fr 7 8721` for the film (about 45 minutes with one process; the pump takes 5 to 9 s a picture, the website 2). `mixp.py`: steel ball, spring, liquid that climbs, swirl from left to right, all from scratch; the music is `valse.py 15.6 val.wav --form MMMMMMCAAAAAD --seed 7 --tune 1`.
 - Put `sites/layl-abyad`, the two room pictures of `layl/` and the AR mark beside these files in one folder `site/`.
 
+
+
+Lessons of 2 January 2027 (Tarf, number 9): `tools/bread/` and `tarf/`
+- **A photo becomes a 3D object.** `tools/bread/fit.py` fits a smooth shape (length, width and height curves, `shape.py`) and a camera to the outline of one photo of a loaf, 4 points of error at 2000. `bake.py` then reads the crust out of the photo for every place of the shape, mirrors it where the photo sees nothing, and takes half of the light of the photo out. The result is a real crust that can be turned by 15 degrees and lit again. The same way works for fruit, stones, cushions, cheese, soap, shoes: everything that is round and has one good photo on white.
+- Faces of a cut: the outline of each slice in its photo is laid on one common outline (`face`, by angle and distance from the middle), so six photos of six breads fit the same loaf. For a slice of another shape (`khal`) take the middle out of it and paint the edge.
+- `sites/tarf/bread.js`: the mesh of every slice is made at the moment of the cut, the crust goes on without a seam because only the place in the picture moves. Crumb: nine steps of depth out of the brightness of the photo (`hole`). `ST.eye` brings the camera into one hole, `ST.p` and `ST.saw` are depth and stroke of the knife, `line()` gives the blade on the screen.
+- The page is cut by the same line: two layers with colour and name, the upper one has `clip-path` with the line of the blade. In the film the wall gets the same line, and so do the words (two copies with the two colours).
+- Cuts that follow each other faster than the crust changes its colour left the old bread on the face. The still pictures did not show it, only the film with one cut a second did: always test a movement at the speed of the beat.
+- After a drag with the mouse the browser still sends a click: remember that the hand was there (`run.mute`).
+- `tarf/foam.py` and `dough.py`: a dough cut open, in Blender. Bubbles as distances in a grid, the wall between two bubbles is half of the difference of the two nearest (real foam), marching cubes for every picture, translucent walls with a lamp below. 576x1024, 10 samples: 10 to 25 s a picture. Every second picture is rendered, `between.py` makes the others with optical flow (run it inside the folder `film/`).
+- `tarf/film.html` and `run.py`: one page holds the Blender pictures, both devices, wall and words; 420 pictures in 9 minutes with two processes. `PAGE=story` films the story.
+- `beats.py manouche`: gypsy jazz with two guitars, bass, brushes, accordion and clarinet. Letters: M night (vibraphone, clock, heart), H half night, A cafe, D end.
+- `tools/bread/bag.py`: a printed paper bag with folds, real slices as zeros, in the sun of a window. 2160x2700 in 4 minutes. `ROOM=1` leaves the bag out.
+- The machine has no rsync. In a chain with `&&` one missing program stops everything after it, also the log line: look at `git status` before the post goes out.
+- Google Maps was not among the tools. Shops came from goafricaonline.com/dz (bakeries, pages 2 and 5).
+- The runs of 30 December to 1 January failed because the usage limit of the account was reached, so nothing was made on these days.
