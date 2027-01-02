@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Dela;src:url(/site/dawra/fonts/dela.woff2)}html,body{margin:0;background:transparent}canvas{display:block;width:600px;height:375px}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.min.js"}}</script></head><body><canvas id="c"></canvas><script type="module">
+import { makeBike, IDS, L } from '/site/dawra/bike.js';
+const P={houma:'#ff5c1a',rih:'#0b3b2e',jbel:'#5a2bd6',trab:'#0c7f86',sghir:'#ffd000'}, ACC={houma:['basket','guards','bell'],rih:['bottle'],jbel:[],trab:['bottle'],sghir:['bell']};
+self.ready=(async()=>{ await document.fonts.load('40px Dela'); const b=self.b=await makeBike(document.querySelector('#c'),{still:1,alpha:1,paint:P,road:512,roads:['pavers','asphalt','leaves','stones','planks'].map(n=>'/tile_'+n+'.png')}); b.label('DAWRA','Dela'); b.R.setClearColor(0,0); b.wall.visible=b.road.visible=b.shade.visible=false; b.words.forEach(w=>w.m.visible=false);
+ const g=new b.T.Mesh(new b.T.PlaneGeometry(6,6).rotateX(-Math.PI/2),new b.T.ShadowMaterial({opacity:.30})); g.receiveShadow=true; b.scene.add(g); })();
+self.shot=(i,w,h)=>{ for(const k of ['basket','rack','guards','lamp','bottle','bell']) b.S.acc[k]=ACC[IDS[i]].includes(k)?1:0; Object.assign(b.view,{yaw:.30,el:.10,d:3.95,x:.03,y:.50,z:0,fov:22}); b.S.s=(i+.5)*L; b.place(); b.words.forEach(w=>w.m.visible=false); b.size(w,h,2); b.draw(); };
+</script></body></html>

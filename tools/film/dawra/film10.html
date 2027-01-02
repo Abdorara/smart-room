@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Dela;src:url(/site/dawra/fonts/dela.woff2)}@font-face{font-family:Archivo;src:url(/site/dawra/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000;position:relative;font-family:Archivo}
+.full{position:absolute;inset:0;width:1080px;height:1920px}#big{display:block}
+#dev{position:absolute;left:0;top:0;transform-origin:0 0;width:390px;height:844px}#scr{position:absolute;inset:0;border-radius:54px;overflow:hidden}#scr iframe{border:0;width:390px;height:844px;display:block;background:transparent}
+#rim{position:absolute;inset:-14px;border-radius:68px;box-shadow:inset 0 0 0 11px #0a0a0c,inset 0 0 0 14px #6d7076,inset 0 0 3px 15px #d9dce0,0 0 0 2000px #0000001f,0 26px 50px -4px #00000066,0 6px 14px #00000055}#isle{position:absolute;left:50%;top:9px;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#060607}
+#tap{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;background:#ffffff70;box-shadow:0 0 0 4px #fff,0 8px 22px #0006}
+.ln{position:absolute;left:60px;top:286px;font:400 96px/1.02 Dela;letter-spacing:-.012em;white-space:nowrap}.w{color:#fff;text-shadow:0 4px 34px #000b,0 0 3px #0006}.k{color:#0a0c0b}#b1{font-size:85px}#b0{left:44px;top:262px;background:#fff6e8;border-radius:36px;padding:24px 38px 34px;font-size:92px}
+.n{position:absolute;left:62px;top:232px;font:750 40px/48px Archivo;font-stretch:108%;display:flex;gap:16px;align-items:center;white-space:nowrap;color:#0a0c0b}.n img{height:40px;filter:brightness(0)}
+.pill{display:inline-block;background:#ffd45c;color:#14100a;border-radius:60px;font:400 96px/1 Dela;padding:14px 40px 22px}
+.kw{position:absolute;left:60px;top:292px;display:flex;align-items:center;gap:26px;font:800 46px/1.12 Archivo;font-stretch:108%;color:#0a0c0b;white-space:nowrap}
+.clue{position:absolute;left:44px;top:252px;background:#0c0d10;color:#fff;border-radius:38px;padding:30px 40px 36px}.clue div{font:400 80px/1.04 Dela;white-space:nowrap;margin-bottom:24px}.clue .pill{font-size:50px;padding:12px 30px 17px}
+</style><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.min.js"}}</script></head><body>
+<canvas id="big" class="full" width="1080" height="1920"></canvas>
+<div id="dev"><div id="scr"><iframe id="fp" width="390" height="844"></iframe></div><div id="rim"></div><i id="isle"></i></div>
+<div id="tap"></div>
+<div id="flash" class="full" style="background:#fff"></div><div id="dark" class="full" style="background:#05060a"></div>
+<img id="hub" class="full" alt="" style="transform-origin:50% 46.5%">
+<div id="sh" class="full" style="background:linear-gradient(#05070fd0,#05070f90 22%,#05070f00 38%)"></div>
+<div class="ln w" id="a0">Guess before<br>it stops.</div><div class="ln w" id="a1">It only sings<br>when you rest.</div><div class="ln w" id="a2">Push: three<br>teeth bite.</div>
+<div class="ln k" id="b0">It’s your<br>back wheel.</div>
+<div class="n" id="n"><img src="ar-logo-white.svg"><span>Website 10 of 100</span></div><div class="ln k" id="b1">Spin the wheel.<br>Change the bike.</div>
+<div class="kw" id="kw"><span class="pill">RIDE</span><span>Comment it and<br>try it yourself</span></div>
+<div class="clue" id="clue"><div>Number 11 knows<br>what time it is.</div><span class="pill">Follow for tomorrow</span></div>
+<script type="module">
+import { makeBike, L } from '/site/dawra/bike.js';
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)}, lerp=(a,b,t)=>a+(b-a)*t, e3=(a,b,x)=>{x=cl((x-a)/(b-a));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const LEN=self.LEN=14, CUT=6, SK=[['#0e8f59','#8fe9a9'],['#ff6a13','#ffc890'],['#c9e01f','#93b400'],['#f6b7a0','#dd5a36'],['#35a7ee','#c9ebff']].map(a=>({wall:a[0],word:a[1]}));
+// second at which each bike stands, and how long the wheel runs
+const ROLL=self.ROLL=[[8.5,.74],[9.5,.74],[10.5,.74],[11.5,.74],[12.5,.80]];
+let w,D,G,sim=CUT-.5;
+const run=u=>{ u=cl(u); const a=.10; return u<a?(u*u)*(2.55/(2*a))*.985:0.985*(1-.1275)*(1-Math.pow(1-(u-a)/(1-a),2.35))+.985*.1275+.015*u; }; // the finger pushes, then the wheel runs out
+const at=t=>{ let s=L*.5; for(const [q,d] of ROLL) s+=L*run((t-(q-d))/d)/run(1); return s; };
+const HUB=()=>{ const S=G.SH[D.IDS.indexOf(D.id)]; return {yaw:.30,el:.09,d:.30,x:S.RA[0]-.0005,y:S.R,z:.046}; };
+const near=t=>{ const a=1-e3(CUT-.04,CUT+1.30,t), b=e3(12.55,14.15,t); return Math.max(a,b); }, sig=t=>{ const q=Math.max(1-e3(CUT+.75,CUT+1.85,t), e3(12.5,13.7,t)); return 1.66*Math.exp(Math.log(3.6/1.66)*q); };
+self.go=async()=>{ await document.fonts.load('90px Dela'); await document.fonts.load('700 40px Archivo');
+  await new Promise(r=>{ $('#fp').onload=r; $('#fp').src='/site/dawra/index.html#en'; }); w=$('#fp').contentWindow; D=w.dawra; await D.ready; w.viewAt=0;
+  const st=w.document.createElement('style'); st.textContent='html,body,#ride{background:transparent!important}#stage{background:transparent!important;overflow:visible!important}#gl{visibility:hidden}#hint{opacity:0!important}html{scrollbar-width:none}.panel{background:var(--paint)}#wheel:focus-visible{outline:0}'; w.document.head.append(st); D.G.draw=()=>D.G.aim();
+  w.viewHook=v=>{ const q=self.NEAR||0; if(!q) return; const h=HUB(), d=Math.exp(lerp(Math.log(v.d),Math.log(h.d),q)), f=(d-h.d)/(v.d-h.d); for(const k of ['yaw','el']) v[k]=lerp(v[k],h[k],q); for(const k of ['x','y','z']) v[k]=lerp(h[k],v[k],f); v.d=d; };
+  G=await makeBike($('#big'),{still:1,paint:D.S.paint,shadow:3072,road:1536,roads:['pavers','asphalt','leaves','stones','planks'].map(n=>'/site/dawra/road-'+n+'.webp')}); G.skin(SK); ['HOUMA','RIH','JBEL','TRAB','SGHIR'].forEach((b,i)=>G.write(i,b,'Dela',400,[2.10,.84],.74,0)); G.label('DAWRA','Dela'); G.R.setPixelRatio(1); G.R.setSize(1080,1920,false); self.ok=1; };
+self.spin=t=>{ // extra turning of the wheel in the air: after the cut and before the end
+  return 8*.7*(1-Math.exp(-(t-CUT)/.7))*(t>CUT?1:0) + (t>12.5?Math.pow(t-12.5,2)*7:0); };
+self.clicks=[];
+function adv(to){ while(sim<to-1e-6){ const d=Math.min(1/120,to-sim), a=at(sim), b=at(sim+d); D.roll(b-a); const q=self.spin(sim+d)-self.spin(sim); D.S.th+=q; if(b-a<1e-5) D.S.crank+=0; sim+=d; D.tick(d); const n=Math.floor(D.S.th*24/(2*Math.PI)); if(n!==self.tk){ self.tk=n; self.clicks.push(+sim.toFixed(4)); } } }
+const show=(s,o)=>{ const e=$(s); e.style.opacity=o; e.style.visibility=o>.003?'visible':'hidden'; }, win=(t,a,b,i=.10,o=.10)=>sm(a,a+i,t)*(1-sm(b-o,b,t));
+self.moments=t=>{ if(t<CUT-.02) return 1; for(const [q,d] of ROLL) if(t>q-d-.02&&t<q-.10) return 7; if(t<CUT+.9||t>13.2) return 11; if(t<CUT+1.9||t>12.4) return 7; return 4; };
+self.hubAt=t=>t<CUT+.1?Math.min(181,Math.round(t*30)):0;
+self.frame=(t,jx=0,jy=0)=>{ const web=t>=CUT-.01; $('#big').style.visibility=web?'visible':'hidden';
+  if(web){ adv(t); self.NEAR=near(t); D.paint(); const A=D.S,B=G.S; B.s=A.s; B.th=A.th; B.crank=A.crank; B.lift=A.lift; Object.assign(B.acc,A.acc); Object.assign(G.view,D.G.view); G.place(); const s=sig(t), x0=540-195*s, y0=972-276*s; G.cam.near=.01; G.S.W=390; G.S.H=552; G.cam.aspect=390/552; G.aim(); G.cam.near=Math.max(.02,G.view.d*.05); G.cam.setViewOffset(390,552,-x0/s+jx/s,-y0/s+jy/s,1080/s,1920/s); G.cam.updateProjectionMatrix(); G.R.render(G.scene,G.cam);
+    $('#dev').style.transform=`translate(${x0}px,${y0}px) scale(${s})`; show('#dev',sm(2.75,2.15,s)); 
+    // the finger: lands on the near wheel and pulls it around
+    let o=0,px=0,py=0; for(const [q,d] of ROLL){ const u=t-(q-d); if(u>-.22&&u<.30&&q<12.1){ o=sm(-.22,-.12,u)*(1-sm(.14,.30,u)); const a=lerp(2.15,1.0,sm(-.02,.17,u)), R=G.WF.R*.93, p=D.G.project(G.WF.g.position.x+Math.cos(a)*R,G.WF.R+Math.sin(a)*R,.02); px=x0+p[0]*s; py=y0+p[1]*s; } } const tp=$('#tap'); tp.style.transform=`translate(${px}px,${py}px) scale(${o>.9?.9:1.15-.2*o})`; show('#tap',o);
+  } else { show('#dev',0); show('#tap',0); }
+  const back=sm(13.50,13.86,t), h=$('#hub'); show('#hub',t<CUT?1:back); if(t>12){ const u=sm(13.42,13.88,t); h.style.transform=`translate(0,${lerp(79,0,u)}px) scale(${lerp(.50,1,Math.pow(u,.8))})`; const r=u<1?lerp(330,536,u):lerp(536,1600,sm(13.88,14,t)); h.style.maskImage=h.style.webkitMaskImage=`radial-gradient(circle at 50% 46.5%,#000 ${r*.72}px,#0000 ${r}px)`; } else { h.style.transform='none'; h.style.maskImage=h.style.webkitMaskImage='none'; } show('#sh',t<CUT?1:sm(13.84,13.99,t));
+  show('#flash',t>=CUT?.55*Math.exp(-(t-CUT)/.09)*(t<CUT+.6):0); show('#dark',t>=5.86&&t<CUT?sm(5.86,5.94,t):0);
+  show('#a0',t<1.9?1-sm(1.78,1.9,t):0); show('#a1',win(t,2.0,3.88)); show('#a2',win(t,4.18,5.86)); show('#b0',win(t,6.32,7.38)); show('#n',win(t,7.52,11.94)); show('#b1',win(t,7.52,9.94)); show('#kw',win(t,9.98,11.94)); show('#clue',win(t,12.02,13.96,.1,.06));
+};
+</script></body></html>

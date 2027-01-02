@@ -180,3 +180,18 @@ Lessons of 2 January 2027 (Tarf, number 9): `tools/bread/` and `tarf/`
 - The machine has no rsync. In a chain with `&&` one missing program stops everything after it, also the log line: look at `git status` before the post goes out.
 - Google Maps was not among the tools. Shops came from goafricaonline.com/dz (bakeries, pages 2 and 5).
 - The runs of 30 December to 1 January failed because the usage limit of the account was reached, so nothing was made on these days.
+
+
+Lessons of 2 January 2027 (Dawra, number 10): `tools/bike/` and `dawra/`
+- **A whole bicycle out of numbers.** `sites/dawra/frame.js` holds five real geometries (stack, reach, angles, chain stay, wheel, teeth: the wheelbase and the 108 links of the chain come out right). Every bike has the same tubes with the same number of points, so one turns into the other point by point: `bike.js` mixes them by the place where the joint of two roads stands (`build`), the front wheel changes first, the back wheel last. 190 KB of code, no model file. The same way works for everything that exists in several shapes: chairs, glasses, lamps, bags, bottles, knives.
+- The world is one long strip of road, `S.s` metres. Wall, name, road and bike all follow from this one number. The roads are five photos of the ground in one array texture (`roads.py` makes them repeat: the cut follows the path where both sides differ least).
+- Tyres, knobs and side walls are made in the shader from two angles. When a round thing looks dull and dark, its faces are turned inside out: swap two corners of each triangle.
+- The page: a pinned stage with the bike, and panels that pass below it. Each panel has its own camera (whole bike, saddle with a tape, extras, hub). `wantView` turns the scroll into a number from 0 to 3.
+- An opaque bar over the top of a canvas made the browser lose the lower part of it in pictures. 98.5 percent of the colour is enough to stop that.
+- A capital I with serifs was read as a T. `write` in `bike.js` draws a plain bar in its place.
+- `dawra/hub.py` (Blender 5, `pip install bpy`): the inside of a freewheel. The pawls are not animated by hand: `track` lets the spring push each tip out until it touches the ramp, so every fall is at the right moment (on the beat) and the bite is a real contact. 648x1152, 14 samples, motion blur: 21 s a picture alone, 42 s beside another program. Start it first, it takes more than an hour for 6 seconds.
+- `dawra/film10.html`: the phone is a real window. The 3D scene is drawn once at 1080x1920 behind it, with the camera of the page (`setViewOffset` takes the part of the picture outside of the screen), and the page in the phone is see-through. So the road and the wall go on around the phone, and leaving the page needs no cut.
+- Fast spokes need 11 moments for each picture, and not more than 8 radians a second, or the blur falls apart into single lines.
+- `dawra/film20.html`: ten websites as cards in the spokes of a wheel, for the look back at number 10.
+- New in `beats.py`: `surf` (guitar on one string with the spring echo of an old amplifier, toms, 120 bpm; letters A, R roll, S stops, D).
+- At the cut from the dark to the light a bicycle bell rings (`bell` in `mix10.py`): one real sound of the thing marks the surprise.

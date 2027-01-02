@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fuller tracks for Reels: drums, bass and plucks made here from scratch, chords and tunes from real samples (FluidR3 GM), the chords breathe with the kick.
   python3 beats.py house 12 out.wav --seed 3 --form AABCAD
-Styles: manouche (gypsy jazz, 2 January 2027; form letters M night, H half night, A cafe), house, lofi, trap, funk (slapped bass, clavinet, wah guitar, brass; 29 December), rai (derbouka, accordion, keyboard tune; 29 December), italo, oriental (maqsum drums, lute and dulcimer on a hijaz tune), afro (afro house with a wooden log bass; its twelve layers can come in one by one, see khatwa/snd2.py). One letter of the form for each bar:
+Styles: surf (guitar on one string with a spring echo, toms, 2 January 2027; letters A, R roll, S stops, D), manouche (gypsy jazz, 2 January 2027; form letters M night, H half night, A cafe), house, lofi, trap, funk (slapped bass, clavinet, wah guitar, brass; 29 December), rai (derbouka, accordion, keyboard tune; 29 December), italo, oriental (maqsum drums, lute and dulcimer on a hijaz tune), afro (afro house with a wooden log bass; its twelve layers can come in one by one, see khatwa/snd2.py). One letter of the form for each bar:
   A everything   B break: only kick, deep bass and soft chords   C build-up: rolling claps, rising noise   D everything, with a fill that leads back to the first bar
 The track fills SECONDS exactly and loops without a gap (every tail runs over into the beginning)."""
 import sys, os, random, subprocess, tempfile, json, wave, numpy as np
@@ -375,6 +375,58 @@ def manouche(bars, form, bpm, r, sec):
     if start: g[a:b] = np.linspace(1, 0, b - a)[:, None] ** 2
     dry = ch * 5.2 + low * 2.2 + W('kick') * .55 + W('clap') * .7 + W('top') * .9; return (dry + verb(ch * .9 + W('clap') * .3, .9, lo=260, hi=6500) * .42) * g
 BPM['manouche'] = 120; FN['manouche'] = manouche
+
+def twang(m, d, bright=2600, bend=0.):
+    """One string of an electric guitar: hard plectrum near the bridge, two pickups, a little drive."""
+    f = hz(m); n = int((d + .5) * SR); P = SR / f; L = int(P); buf = rng.uniform(-1, 1, L); k = np.arange(L); buf = buf - np.roll(buf, max(1, int(L * .13))); out = np.zeros(n); y = buf.copy(); i = 0; damp = .5 - min(.10, 14. / f * .12)
+    while i < n:
+        q = y[:min(L, n - i)]; out[i:i + len(q)] = q; y = (y * (1 - damp) + np.roll(y, 1) * damp) * (.9965 if m > 52 else .9978); i += L
+    t = np.arange(n) / SR; fr = P / L; x = np.interp(np.arange(n) / fr * (1 + bend * np.exp(-t / .05)), np.arange(n), out, right=0); x = x - .55 * np.roll(x, int(P * .23)); x = flt(flt(x, 'highpass', 130), 'lowpass', bright); return np.tanh(x * 1.5) * np.clip((d + .10 - t) / .10, 0, 1) * np.minimum(1, t / .0012)
+def spring(x, d=1.5): # the spring tank of an old amplifier: echoes that chirp
+    n = len(x); o = np.zeros_like(x); r = np.random.default_rng(4)
+    for c in (0, 1):
+        t = tt(d); ir = np.zeros(len(t))
+        for k in range(1, 22): a = .034 * k + .004 * c; u = tt(.05); ch = np.sin(TAU * (2300 * u - 15000 * u * u)) * np.exp(-u / .014) * (.80 ** k) * (-1) ** k; i = int(a * SR); ir[i:i + len(ch)] += ch[:max(0, len(ir) - i)]
+        ir += r.normal(0, 1, len(t)) * np.exp(-t / .30) * .035; ir = flt(ir, 'bandpass', [240, 2500]); ir /= np.sqrt((ir ** 2).sum()); y = fftconvolve(np.concatenate([x[:, c]] * 2), ir)[n:2 * n]; o[:, c] = y
+    return o
+def surf(bars, form, bpm, r, sec):
+    """Surf guitar: a low tune on one string, picked fast, spring echo, tom drums. Letters: A tune, R the drums roll and the hand slides down, S stops and hits, D end."""
+    s = M.Song(bpm, 4); s.inst(0, 18, 84, 84, rev=35); s.inst(1, 33, 112, 60, rev=12); s.inst(2, 27, 84, 40, rev=50); m = Mix(sec); q = 60 / bpm; K0 = r.choice([0, 2, -2]); ks = []
+    P = r.choice([[(40, [52, 59, 64, 67]), (43, [55, 59, 62, 67]), (45, [57, 61, 64, 69]), (47, [54, 59, 63, 69])], [(40, [52, 59, 64, 67]), (45, [57, 60, 64, 69]), (43, [55, 59, 62, 67]), (47, [54, 59, 63, 69])]])
+    T1 = r.choice([[(0, 52, .5), (.5, 52, .25), (.75, 55, .25), (1, 57, .5), (1.5, 58, .25), (1.75, 59, .75), (2.5, 57, .25), (2.75, 55, .25), (3, 52, .5), (3.5, 50, .5)], [(0, 64, .25), (.25, 62, .25), (.5, 59, .5), (1, 57, .25), (1.25, 55, .25), (1.5, 52, 1), (2.5, 55, .25), (2.75, 57, .25), (3, 59, .5), (3.5, 62, .5)]])
+    T2 = [(0, 55, .5), (.5, 57, .25), (.75, 59, .75), (1.5, 62, .25), (1.75, 64, .75), (2.5, 62, .25), (2.75, 59, .25), (3, 57, .25), (3.25, 58, .25), (3.5, 59, .5)]
+    K, SN, H, RD = kick(140, 54, .03, .17, .6), snare(196, .15, 8200), hat(.03, 7600), hat(.20, 6400); tom = lambda f: (lambda t: np.sin(TAU * np.cumsum(f * (1 + .7 * np.exp(-t / .03))) / SR) * np.exp(-t / .13) + flt(noise(.45), 'bandpass', [300, 2200]) * np.exp(-t / .012) * .5)(tt(.45))
+    def pick(n, t, d, v, pan=0.): # long notes are played as a trembling hand
+        if d > .6:
+            for k in range(int(round(d / .125))): m.add('gtr', twang(n, .125 * q, 2500), (t + k * .125) * q, v * (.72 + .28 * (k % 2 == 0)) * (1 - .25 * k * .125 / d), pan)
+        else: m.add('gtr', twang(n, d * q * .96, 2700, .006), t * q, v, pan)
+    for b in range(bars):
+        F = form[b]; t0 = b * 4; R, N = P[b % 4]; R += K0; N = [n + K0 for n in N]
+        if F in 'ADR':
+            for k in range(8):
+                if F == 'R' and k >= 4: continue
+                s.n(1, t0 + k / 2, .42, R + (0, 0, 7, 7, 12, 12, 7, 5)[k], 108 if k % 2 == 0 else 92)
+            for o, n, d in (T1 if b % 2 == 0 else T2):
+                if F == 'R' and o >= 2: continue
+                pick(n + K0, t0 + o, d, .78)
+            for o in (.5, 1.5, 2.5, 3.5):
+                if not (F == 'R' and o > 2): s.chord(2, t0 + o, .16, [n + 12 for n in N[1:]], 84, .010); s.chord(0, t0 + o, .12, N[1:], 62)
+            for o in (0, 2): m.add('kick', K, (t0 + o) * q, .95); ks.append((t0 + o) * q)
+            for o in (1, 1.5, 3): (F == 'R' and o > 2) or m.add('sn', SN, (t0 + o) * q, .74 if o != 1.5 else .50)
+            for k in range(8): m.add('top', RD if k % 2 == 0 else H, (t0 + k / 2) * q, .17 if k % 2 == 0 else .13, .25)
+        if F == 'R': # down the neck, and the toms
+            for k in range(16): m.add('gtr', twang(64 + K0 - k * .9, .12 * q, 2800), (t0 + 2 + k * .125) * q, .50 + .010 * k, -.1)
+            for k in range(8): m.add('sn', tom((210, 210, 165, 165, 128, 128, 96, 96)[k]), (t0 + 2 + k / 4) * q, .62 + .03 * k, (-.3 + .09 * k)); m.add('sn', SN, (t0 + 2 + k / 4) * q, .16 + .04 * k)
+        if F == 'S':
+            for o, v in ((0, 1.), (1.5, .8), (2, .9)): s.chord(2, t0 + o, .30, [N[0]] + [n + 12 for n in N[1:]], 112, .012); s.n(1, t0 + o, .35, R, 116); m.add('kick', K, (t0 + o) * q, v); m.add('sn', SN, (t0 + o) * q, .6 * v); [m.add('gtr', twang(n + K0, .32 * q), (t0 + o) * q + .004 * i, .46) for i, n in enumerate((40, 47, 52))]
+            for k in range(8): m.add('top', H, (t0 + k / 2) * q, .10, .25)
+            for o, n, d in ((2.5, 59, .25), (2.75, 58, .25), (3, 57, .25), (3.25, 55, .25), (3.5, 54, .25), (3.75, 51, .25)): pick(n + K0, t0 + o, d, .72)
+            for k in range(4): m.add('sn', tom((190, 150, 120, 96)[k]), (t0 + 3 + k / 4) * q, .55, -.2 + .15 * k)
+        if F == 'D': [m.add('sn', tom((210, 165, 128, 96)[k]), (t0 + 3 + k / 4) * q, .6, -.2 + .15 * k) for k in range(4)]
+        if b == 0: m.add('fx', flt(noise(1.6), 'highpass', 3800) * np.exp(-tt(1.6) / .42), 0, .20)
+    ch = gm(s, bpm, bars * 4, sec); low = eq(ch, 'lowpass', 220); ch = eq(ch, 'highpass', 200); W = m.bus; G = W('gtr'); n = m.n; t = np.arange(n) / SR; tr = (1 + .16 * np.sin(TAU * (round(6.4 * sec) / sec) * t))[:, None]
+    G = (G + echo(G, .105, .30, 2)) * tr; G = G + .55 * eq(G, 'lowpass', 700); return G * .60 + spring(G) * .20 + low * 2.4 + ch * 2.0 + W('kick') * .72 + W('sn') * .50 + W('top') * .85 + W('fx') * .8 + verb(W('sn') * .4, .7) * .5
+BPM['surf'] = 120; FN['surf'] = surf
 
 def master(x, out):
     d = tempfile.mkdtemp(); x = x / np.abs(x).max() * .8; w = wave.open(d + '/r.wav', 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); y = np.concatenate([x, x, x]); w.writeframes((y * 32767).astype(np.int16).tobytes()); w.close(); sec = len(x) / SR
