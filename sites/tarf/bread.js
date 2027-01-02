@@ -103,7 +103,7 @@ export async function makeBread(canvas, { base = '', size: kind = '', small = fa
   function begin(id, th) { // the knife is put down: in front of it there is a slice now
     if (slice) return; nextId = id; const t0 = TF-th/L, g = new T.Group(), sk = new T.Mesh(skinGeo(t0, TF, SNT, 0), crustMat(nowId)); sk.material.U.off.value = -uOff(); const fa = new T.Mesh(capGeo(TF, 0, 1, 0), M[nowId]), ba = new T.Mesh(capGeo(t0, 0, -1, -th), M[nowId]);
     for (const m of [sk, fa, ba]) { m.castShadow = m.receiveShadow = true; m.position.z = 0; g.add(m); } loaf.add(g); slice = { g, sk, fa, ba, th, a: 0, w: 0, id: nowId, t: 0, y: 0, x: 0, z: 0, land: 0 };
-    moved += th; back = th; body.position.z = -th; bodySkin.material.U.off.value = -uOff(); bodyFace.material = M[id]; grade(bodySkin.material.U, 'A', nowId); grade(bodySkin.material.U, 'B', id); bodySkin.material.U.wave.value = 9;
+    moved += th; back = th; body.position.z = -th; bodySkin.material.U.off.value = -uOff(); bodyFace.material = M[id]; grade(bodySkin.material.U, 'A', nowId); grade(bodySkin.material.U, 'B', id); bodySkin.material.U.wave.value = 9; ST.wave = 9;
     for (const d of down) d.go = 1; // the older slices make room
   }
   const ST = { p: 0, saw: 0, lift: 1, kx: 0, hx: 0, hy: 0, wave: 9, cut: 0, th: .127, t: 0, yaw: 0, tilt: 0 };
@@ -112,7 +112,9 @@ export async function makeBread(canvas, { base = '', size: kind = '', small = fa
   // ---- camera
   let W = 1, Hh = 1, view = { yaw: -.52, el: .46, d: 13, fov: 20, x: 0, y: 0 };
   function size(w, h, dpr) { W = w; Hh = h; R.setPixelRatio(dpr); R.setSize(w, h, false); cam.aspect = w/h; frame(); }
-  function frame() { const v = view, yaw = v.yaw+ST.yaw, el = v.el+ST.tilt; cam.fov = v.fov; cam.position.set(Math.sin(yaw)*Math.cos(el), Math.sin(el), Math.cos(yaw)*Math.cos(el)).multiplyScalar(v.d); const t = new T.Vector3(0, .42, -.25); cam.position.add(t); cam.lookAt(t); cam.setViewOffset(W, Hh, -v.x*W, -v.y*Hh, W, Hh); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+  const aim = new T.Vector3(), home = new T.Vector3(0, .42, -.25); // ST.eye brings the camera close: k 1 is there, 0 is the usual place
+  function frame() { const v = view, e = ST.eye, k = e ? e.k : 0, yaw = mix(v.yaw+ST.yaw, e ? e.yaw : 0, k), el = mix(v.el+ST.tilt, e ? e.el : 0, k), d = e ? v.d*Math.pow(e.d/v.d, k) : v.d; cam.fov = v.fov; cam.near = Math.min(1, d*.12); aim.copy(home); if (e) aim.lerp(P0.set(...e.to), 1-Math.pow(1-k, 3)); cam.position.set(Math.sin(yaw)*Math.cos(el), Math.sin(el), Math.cos(yaw)*Math.cos(el)).multiplyScalar(d).add(aim); cam.lookAt(aim); cam.setViewOffset(W, Hh, -v.x*W*(1-k), -v.y*Hh*(1-k), W, Hh); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
+  const P0 = new T.Vector3();
   const P = new T.Vector3(), edge = (x, y, z) => { P.set(x, y, z); knife.localToWorld(P); P.project(cam); return [(P.x*.5+.5)*W, (.5-P.y*.5)*Hh]; };
   function line() { knife.updateWorldMatrix(true, false); const a = edge(-2.6, .0, 0), b = edge(-.3, .0, 0); return [...a, ...b]; }
   const spot = (x, y, z) => { P.set(x, y, z); loaf.localToWorld(P); P.project(cam); return [(P.x*.5+.5)*W, (.5-P.y*.5)*Hh]; };
@@ -131,7 +133,7 @@ export async function makeBread(canvas, { base = '', size: kind = '', small = fa
     const y = ST.p > 0 ? mix(H+.05, -.012, ST.p) : 0, hov = H+.17+.025*Math.sin(ST.t*1.9)+ST.hy, gone = ST.cut > 0 ? 1 : 0;
     ST.ky = ST.p > 0 ? mix(y, hov, ST.lift*(1-ST.p)) : (ST.ky === undefined ? hov : ST.ky+(hov-ST.ky)*Math.min(1, dt*6.5)); if (ST.p <= 0 && Math.abs(hov-ST.ky) > .02) busy = 2; if (ST.cut) ST.cut = Math.max(0, ST.cut-dt*2);
     const th = slice ? slice.th : ST.th, zk = slice ? -th : mix(-ST.th, -back-ST.th, 0); ST.kz = ST.kz === undefined ? zk : ST.kz+(zk-ST.kz)*Math.min(1, dt*(slice ? 40 : 9));
-    knife.position.set(1.42+ST.kx+ST.hx*(1-ST.p)+ST.out*(ST.side ?? 1.15), ST.ky, slice ? zk : ST.kz); knife.rotation.set(slice ? 0 : .10*ST.lift, 0, mix(.0, -.11, ST.lift)+ST.kx*.02); knife.visible = !ST.noKnife;
+    knife.position.set(1.42+ST.kx+ST.hx*(1-ST.p)+ST.out*(ST.side ?? 1.15), ST.ky, slice ? zk : ST.kz); knife.rotation.set(slice ? 0 : .10*ST.lift, 0, mix(.0, -.11, ST.lift)+ST.kx*.02); knife.visible = !ST.noKnife; if (ST.free) { knife.position.set(...ST.free.p); knife.rotation.set(...ST.free.r); }
     return busy;
   }
   function paint() { loaf.updateMatrixWorld(true); const c = Math.cos(loaf.rotation.y), s0 = Math.sin(loaf.rotation.y); let i = 0; const bz = body.position.z; blob(i++, 0, bz-.80, .64, .72, loaf.rotation.y, .95);
@@ -139,5 +141,5 @@ export async function makeBread(canvas, { base = '', size: kind = '', small = fa
     for (let j = 0; j < NC; j++) { const c = cr[j]; A.setScalar(Math.max(1e-5, c.s)); cm.compose(c.p, cq.setFromEuler(c.r), A); crumbs.setMatrixAt(j, cm); } crumbs.instanceMatrix.needsUpdate = true; frame(); R.render(S, cam); }
   const cm = new T.Matrix4(), cq = new T.Quaternion();
   grade(bodySkin.material.U, 'A', 'qamh'); ids.forEach(b => R.initTexture(tex[b]));
-  return { T, R, scene: S, cam, loaf, knife, key, view, ST, tex, crust, floor, ao, begin, finish, set, size, tick, paint, line, spot, drop, get slice() { return slice; }, get down() { return down; }, get id() { return nowId; }, clear() { for (const d of down.splice(0)) loaf.remove(d.g); if (slice) { loaf.remove(slice.g); slice = null; } back = 0; body.position.z = 0; }, busy: () => !!slice || back > .0005 || down.some(d => d.fall) };
+  return { T, R, scene: S, cam, loaf, knife, key, view, ST, tex, crust, floor, ao, begin, finish, set, size, tick, paint, line, spot, drop, get slice() { return slice; }, get down() { return down; }, get id() { return nowId; }, clear() { for (const c of cr) c.s = 0; for (const d of down.splice(0)) loaf.remove(d.g); if (slice) { loaf.remove(slice.g); slice = null; } back = 0; body.position.z = 0; }, busy: () => !!slice || back > .0005 || down.some(d => d.fall) };
 }

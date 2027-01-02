@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fuller tracks for Reels: drums, bass and plucks made here from scratch, chords and tunes from real samples (FluidR3 GM), the chords breathe with the kick.
   python3 beats.py house 12 out.wav --seed 3 --form AABCAD
-Styles: house, lofi, trap, funk (slapped bass, clavinet, wah guitar, brass; 29 December), rai (derbouka, accordion, keyboard tune; 29 December), italo, oriental (maqsum drums, lute and dulcimer on a hijaz tune), afro (afro house with a wooden log bass; its twelve layers can come in one by one, see khatwa/snd2.py). One letter of the form for each bar:
+Styles: manouche (gypsy jazz, 2 January 2027; form letters M night, H half night, A cafe), house, lofi, trap, funk (slapped bass, clavinet, wah guitar, brass; 29 December), rai (derbouka, accordion, keyboard tune; 29 December), italo, oriental (maqsum drums, lute and dulcimer on a hijaz tune), afro (afro house with a wooden log bass; its twelve layers can come in one by one, see khatwa/snd2.py). One letter of the form for each bar:
   A everything   B break: only kick, deep bass and soft chords   C build-up: rolling claps, rising noise   D everything, with a fill that leads back to the first bar
 The track fills SECONDS exactly and loops without a gap (every tail runs over into the beginning)."""
 import sys, os, random, subprocess, tempfile, json, wave, numpy as np
@@ -344,6 +344,36 @@ def rai(bars, form, bpm, r, sec):
     ba = W('bass'); ba = ba * .46 + eq(np.tanh(ba * 3), 'bandpass', [160, 1400]) * .28
     return W('kick') * .56 + ba + ch * 5.0 * g + W('pl') * 1.2 * g + W('dr') * .95 + W('clap') * .85 + W('top') * 1.1 + W('fx') + wet * .48 * g
 BPM['rai'] = 116; FN['rai'] = rai
+
+def manouche(bars, form, bpm, r, sec):
+    """Gypsy jazz from a small cafe (2 January 2027): two guitars play the pump, short on two and four, upright bass, brushes, accordion and clarinet share a swinging tune.
+    M is the night before: vibraphone, a low string, a clock, a slow heart. H is half night, half cafe: everybody starts on beat three."""
+    s = M.Song(bpm, 4); s.inst(0, 25, 108, 30, rev=22); s.inst(1, 26, 92, 98, rev=26); s.inst(2, 32, 118, 64, rev=12); s.inst(3, 21, 92, 78, rev=40); s.inst(4, 71, 84, 50, rev=46); s.inst(5, 11, 96, 58, rev=95); s.inst(6, 44, 70, 64, rev=80); m = Mix(sec); q = 60 / bpm; K0 = r.choice([0, 0, 2, -2]); ks = []
+    CH = {'Am': (45, [60, 64, 66, 69]), 'Dm': (38, [57, 59, 65, 69]), 'E': (40, [56, 62, 64, 71]), 'F': (41, [57, 60, 63, 69]), 'B': (47, [57, 63, 66, 69])}
+    prog = r.choice([['Am', 'Am', 'Dm', 'Am', 'B', 'E', 'Am'], ['Am', 'Am', 'Dm', 'Am', 'F', 'E', 'Am'], ['Am', 'Dm', 'E', 'Am', 'B', 'E', 'Am']])
+    L = .667; tune = [(0, 76, L), (L, 81, .33), (1, 84, L), (1 + L, 83, .33), (2, 81, L), (2 + L, 80, .33), (3, 81, L), (3 + L, 76, .33), (4, 77, L), (4 + L, 81, .33), (5, 86, L), (5 + L, 84, .33), (6, 83, L), (6 + L, 81, .33), (7, 76, .9), (8, 78, L), (8 + L, 81, .33), (9, 84, L), (9 + L, 83, .33), (10, 80, L), (10 + L, 83, .33), (11, 86, L), (11 + L, 80, .33), (12, 81, L), (12 + L, 84, .33), (13, 88, .8)]
+    start = next((b * 4 + (2 if F == 'H' else 0) for b, F in enumerate(form) if F != 'M'), 0); brush = lambda d, g: flt(noise(d), 'bandpass', [1900, 7600]) * np.sin(np.pi * np.clip(tt(d) / d, 0, 1)) ** .7 * g; T, H = rim(), hat(.05, 7600); knock = lambda: flt(noise(.05), 'bandpass', [900, 3600]) * np.exp(-tt(.05) / .007)
+    night = [(0, 69), (1.5, 76), (3, 77), (4, 75), (5.5, 76), (7, 72), (8, 69), (9, 76), (9.667, 81), (10, 80), (11, 77), (11.667, 76), (12, 75), (12.5, 76), (13, 77)]
+    for t, n in night:
+        if t < start - .6: s.n(5, t, 2.2, n + K0, 62 + int(t * 2.4)); (t % 2 == 0 and s.n(5, t, 2, n + K0 - 12, 50))
+    for b in range(0, int(start), 2): s.n(6, b, 1.95, 45 + K0, 46 + 3 * b); s.n(6, b, 1.95, (52 if b % 4 else 53) + K0, 36 + 3 * b)
+    for k in range(int((start - .6) * 2)): m.add('top', T, k * .5 * q, .10 if k % 2 else .17, .4 if k % 2 else -.4)
+    for k in range(int(start - .6)): g = .30 + .03 * k; m.add('kick', kick(74, 40, .05, .20, .0), k * q, g); m.add('kick', kick(68, 38, .05, .16, .0), (k + .26) * q, g * .6)
+    for i in range(int(bars * 4 - start)):
+        R, N = CH[prog[(i // 2) % 7]]; t = start + i; N = [n + K0 for n in N]; R += K0; last = i >= bars * 4 - start - 1
+        s.n(2, t, .82, R if i % 2 == 0 else R + 7 if R < 42 else R - 5, 112)
+        if i % 2 == 0: s.chord(0, t, .26, N[:2], 62, .010); s.chord(1, t, .22, N[:2], 50, .010)
+        else: s.chord(0, t, .15, N, 112, .014); s.chord(1, t + .008, .13, [n + (12 if k == 0 else 0) for k, n in enumerate(N)], 98, .012); m.add('clap', knock(), t * q, .34, -.3)
+        s.chord(0, t + .70, .10, N[::-1][:3], 52, .008); m.add('top', brush(.30, 1), t * q, .15, .2); m.add('top', brush(.13, 1), (t + .64) * q, .11, -.2); m.add('kick', kick(110, 46, .03, .13, .15), t * q, .34 if i % 2 == 0 else .16); i % 2 and m.add('top', H, t * q, .16, .3)
+    for o, n, d in tune:
+        t = start + o
+        if t >= bars * 4: continue
+        n += K0; s.n(3, t, d * .92, n, 104 if o % 1 == 0 else 92); s.n(4, t + .01, d * .9, n - 12 if o < 4 or o >= 8 else n, 88)
+        if d > .75: s.n(3, t, d, n - 5, 78)
+        if o in (0, 4, 8): s.n(3, t, .2, n - 1, 60)
+    ch = gm(s, bpm, bars * 4, sec); low = eq(ch, 'lowpass', 190); ch = eq(ch, 'highpass', 120); W = m.bus; g = np.ones((m.n, 1)); a, b = int((start - .55) * q * SR), int(start * q * SR); g[a:b] = np.linspace(1, 0, b - a)[:, None] ** 2
+    dry = ch * 5.2 + low * 2.2 + W('kick') * .55 + W('clap') * .7 + W('top') * .9; return (dry + verb(ch * .9 + W('clap') * .3, .9, lo=260, hi=6500) * .42) * g
+BPM['manouche'] = 120; FN['manouche'] = manouche
 
 def master(x, out):
     d = tempfile.mkdtemp(); x = x / np.abs(x).max() * .8; w = wave.open(d + '/r.wav', 'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); y = np.concatenate([x, x, x]); w.writeframes((y * 32767).astype(np.int16).tobytes()); w.close(); sec = len(x) / SR
