@@ -1,6 +1,7 @@
 // Newest first. One entry for each website: the folder has the same name as id, and thumbs/ holds id-d.jpg (1200x750) and id-m.jpg (468x960).
 // bg and ink are the colours of the band, line says what a visitor can do on the site.
 self.WORKS = [
+  { id: 'tarf', name: 'Tarf', kind: 'Bakery', line: 'Saw through a real loaf with your finger. Every cut opens another bread, and the page is cut by the same knife.', bg: '#c23a1a', ink: '#ffd98a' },
   { id: 'lamaa', name: 'Lamaa', kind: 'Car wash', line: 'A dusty car fills the screen. Wipe what you want washed with your finger, pay for that, then write on the back window.', bg: '#0a55d6', ink: '#ffffff' },
   { id: 'hdida', name: 'Hdida', kind: 'Gym', line: 'Tap a plate and it slams onto the bar. The plan and the price change with the weight. Then swipe up and lift it.', bg: '#ffcc00', ink: '#151516' },
   { id: 'layl-abyad', name: 'Layl Abyad', kind: 'Perfume shop', line: 'Press the bottle and the mist writes the name of the perfume. Blow it away with your finger, then pick another hour of the night.', bg: '#3a1480', ink: '#fff0dc' },
