@@ -1,0 +1,77 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bagel;src:url(/site/tarf/fonts/bagel.woff2)}@font-face{font-family:Familjen;src:url(/site/tarf/fonts/familjen.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000;position:relative;font-family:Familjen}
+.full{position:absolute;inset:0;width:1080px;height:1920px}
+.wall::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 30% 18%,#ffffff26,#fff0 55%),radial-gradient(130% 80% at 60% 110%,#00000038,#0000 60%)}
+.dev{position:absolute;left:0;top:0;transform-origin:0 0}iframe{position:absolute;border:0;left:0;top:0;transform-origin:0 0}
+#desk{width:1500px;height:960px;border-radius:44px;background:linear-gradient(160deg,#4a4b50,#101012 26%,#060607 70%,#35363b);box-shadow:0 3px 0 #ffffff38 inset,0 90px 150px -20px #1a050688,0 20px 46px #1a050655}#desk>div{position:absolute;left:30px;top:30px;width:1440px;height:900px;border-radius:18px;overflow:hidden}
+#ph{width:418px;height:872px;border-radius:70px;background:linear-gradient(120deg,#e4dfd9,#8d8883 12%,#4d4a48 40%,#1f1e1e 60%,#a39e99 90%,#f4efe9);box-shadow:0 60px 90px -8px #1a0506a0,0 16px 34px #1a050670}#ph::before{content:"";position:absolute;inset:4px;border-radius:66px;background:#060606}#ph>div{position:absolute;left:14px;top:14px;width:390px;height:844px;border-radius:56px;overflow:hidden}
+#isle{position:absolute;left:50%;top:26px;width:100px;height:27px;margin-left:-50px;border-radius:15px;background:#050505}
+.n{position:absolute;left:62px;top:240px;font:700 40px/48px Familjen;display:flex;gap:16px;align-items:center;white-space:nowrap}.n img{height:40px;width:auto;display:block}
+.ln{position:absolute;left:58px;top:306px;font:400 92px/.98 Bagel;white-space:nowrap}
+#a0,#a1,#a2,#a3{color:#fff;text-shadow:0 3px 26px #000a}.b1{font-size:116px!important}#blade{position:absolute;left:0;top:-200px;width:1500px;height:2320px;background:repeating-linear-gradient(93deg,#fff0 0 5px,#ffffff2e 6px 8px,#0000001c 9px 13px),linear-gradient(100deg,#f6f8fb,#aeb4bd 9%,#e9edf2 20%,#8d939c 46%,#d9dde3 70%,#767c86);visibility:hidden;--z:36px;clip-path:var(--saw)}.plate{position:absolute;left:50%;top:1330px;transform:translateX(-50%);background:#fff4e0;color:#2a0f05;font:400 78px/1 Bagel;padding:26px 40px 32px;border-radius:34px;white-space:nowrap}
+.kw{position:absolute;left:58px;top:1330px;font:700 42px/1.1 Familjen;white-space:nowrap}.kw b,.pill{display:inline-block;background:#ffd45c;color:#3a1204;border-radius:30px;font:400 96px/1 Bagel;padding:16px 32px 24px}.kw b{margin:14px 0 16px -4px;display:table}
+.clue{position:absolute;left:46px;top:300px;background:#1c0e06;color:#fff4e0;border-radius:36px;padding:30px 40px 38px;text-shadow:none}.clue div{font:400 92px/.98 Bagel;white-space:nowrap;margin-bottom:26px}.clue .pill{font-size:54px;padding:14px 28px 20px}
+#tap{position:absolute;left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;background:#ffffff66;box-shadow:0 0 0 3px #ffffffcc,0 6px 16px #0006;opacity:0}
+#cur{position:absolute;left:0;top:0;width:54px;height:54px;filter:drop-shadow(0 5px 6px #0007)}
+</style></head><body>
+<div id="w0" class="full wall"></div><div id="w1" class="full wall"></div>
+<div class="dev" id="desk"><div><iframe id="fd" width="1440" height="900"></iframe></div></div>
+<div class="dev" id="ph"><div><iframe id="fp" width="390" height="844"></iframe></div><i id="isle"></i></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15.5 11.2-6.7 1.1 3.9 7.1-3.1 1.7-3.9-7.2L4.6 21z" fill="#0b0b0b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><div id="tap"></div>
+<div id="dark" class="full" style="background:#050301"></div>
+<div id="blade"></div>
+<img id="foam" class="full" alt="">
+<div id="shade" class="full" style="background:linear-gradient(#05070fcc,#05070f88 26%,#05070f00 40%)"></div>
+<div class="ln" id="a0">Where is this?</div><div class="ln" id="a1">4 a.m.<br>It wakes up.</div><div class="ln" id="a2">Yeast eats sugar,<br>breathes out gas.</div><div class="ln" id="a3">Heat. The walls<br>set and tear.</div>
+<div class="plate" id="b0">You were inside a loaf.</div>
+<div id="T0" class="full words"><div class="n"><img src="ar-logo-white.svg"><span>Website 9 of 100</span></div><div class="ln b1">Cut the bread.<br>Find the menu.</div><div class="kw">Comment<b>BREAD</b>and try it yourself</div><div class="clue"><div>Number 10 never<br>stands still.</div><span class="pill">Follow for tomorrow</span></div></div><div id="T1" class="full words"></div>
+<script>
+const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)}, mj=x=>{x=cl(x);return x*x*x*(10-15*x+6*x*x)}, lerp=(a,b,t)=>a+(b-a)*t;
+const LEN=14, D0=7; // the knife comes at 7
+// cuts: second at which the slice gives way, the bread behind it, how long the knife needs
+const CUTS=[[9,'qamh',.62],[10,'smid',.62],[11,'jouz',.62],[12,'khmir',.62]];
+const LUM={qamh:'#fff4e0',dar:'#fdf8e2',smid:'#4a1403',jouz:'#ffeadf',khal:'#3a1a0c',khmir:'#0b2350'}, BG={qamh:'#c23a1a',smid:'#ffc02e',jouz:'#7a1233',khmir:'#9cc4ec'};
+const HOLE=[-.272,.462,0]; const win=()=>[$('#fd').contentWindow,$('#fp').contentWindow];
+let sim=D0-.4;
+self.go=async()=>{ $('#T1').innerHTML=$('#T0').innerHTML; { let z='polygon('; for(let i=0;i<=34;i++){ const y=i/34*100; z+=`${i%2?0:34}px ${y}%,`; } $('#blade').style.setProperty('--saw',z+'100% 100%,100% 0)'); } await document.fonts.load('80px Bagel'); await document.fonts.load('700 40px Familjen');
+ await Promise.all(['#fd','#fp'].map(s=>new Promise(r=>{$(s).onload=r;$(s).src='/site/tarf/index.html#en'}))); await Promise.all(win().map(w=>w.tarf.ready));
+ const im=new Image(); im.src='big-khmir.jpg'; await im.decode();
+ win().forEach((w,k)=>{ const T=w.tarf,B=T.B; const s=w.document.createElement('style'); s.textContent='html{scrollbar-width:none}#hint{display:none!important}'; w.document.head.append(s); if(k){ const t=B.tex.khmir; t.dispose(); t.image=im; t.needsUpdate=true; } });
+ // the page starts on sourdough
+ win().forEach(w=>{ const T=w.tarf; T.cut('khmir',.2); for(let i=0;i<300;i++) T.tick(1/60); T.B.clear(); T.B.set('khmir'); T.B.ST.wave=9; T.tick(1/60); T.paint(); }); self.ok=1; };
+function near(t){ // how close the camera is: 1 in the hole
+  const a=Math.pow(1-cl((t-D0+.04)/1.65),1.9), b=mj((t-12.55)/1.55); return Math.max(a,b); }
+function step(t,d){ win().forEach((w,k)=>{ const T=w.tarf,B=T.B;
+   for(const [c,id,l] of CUTS) if(c-l>=t-1e-9&&c-l<t+d-1e-9) T.cut(id,l);
+   if(k){ const q=near(t+d); B.ST.eye=q>1e-4?{k:q,yaw:-.10,el:.10,d:.52,to:HOLE}:null; B.ST.noKnife=t+d<D0+.7; if(t+d>12.6) B.ST.side=1.15+3*sm(12.6,13,t+d); }
+   T.tick(d); }); }
+function adv(to){ while(sim<to-1e-6){ const d=Math.min(1/120,to-sim); step(sim,d); sim+=d; } }
+const show=(s,o)=>{ const e=$(s); e.style.opacity=o; e.style.visibility=o>0?'visible':'hidden'; }, win2=(t,a,b,i=.10,o=.10)=>sm(a,a+i,t)*(1-sm(b-o,b,t)), pop=(t,a)=>{const x=t-a; return x<0?0:1-Math.exp(-x*11)*Math.cos(x*17)*1;};
+self.moments=t=>t<D0-.05?1:(near(t)>.01||CUTS.some(c=>t>c[0]-c[2]-.1&&t<c[0]+.5))?4:2;
+self.frame=(t)=>{ // one picture
+  const A=t<D0; show('#foam',A?1:0); if(A) { $('#blade').style.visibility='hidden'; const f=$('#foam'); f.style.maskImage=f.style.webkitMaskImage='none'; } $('#dark').style.visibility='hidden';
+  if(!A||self.force){ adv(t); win().forEach(w=>w.tarf.paint()); place(t); }
+  show('#shade',A?1:0); show('#a0',win2(t,-1,1.45)); show('#a1',win2(t,1.5,3.0)); show('#a2',win2(t,3.05,4.95)); show('#a3',win2(t,5.0,6.62)); ['a0','a1','a2','a3'].forEach((e,i)=>{ const s=[-1,1.5,3.05,5][i]; $('#'+e).style.transform=`translateY(${(1-pop(t,s))*34}px)`; });
+  show('#b0',win2(t,D0+.28,D0+1.30,.08,.12)); $('#b0').style.transform=`translateX(-50%) scale(${.82+.18*pop(t,D0+.28)})`;
+  for(const w of ['#T0 ','#T1 ']){ show(w+'.b1',win2(t,8.62,12.30)); $(w+'.b1').style.transform=`translateY(${(1-pop(t,8.62))*40}px)`; show(w+'.kw',win2(t,8.85,12.30)); const q=$(w+'.kw b'); q.style.transform=`scale(${1+.05*Math.exp(-((t%1))*6)*(t>9?1:0)})`; q.style.transformOrigin='0 50%'; show(w+'.clue',win2(t,12.36,14.4)); $(w+'.clue').style.transform=`translateY(${(1-pop(t,12.36))*40}px)`; show(w+'.n',(t>D0-.06&&t<D0+1.7)||(t>12.72&&t<13.4)?0:1); }
+  const wd=win()[0], id=wd.tarf?wd.tarf.id:'khmir', on=!A&&wd.tarf.run.on&&$('#w1').style.visibility==='visible', T1=$('#T1'), paint=(e,c,logo)=>{ e.style.color=c; e.querySelector('.n img').style.filter=logo?'none':'brightness(0) opacity(.8)'; };
+  const deep=t>13.05; paint($('#T0'),A||deep?'#fff':LUM[id],A||deep||id==='qamh'||id==='jouz'); $('#T0').style.textShadow=A||deep?'0 2px 18px #0009':'none'; const cut=on?CUTS.filter(c=>c[0]-c[2]<=t+.02).pop():null; T1.style.display=on&&cut?'block':'none'; if(on&&cut){ paint(T1,LUM[cut[1]],cut[1]==='qamh'||cut[1]==='jouz'); T1.style.clipPath=$('#w1').style.clipPath; $('#T0').style.clipPath=self.under; } else $('#T0').style.clipPath='none';
+};
+const DESK=[18,560,.666], PH=[640,968,.985], BIG=1080/390;
+function place(t){ const k=near(t), T=t-D0, wd=win()[0], wp=win()[1];
+  // the phone: first its screen is the whole picture, then it steps back into the room
+  const a=mj((t-7.95)/.95)*(1-mj((t-12.55)/.75)), s=Math.exp(lerp(Math.log(BIG),Math.log(PH[2]),a)), bx=-14*BIG, by=-14*BIG-(844*BIG-1920)*.30, fl=Math.sin(t*2.1)*4*a; const x=lerp(bx,PH[0],a), y=lerp(by,PH[1],a)+fl; $('#ph').style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  const b=mj((t-8.05)/.95)*(1-mj((t-12.5)/.7)); const dx=DESK[0], dy=lerp(1990,DESK[1],b)-fl*.6; $('#desk').style.transform=`translate(${dx}px,${dy}px) scale(${DESK[2]})`;
+  // the wall is the page, and it is cut by the same knife
+  const n=wd.tarf.next, run=wd.tarf.run, id=wd.tarf.id, cm=run.on&&wd.tarf.coming; $('#w0').style.background=BG[id]||'#9cc4ec'; const w1=$('#w1');
+  if(run.on&&n.style.visibility==='visible'){ const nx=n.style.background; w1.style.background=nx; w1.style.visibility='visible'; const S=DESK[2], ox=dx+30*S, oy=dy+30*S, B=wd.tarf.B.line(), kk=(B[3]-B[1])/(B[2]-B[0]), y0=B[1]-kk*B[0]; let L=oy+y0*S-kk*ox, Rr=L+kk*1080; const up=(1-sm(0,.20,run.p))*(Math.max(L,Rr)+40), dn=sm(.86,1,run.p)*1500; L+=dn-up; Rr+=dn-up; w1.style.clipPath=`polygon(0 0,1080px 0,1080px ${Rr}px,0 ${L}px)`; self.under=`polygon(0 ${L}px,1080px ${Rr}px,1080px 1920px,0 1920px)`;
+    const yy=(x)=>L+(Rr-L)*x/1080; } else w1.style.visibility='hidden';
+  // before the blade has passed there is no light
+  const dk=$('#dark'), bl=$('#blade'), e=1240-(T+.01)/.20*2700; if(T<.24){ dk.style.visibility='visible'; dk.style.clipPath=`polygon(0 0,${Math.max(0,e+260)}px 0,${Math.max(0,e+60)}px 1920px,0 1920px)`; bl.style.visibility='visible'; bl.style.transform=`translateX(${e}px) skewX(-6deg)`; } else { dk.style.visibility='hidden'; bl.style.visibility='hidden'; }
+  { const ui=(1-sm(.10,.34,k))*sm(8.12,8.34,t); wp.document.querySelectorAll('#say,#buy,#chips,header').forEach(q=>{q.style.opacity=ui}); }
+  // at the end the next hole holds the first picture of the film
+  if(t>13.2){ const q=wp.tarf.B.spot(...HOLE), X=x+14*s+q[0]*s, Y=y+14*s+q[1]*s, r=90*Math.pow(26,mj((t-13.15)/.86)); show('#foam',1); const f=$('#foam'), m=`radial-gradient(${r}px ${r*.86}px at ${X}px ${Y}px,#000 62%,#0000 100%)`; f.style.maskImage=f.style.webkitMaskImage=m; }
+  // hand on the phone, pointer on the computer
+  let o=0, px=0; for(const [c,i,l] of CUTS){ const u=(t-(c-l))/l; if(u>-.25&&u<1.2){ o=Math.max(o,Math.min(1,(u+.25)*5)*(1-cl((u-.95)*5))); px=Math.sin(cl(u)*Math.PI*5)*62*(1-.4*cl(u)); } } $('#tap').style.opacity=o*a; $('#tap').style.transform=`translate(${x+(200+px)*s}px,${y+(400)*s}px)`; $('#cur').style.opacity=b>.5?1:0; $('#cur').style.transform=`translate(${dx+(760+px*2.4)*DESK[2]}px,${dy+(560)*DESK[2]}px)`; }
+</script></body></html>

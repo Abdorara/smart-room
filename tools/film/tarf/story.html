@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script><style>
+@font-face{font-family:Bagel;src:url(/site/tarf/fonts/bagel.woff2)}@font-face{font-family:Familjen;src:url(/site/tarf/fonts/familjen.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative}.l{position:absolute;inset:0;overflow:hidden}.l::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 60% at 30% 16%,#ffffff24,#fff0 60%),radial-gradient(120% 70% at 60% 110%,#00000030,#0000 60%)}
+.l b{position:absolute;left:0;right:0;top:262px;text-align:center;font:400 620px/620px Bagel;white-space:nowrap;transform-origin:50% 80%}.l i{position:absolute;right:70px;top:790px;font:400 96px/1 Bagel}canvas{position:absolute;inset:0;width:1080px;height:1920px}
+#q{position:absolute;left:50%;top:1292px;transform:translateX(-50%);background:#fff4e0;color:#2a0f05;border-radius:40px;padding:34px 52px 42px;text-align:center;font:400 92px/1 Bagel;white-space:nowrap}#q span{display:block;font:700 42px/1 Familjen;margin-top:22px}
+</style></head><body><div class="l" id="a"><b></b><i>mm</i></div><div class="l" id="n"><b></b><i>mm</i></div><canvas id="c"></canvas><div id="q">How thick is yours?<span>Reply with your millimetres</span></div><script type="module">
+import {makeBread} from '/site/tarf/bread.js'; const $=s=>document.querySelector(s), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)}, lerp=(a,b,t)=>a+(b-a)*t;
+const C={khmir:['#9cc4ec','#123a80'],qamh:['#c23a1a','#ffd98a'],dar:['#5f6c17','#f8edc4'],smid:['#ffc02e','#b4270b'],jouz:['#7a1233','#ffb39f'],khal:['#ecd4a8','#3a1a0c']};
+// second of the cut, bread behind it, thickness, length of the cut, number that is shown from then on
+const K=[[.75,'smid',25,.62,'14'],[2.25,'jouz',14,.62,'8'],[3.75,'khal',8,.62,'2'],[5.0,'qamh',2,.5,'?']]; let B, sim=-.2, cur=-1, num='25', id='khmir', rise=1, rv=0;
+const put=(e,i,n)=>{e.style.background=C[i][0]; e.style.color=C[i][1]; e.children[0].textContent=n; e.children[1].style.display=n==='?'?'none':'block';};
+self.go=async()=>{ await document.fonts.load('80px Bagel'); await document.fonts.load('700 40px Familjen'); B=await makeBread($('#c'),{base:'/site/tarf/',still:true}); Object.assign(B.view,{yaw:.34,el:.30,d:13.6,fov:20,x:0,y:-.095}); B.ST.side=1.3; B.ST.sx=-.1; B.size(1080,1920,1); B.set('khmir'); B.tick(.01); put($('#a'),'khmir','25'); self.ok=1; };
+function step(t,d){ let p=0,run=null; for(let i=0;i<K.length;i++){ const [c,b,mm,l,nx]=K[i]; if(c-l>=t-1e-9&&c-l<t+d-1e-9){ B.ST.th=mm/110; B.begin(b,mm/110); cur=i; put($('#n'),b,nx); } if(t+d>c-l&&t+d<c){ const u=(t+d-c+l)/l; p=u; B.ST.p=Math.max(.002,u); B.ST.saw=Math.sin(u*Math.PI*5)*.42*(1-.5*u); run=i; }
+   if(c>=t+1e-9&&c<t+d+1e-9){ B.ST.p=1; B.finish(); B.ST.p=0; B.ST.saw=0; id=b; num=nx; put($('#a'),b,nx); rise=.9; rv=1.9; } } self.p=run===null?-1:p;
+  for(let i=0;i<4;i++){ rv+=(-(rise-1)*190-rv*13)*d/4; rise+=rv*d/4; } B.view.yaw=lerp(.34,.20,sm(0,7.5,t)); B.tick(d); }
+self.moments=t=>K.some(c=>t>c[0]-c[3]-.05&&t<c[0]+.55)?3:1;
+self.frame=t=>{ while(sim<t-1e-6){ const d=Math.min(1/120,t-sim); step(sim,d); sim+=d; } B.paint(); const n=$('#n'); $('#a').children[0].style.transform=`scale(${2-rise},${rise})`;
+  if(self.p>=0){ const l=B.line(),k=(l[3]-l[1])/(l[2]-l[0]); let y0=l[1]-k*l[0],y1=y0+k*1080; const up=(1-sm(0,.2,self.p))*(Math.max(y0,y1)+30),dn=sm(.9,1,self.p)*100; y0+=dn-up; y1+=dn-up; n.style.display='block'; n.style.clipPath=`polygon(0 0,1080px 0,1080px ${y1}px,0 ${y0}px)`; } else n.style.display='none';
+  const o=sm(5.35,5.55,t), q=$('#q'); q.style.opacity=o; const x=t-5.35; q.style.transform=`translateX(-50%) scale(${x>0?1-Math.exp(-x*11)*Math.cos(x*17)*.25:.7})`; };
+</script></body></html>

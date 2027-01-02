@@ -1,0 +1,3 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script><style>body{margin:0;background:#c23a1e}canvas{display:block;width:100vw;height:100vh}</style></head><body><canvas id=c></canvas><script type=module>
+import {makeBread} from './tarf/bread.js'; const B=self.B=await makeBread(document.querySelector('#c'),{base:'tarf/',still:true}); const q=new URLSearchParams(location.search); Object.assign(B.view,JSON.parse(q.get('v')||'{}')); B.size(innerWidth,innerHeight,1); self.ok=1;
+self.go=(s)=>{const d=1/60;for(let i=0;i<s*60;i++)B.tick(d);B.paint();}; go(.5);</script></body></html>
