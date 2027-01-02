@@ -1,0 +1,12 @@
+Lessons of 28 December 2026 (Asra, number 3)
+- `twin/film3.py` is the newer camera: `python3 film3.py asra.html sheet 0,1,2 2.24` (stills, last value is the phase) and `python3 film3.py asra.html run 0 180 8411 fr 2.24` (frames). It serves three.js from npm in place of the CDN, so it films sites with real 3D. Set THREE_DIR to `node_modules/three/`. 360 frames with three 3D scenes take 16 minutes with two processes.
+- The wall behind the devices can be the 3D scene of the site itself: `asra.html` loads `glass.js`, changes a few lines in memory (no fruit, stream at the side) and draws it at 1080x1920. `story-asra.html` does the same with fruit that floats.
+- Join numbered pictures with `enc2.sh frames mix.wav out.mp4 12`. A list for the concat filter reads pictures at 25 a second and drops one in six.
+- Juice in a glass: waves on a small grid, a wall in front with the colours of a small fluid (72x40 cells), the same scene drawn upside down as the reflection. All in `sites/asra/glass.js`, about 1 ms of work for each frame.
+- Citrus: half a ball with a photo of the cut face. `tools/bottle/fruit.py` turns a photo of a slice into a perfect circle. The squeeze is a few lines in the vertex shader (`dfm`).
+- Scroll as an amount: scrolling back must not play the squeeze backwards. It drinks: the level falls and the hand opens (`letGo` in `shop.js`).
+- `tools/bottle/`: glass bottle with juice, label and cold drops in Blender. `label.py` makes the labels from the site, `shelf.py` the pictures for the site, `poster.py` the post. The juice lets coloured light through to the ground. Render the large picture alone, not together with a film: they fight for the two processors.
+- Position `inset-inline-end` follows the direction of the element itself. In Arabic an element with `direction:ltr` needs `left:0;right:auto` written out.
+- `tools/film/examples/site-test/`: widths in three languages, real touches, keyboard, reduced motion and no 3D.
+- Check an invented name with one search first: Tchina, the name in the plan, is a juice brand in Algeria.
+- A wet cut face in the sun: when its normal lies halfway between the sun and the camera it turns white. Turn the fruit 30 degrees, and render only that corner again (`use_border`) instead of the whole picture.
