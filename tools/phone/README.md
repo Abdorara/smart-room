@@ -37,5 +37,8 @@ Every new website with 3D does this before it goes out:
 | Tira Tira | 488 | 307 |
 | Layl Abyad (new, no library, 29 December) | | 58 |
 | Hdida (new, 29 December) | | 66, and nothing while it stands |
+| Dawra (new, 2 January 2027; Khatwa had 321 to 331 in the same measurement) | | 166 to 193, and nothing while it stands |
 
 A slow phone gets fewer points on top of that, down to a fifth of the first row. No real phone was at hand for these numbers.
+
+`snap.py` and `measure.py` look for three.js in `/home/claude/k/node_modules`: make a link there to the folder where it was installed (`ln -sfn /home/claude/w/node_modules /home/claude/k/node_modules`).
