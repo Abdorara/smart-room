@@ -371,7 +371,8 @@ def manouche(bars, form, bpm, r, sec):
         n += K0; s.n(3, t, d * .92, n, 104 if o % 1 == 0 else 92); s.n(4, t + .01, d * .9, n - 12 if o < 4 or o >= 8 else n, 88)
         if d > .75: s.n(3, t, d, n - 5, 78)
         if o in (0, 4, 8): s.n(3, t, .2, n - 1, 60)
-    ch = gm(s, bpm, bars * 4, sec); low = eq(ch, 'lowpass', 190); ch = eq(ch, 'highpass', 120); W = m.bus; g = np.ones((m.n, 1)); a, b = int((start - .55) * q * SR), int(start * q * SR); g[a:b] = np.linspace(1, 0, b - a)[:, None] ** 2
+    ch = gm(s, bpm, bars * 4, sec); low = eq(ch, 'lowpass', 190); ch = eq(ch, 'highpass', 120); W = m.bus; g = np.ones((m.n, 1)); a, b = int((start - .55) * q * SR), int(start * q * SR)
+    if start: g[a:b] = np.linspace(1, 0, b - a)[:, None] ** 2
     dry = ch * 5.2 + low * 2.2 + W('kick') * .55 + W('clap') * .7 + W('top') * .9; return (dry + verb(ch * .9 + W('clap') * .3, .9, lo=260, hi=6500) * .42) * g
 BPM['manouche'] = 120; FN['manouche'] = manouche
 
